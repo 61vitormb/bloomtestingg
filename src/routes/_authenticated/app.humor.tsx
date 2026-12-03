@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
-import { BarChart3, Check, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowUpRight, BarChart3, Check, ChevronLeft, ChevronRight } from "lucide-react";
 import { MOOD_OPTIONS, moodLabel } from "@/domain/catalog";
 import { MOOD_BLOOMIES, moodPeriodSummary } from "@/domain/bloomies";
 import { Bloomie } from "@/components/bloom/Bloomie";
 import { MoodShape } from "@/components/bloom/MoodShape";
 import { ErrorState, LoadingBloom } from "@/components/bloom/Feedback";
 import { WEEKDAY_LETTERS, buildMonthGrid } from "@/components/bloom/MiniMonth";
-import { formatMonthYear, formatShort, todayISO } from "@/lib/format";
+import { formatMonthYear, formatShort, formatWeekdayLong, todayISO } from "@/lib/format";
+import { useLogSheet } from "@/components/bloom/LogSheetContext";
 import { useMoodLogs, useSaveMoodLog } from "@/hooks/useBloomData";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -27,6 +28,7 @@ function MoodScreen() {
   const today = todayISO();
   const moodLogs = useMoodLogs();
   const saveMood = useSaveMoodLog();
+  const { openLog } = useLogSheet();
   const existing = moodLogs.data?.find((log) => log.log_date === today) ?? null;
   const [moods, setMoods] = useState<string[]>([]);
   const [focus, setFocus] = useState<string | null>(null);
@@ -76,50 +78,42 @@ function MoodScreen() {
   const dominant = summary.dominant ? MOOD_BLOOMIES[summary.dominant] : null;
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-5xl space-y-8">
       {/* Palco do personagem */}
-      <section
-        aria-labelledby="mood-title"
-        className="relative overflow-hidden rounded-[2.5rem] px-6 pt-8 pb-6 text-center shadow-[var(--shadow-soft)] animate-fade-up"
-        style={{
-          background: hero
-            ? `radial-gradient(80% 70% at 50% 35%, color-mix(in oklab, ${hero.color} 35%, white) 0%, transparent 70%), linear-gradient(180deg, color-mix(in oklab, ${hero.color} 14%, white) 0%, var(--card) 100%)`
-            : "var(--gradient-blush)",
-        }}
-      >
-        <p className="eyebrow">Humor de hoje</p>
-        <h1 id="mood-title" className="font-display mt-1 text-[2rem] leading-tight md:text-4xl">
+      <section aria-labelledby="mood-title" className="text-center animate-fade-up">
+        <p className="text-sm text-muted-foreground first-letter:uppercase">
+          {formatWeekdayLong(today)}
+        </p>
+        <h1
+          id="mood-title"
+          className="font-display mx-auto mt-2 max-w-sm text-[1.9rem] leading-tight text-primary md:text-4xl"
+        >
           Como você está?
         </h1>
-        <div className="mx-auto mt-4 flex h-[190px] items-center justify-center">
+        <p className="text-sm text-muted-foreground">Como você está se sentindo hoje?</p>
+
+        <div className="relative mx-auto mt-6 flex size-52 items-center justify-center rounded-full bg-card shadow-[0_18px_40px_-18px_rgb(232_61_82/0.55)]">
           {hero ? (
             <div key={hero.id} className="bloomie-pop">
               <Bloomie
                 character={hero}
-                size={180}
+                size={150}
                 float
-                glow
                 interactive
                 label={`Você escolheu: ${hero.name}`}
               />
             </div>
           ) : (
-            <div className="flex items-end gap-1 opacity-80">
-              {(["calm", "happy", "tired"] as const).map((id, i) => (
-                <Bloomie key={id} character={id} size={i === 1 ? 140 : 90} float delay={i * 0.6} />
-              ))}
-            </div>
+            <Bloomie character="neutral" size={130} variant="ghost" float />
           )}
         </div>
-        <p className="font-display text-2xl" aria-live="polite">
+        <p className="font-display mt-4 text-2xl" aria-live="polite">
           {hero ? hero.name : "Escolha um Bloomie"}
         </p>
         <p className="text-sm text-muted-foreground">
-          {hero
-            ? hero.feeling
-            : "Toque no personagem que mais combina com você agora. Pode escolher mais de um."}
+          {hero ? hero.feeling : "Toque em um humor para registrar. Pode escolher mais de um."}
         </p>
-        <p className="mt-2 h-5 text-xs font-bold" aria-live="polite">
+        <p className="mt-1 h-5 text-xs font-bold" aria-live="polite">
           {saveMood.isPending ? (
             <span className="text-muted-foreground">Salvando…</span>
           ) : saveMood.isError ? (
@@ -135,53 +129,74 @@ function MoodScreen() {
         </p>
       </section>
 
-      {/* Seleção de personagens */}
+      {/* Carrossel de personagens */}
       <section aria-label="Escolha seu humor">
-        <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6 stagger">
+        <ul className="scrollbar-none relative -mx-4 flex snap-x gap-3 overflow-x-auto px-4 py-3 md:mx-0 md:flex-wrap md:justify-center md:overflow-visible md:px-0">
           {MOOD_OPTIONS.map((option, i) => {
             const active = moods.includes(option.value);
             return (
-              <li key={option.value}>
+              <li key={option.value} className="snap-center">
                 <button
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggle(option.value)}
-                  className={cn(
-                    "press group relative flex w-full flex-col items-center gap-1.5 rounded-[1.75rem] border px-2 pt-3 pb-3 transition-all duration-300",
-                    active
-                      ? "border-transparent bg-card shadow-[var(--shadow-lift)]"
-                      : "border-border bg-card/60 hover:bg-card",
-                  )}
-                  style={
-                    active
-                      ? { boxShadow: `0 0 0 2.5px ${option.color}, var(--shadow-lift)` }
-                      : undefined
-                  }
+                  className="press group flex w-[4.75rem] flex-col items-center gap-1.5"
                 >
                   <span
                     className={cn(
-                      "transition-transform duration-300 group-hover:-translate-y-1",
-                      active && "scale-110",
+                      "relative flex size-[4.25rem] items-center justify-center rounded-full transition-all duration-300 group-hover:-translate-y-1",
+                      active ? "bg-card shadow-[var(--shadow-lift)]" : "bg-secondary",
+                    )}
+                    style={active ? { boxShadow: `0 0 0 2.5px ${option.color}` } : undefined}
+                  >
+                    <MoodShape mood={option.value} size={46} delay={i * 0.35} />
+                    {active ? (
+                      <span
+                        className="absolute -top-0.5 -right-0.5 flex size-5 items-center justify-center rounded-full text-white animate-scale-in"
+                        style={{ background: option.color }}
+                      >
+                        <Check className="size-3" strokeWidth={3} aria-hidden="true" />
+                      </span>
+                    ) : null}
+                  </span>
+                  <span
+                    className={cn(
+                      "text-xs font-bold",
+                      active ? "text-foreground" : "text-muted-foreground",
                     )}
                   >
-                    <MoodShape mood={option.value} size={64} delay={i * 0.35} />
+                    {option.label}
                   </span>
-                  <span className="text-sm font-extrabold">{option.label}</span>
                   <span className="sr-only">{MOOD_BLOOMIES[option.value]?.feeling}</span>
-                  {active ? (
-                    <span
-                      className="absolute top-2 right-2 flex size-6 items-center justify-center rounded-full text-white animate-scale-in"
-                      style={{ background: option.color }}
-                    >
-                      <Check className="size-3.5" strokeWidth={3} aria-hidden="true" />
-                    </span>
-                  ) : null}
                 </button>
               </li>
             );
           })}
         </ul>
       </section>
+
+      {/* Ações */}
+      <div className="mx-auto grid max-w-2xl grid-cols-2 gap-3">
+        <button
+          type="button"
+          onClick={() => openLog(today, "symptoms")}
+          className="press flex min-h-28 flex-col justify-between rounded-[1.6rem] border border-border bg-card p-4 text-left"
+        >
+          <span className="text-base font-extrabold">Registrar sintomas</span>
+          <span className="flex size-9 items-center justify-center self-end rounded-full bg-secondary text-primary">
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </button>
+        <Link
+          to="/app/estatisticas"
+          className="press flex min-h-28 flex-col justify-between rounded-[1.6rem] border border-border bg-card p-4"
+        >
+          <span className="text-base font-extrabold">Ver estatísticas de humor</span>
+          <span className="flex size-9 items-center justify-center self-end rounded-full bg-secondary text-primary">
+            <ArrowUpRight className="size-4" aria-hidden="true" />
+          </span>
+        </Link>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
         {/* Calendário de humor */}
@@ -267,24 +282,22 @@ function MoodScreen() {
         <div className="space-y-4">
           <section
             aria-labelledby="mood-summary"
-            className="pink-gradient grain relative overflow-hidden rounded-[2rem] p-5 text-white shadow-[var(--shadow-soft)]"
+            className="bloom-card relative overflow-hidden p-5"
           >
-            <p className="relative z-10 text-xs font-bold tracking-wide uppercase opacity-90">
-              Resumo do mês
-            </p>
-            <h2 id="mood-summary" className="font-display relative z-10 text-3xl">
+            <p className="eyebrow relative z-10">Resumo do mês</p>
+            <h2 id="mood-summary" className="font-display relative z-10 text-2xl text-primary">
               {dominant ? `${dominant.name}!` : "Ainda sem dados"}
             </h2>
-            <p className="relative z-10 max-w-[60%] text-sm text-white/90">
+            <p className="relative z-10 max-w-[62%] text-sm text-muted-foreground">
               {dominant
                 ? `${dominant.name} foi o humor mais registrado: ${summary.dominantCount} de ${summary.daysLogged} dias.`
                 : "Registre seu humor para ver o resumo deste mês."}
             </p>
             <Bloomie
               character={dominant ?? MOOD_BLOOMIES["calm"]!}
-              size={110}
+              size={96}
               float
-              className="absolute -right-2 -bottom-3"
+              className="absolute right-2 bottom-1"
             />
           </section>
           <div className="grid grid-cols-2 gap-3">

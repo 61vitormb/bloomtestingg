@@ -55,10 +55,12 @@ Os 100% acima são da **execução final**. Durante o ciclo, os testes reprovara
 | Redesign — revisão de código | — | Cronômetro da respiração não zerava ao recomeçar | DEF-023 |
 | E2E (novas telas) | E2E-14, E2E-18 | Seletores ambíguos ("Mais", "Começar") — defeito do teste | DEF-024 |
 | E2E (paralelo) | E2E-01, E2E-08, E2E-18 | Máquina de 2 CPUs saturada com 3 workers | DEF-026 |
+| E2E (estilo minimalista) | E2E-14 | Rolagem horizontal na tela Humor (celular) | DEF-027 |
+| E2E (estilo minimalista) | E2E-12 | Aviso de modo discreto ficou só ícone | DEF-028 |
 
 ## Defeitos
 
-26 identificados · 26 corrigidos · 0 pendentes. Distribuição por origem: 9 pela auditoria (Fase 1), 1 pela revisão das regras de ciclo, 1 pelo build, 1 pela revisão de código do redesign, 14 pelos testes automatizados e revisão das evidências (8 antes e 6 durante o redesign com personagens).
+28 identificados · 28 corrigidos · 0 pendentes. Distribuição por origem: 9 pela auditoria (Fase 1), 1 pela revisão das regras de ciclo, 1 pelo build, 1 pela revisão de código do redesign, 16 pelos testes automatizados e revisão das evidências (8 antes, 6 durante o redesign com personagens e 2 na unificação com o estilo minimalista).
 
 ## Como reproduzir
 

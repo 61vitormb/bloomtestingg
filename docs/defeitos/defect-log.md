@@ -30,6 +30,9 @@ Fonte de dados: `docs/defeitos/defeitos.json` (usada também por `npm run metric
 | DEF-024 | Testes (E2E) | Defeito nos testes: seletores ambíguos depois das novas telas — 'Mais' também casava com 'Mais meia hora' e 'Começar' com 'Recomeçar' (strict mode violation). | Baixa | Média | Corrigido | Execução da suíte E2E | E2E-14, E2E-18 |
 | DEF-025 | Calendário | Calendário: fundos das fases muito fortes competiam com os personagens, e a legenda ainda citava a cor antiga 'verde-água'. | Baixa | Baixa | Corrigido | Revisão visual das capturas E2E-14 | reports/screenshots/*/02-calendario.png |
 | DEF-026 | Testes (configuração E2E) | Defeito na infraestrutura de testes: com 3 workers em uma máquina de 2 CPUs (mais o servidor de desenvolvimento, que compila cada rota na primeira visita), testes passavam dos tempos-limite apenas na execução paralela — E2E-01 ao abrir o Calendário e no tempo total, E2E-08 ao exibir o estado de erro, E2E-18 no primeiro teste da suíte (que dependia também da taxa de quadros). | Baixa | Média | Corrigido | Execução completa da suíte E2E | E2E-01, E2E-08, E2E-18 |
+| DEF-027 | Humor (redesign minimalista) | Tela Humor no celular com rolagem horizontal (página com 935 px em uma tela de 412 px): os textos para leitor de tela (sr-only, posicionados de forma absoluta) dentro do novo carrossel de personagens escapavam do contêiner de rolagem, que não era um contexto de posicionamento. | Média | Alta | Corrigido | Teste E2E-14 (rolagem horizontal) | E2E-14, reports/screenshots/mobile/06-humor.png |
+| DEF-028 | Home / Privacidade | No redesign minimalista da Home, o aviso de modo discreto virou só um ícone: a usuária deixava de ver, em texto, que os números e as fases estavam ocultos. | Média | Alta | Corrigido | Teste E2E-12 | E2E-12 |
+
 
 ## Detalhamento
 
@@ -411,3 +414,33 @@ Fonte de dados: `docs/defeitos/defeitos.json` (usada também por `npm run metric
 - **Responsável:** A preencher pela equipe
 - **Evidências:** E2E-01, E2E-08, E2E-18
 - **Correção aplicada:** Execução com 2 workers (playwright.config.ts); navigate() espera a URL de destino (até 30 s); E2E-18 avança o relógio com clock.fastForward e tem 120 s; E2E-08 aguarda o estado de erro por até 40 s. tests/e2e/support/nav.ts, bem-estar.spec.ts, fluxos-negativos.spec.ts
+
+### DEF-027
+
+- **Descrição:** Tela Humor no celular com rolagem horizontal (página com 935 px em uma tela de 412 px): os textos para leitor de tela (sr-only, posicionados de forma absoluta) dentro do novo carrossel de personagens escapavam do contêiner de rolagem, que não era um contexto de posicionamento.
+- **Módulo:** Humor (redesign minimalista)
+- **Passos para reprodução:**
+  1. Abrir Humor em um celular (Pixel 7, 412 px)
+  2. Arrastar a tela para o lado
+- **Resultado esperado:** Somente o carrossel rola na horizontal; a página não
+- **Resultado obtido:** A página inteira rolava para o lado e a barra de navegação inferior ficava deslocada
+- **Severidade / Prioridade:** Média / Alta
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-14, reports/screenshots/mobile/06-humor.png
+- **Correção aplicada:** Carrosséis (Humor, faixa de dias e cartões da Home) passaram a ser contexto de posicionamento (position: relative). src/routes/_authenticated/app.humor.tsx, app.index.tsx, src/components/bloom/DayStrip.tsx
+
+### DEF-028
+
+- **Descrição:** No redesign minimalista da Home, o aviso de modo discreto virou só um ícone: a usuária deixava de ver, em texto, que os números e as fases estavam ocultos.
+- **Módulo:** Home / Privacidade
+- **Passos para reprodução:**
+  1. Ativar o modo discreto em Ajustes
+  2. Abrir a Home
+- **Resultado esperado:** Aviso visível 'Modo discreto ativo' com acesso aos Ajustes
+- **Resultado obtido:** Apenas um ícone de olho cortado no cabeçalho
+- **Severidade / Prioridade:** Média / Alta
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-12
+- **Correção aplicada:** Aviso em texto restaurado ao lado da data, como link para Ajustes. src/routes/_authenticated/app.index.tsx

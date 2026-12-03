@@ -1,503 +1,503 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<testsuites name="vitest tests" tests="235" failures="0" errors="0" time="5.012841415">
-    <testsuite name="tests/acceptance/registro-diario.test.tsx" timestamp="2026-12-03T04:19:15.893Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="4.467936146">
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-01] CA1 o início é salvo com a data do dia; CA2 o botão passa a oferecer a remoção" time="0.52609386">
+<testsuites name="vitest tests" tests="235" failures="0" errors="0" time="5.389999992">
+    <testsuite name="tests/acceptance/registro-diario.test.tsx" timestamp="2026-12-03T05:27:48.070Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="4.870300269">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-01] CA1 o início é salvo com a data do dia; CA2 o botão passa a oferecer a remoção" time="0.604968399">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-02] CA a usuária não consegue registrar início em data futura" time="0.235811702">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-02] CA a usuária não consegue registrar início em data futura" time="0.185927259">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-03] CA início muito próximo do anterior exige confirmação explícita antes de salvar" time="0.498618472">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-03] CA início muito próximo do anterior exige confirmação explícita antes de salvar" time="0.383259026">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-04] CA data dentro de uma menstruação registrada é recusada com mensagem" time="0.197044226">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-04] CA data dentro de uma menstruação registrada é recusada com mensagem" time="0.21533298">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-05] CA registrar o fim fecha o ciclo aberto na data escolhida" time="0.351931508">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar o início da menstruação &gt; [AT-05] CA registrar o fim fecha o ciclo aberto na data escolhida" time="0.43323646">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-06] CA1 todas as categorias escolhidas são salvas; CA2 a folha fecha após a confirmação da nuvem" time="0.785043758">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-06] CA1 todas as categorias escolhidas são salvas; CA2 a folha fecha após a confirmação da nuvem" time="0.865671335">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-07] CA editar um registro existente: campos vêm preenchidos e a alteração substitui o anterior" time="0.73874596">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-07] CA editar um registro existente: campos vêm preenchidos e a alteração substitui o anterior" time="0.851327515">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-08] CA cancelar não grava nada" time="0.300352149">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-08] CA cancelar não grava nada" time="0.299448442">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-09] CA falha de conexão mantém a folha aberta com os dados preenchidos" time="0.33645377">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-09] CA falha de conexão mantém a folha aberta com os dados preenchidos" time="0.34085746">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-10] CA sons são opcionais: nenhum áudio é criado com a configuração padrão" time="0.297381211">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: registrar sintomas e humor &gt; [AT-10] CA sons são opcionais: nenhum áudio é criado com a configuração padrão" time="0.429327995">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-11] CA o dia mostra os registros e diferencia menstruação registrada de estimada" time="0.025989429">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-11] CA o dia mostra os registros e diferencia menstruação registrada de estimada" time="0.028595816">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-12] CA excluir os registros do dia pede confirmação e remove apenas aquele dia" time="0.020976592">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-12] CA excluir os registros do dia pede confirmação e remove apenas aquele dia" time="0.018809782">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-13] CA se a usuária desiste na confirmação, nada é apagado" time="0.013835594">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Cenário: consultar, diferenciar estimativas e excluir um dia &gt; [AT-13] CA se a usuária desiste na confirmação, nada é apagado" time="0.018853871">
         </testcase>
-        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Regressão DEF-014 &gt; [AT-14] CA ações de menstruação ficam desabilitadas enquanto o histórico carrega" time="0.137414551">
-        </testcase>
-    </testsuite>
-    <testsuite name="tests/integration/hooks.test.tsx" timestamp="2026-12-03T04:19:15.897Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.303515443">
-        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-01] registrar menstruação atualiza o modelo do ciclo (calendário e dashboard)" time="0.132385045">
-        </testcase>
-        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-02] padrão declarado nas preferências muda a previsão" time="0.058682463">
-        </testcase>
-        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-03] falha de rede na gravação mostra erro e não altera o modelo" time="0.055233227">
-        </testcase>
-        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-04] erro de leitura é exposto para a tela mostrar o estado de erro" time="0.054921946">
+        <testcase classname="tests/acceptance/registro-diario.test.tsx" name="Regressão DEF-014 &gt; [AT-14] CA ações de menstruação ficam desabilitadas enquanto o histórico carrega" time="0.192414875">
         </testcase>
     </testsuite>
-    <testsuite name="tests/integration/services.test.ts" timestamp="2026-12-03T04:19:15.898Z" hostname="vm" tests="30" failures="0" errors="0" skipped="0" time="0.040197204">
-        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-01] conta nova tem perfil e preferências padrão acessíveis só por ela" time="0.004228868">
+    <testsuite name="tests/integration/hooks.test.tsx" timestamp="2026-12-03T05:27:48.075Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.300885326">
+        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-01] registrar menstruação atualiza o modelo do ciclo (calendário e dashboard)" time="0.129787116">
         </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-02] sem sessão, gravações são bloqueadas com mensagem clara" time="0.0028102">
+        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-02] padrão declarado nas preferências muda a previsão" time="0.058179118">
         </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-03] atualizar perfil grava na conta autenticada" time="0.000594491">
+        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-03] falha de rede na gravação mostra erro e não altera o modelo" time="0.056113679">
         </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-01] Bia não enxerga nem altera os ciclos da Ana" time="0.006672256">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-02] tentativa de gravar com user_id alheio é barrada pela política (RLS)" time="0.000663395">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-03] registro diário: um por dia, edição sobrescreve sem duplicar" time="0.00160149">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-04] DEF-005: salvar registro vazio remove o registro existente" time="0.000460469">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-05] DEF-004: limpar todos os humores remove o registro de humor do dia" time="0.000719378">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-06] dados inválidos são barrados antes de chegar ao banco" time="0.000987118">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-07] tokens de sintomas desconhecidos são descartados na gravação" time="0.000315822">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-08] intensidade do humor é normalizada e zerada quando não há humor" time="0.00033284">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-09] diário preserva fluxo e sintomas ao salvar só a anotação" time="0.000380755">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-HIS-01] ciclos registrados aparecem no histórico em ordem e com durações" time="0.0075134">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-CAL-01] calendário reflete o registro: dias registrados e próxima previsão" time="0.000883518">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-CAL-02] editar o fim da menstruação atualiza o cálculo" time="0.00047123">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-STA-01] registros diários alimentam as estatísticas do período" time="0.001322087">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="exportação de dados &gt; [IT-EXP-01] exporta somente os dados da própria usuária, em formato documentado" time="0.000606794">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="exportação de dados &gt; [IT-EXP-02] CSV do histórico gerado a partir da nuvem" time="0.001080553">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-01] preferências do ciclo persistem e são relidas" time="0.000742422">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-02] valores fora dos limites não são gravados" time="0.00050117">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-03] troca de senha valida a regra e trata a senha repetida" time="0.000944504">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-04] encerrar outras sessões mantém a sessão atual" time="0.000341687">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-01] apagar registros remove ciclos, diários e humores da usuária — e só dela" time="0.000693806">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-02] excluir conta chama a função de servidor e encerra a sessão local" time="0.000965208">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-03] falha na exclusão da conta não encerra a sessão e informa a usuária" time="0.000483706">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-01] queda de rede vira mensagem amigável que preserva o formulário" time="0.000367227">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-02] erro interno do servidor não expõe detalhes técnicos" time="0.000428493">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-03] resposta em formato inesperado é rejeitada" time="0.000222102">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-04] sintomas nulos vindos do banco são tratados como lista vazia" time="0.000337767">
-        </testcase>
-        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-05] menstruação duplicada no mesmo dia é recusada pelo banco" time="0.000336271">
+        <testcase classname="tests/integration/hooks.test.tsx" name="hooks do Bloom &gt; [IT-HK-04] erro de leitura é exposto para a tela mostrar o estado de erro" time="0.054875914">
         </testcase>
     </testsuite>
-    <testsuite name="tests/integration/wellbeing-store.test.tsx" timestamp="2026-12-03T04:19:15.903Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.022780418">
-        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-01] sessão concluída aparece no hook e é gravada no aparelho" time="0.015912318">
+    <testsuite name="tests/integration/services.test.ts" timestamp="2026-12-03T05:27:48.076Z" hostname="vm" tests="30" failures="0" errors="0" skipped="0" time="0.038508638">
+        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-01] conta nova tem perfil e preferências padrão acessíveis só por ela" time="0.006431032">
         </testcase>
-        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-02] marcar e desmarcar um item da rotina; dias com mais de 14 dias são descartados" time="0.002217387">
+        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-02] sem sessão, gravações são bloqueadas com mensagem clara" time="0.003633007">
         </testcase>
-        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-03] dados corrompidos no aparelho não quebram a tela" time="0.001493224">
+        <testcase classname="tests/integration/services.test.ts" name="autenticação ⇄ perfil &gt; [IT-AUTH-03] atualizar perfil grava na conta autenticada" time="0.000754747">
         </testcase>
-        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-04] exclusão da conta apaga os dados de bem-estar do aparelho" time="0.001442949">
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-01] Bia não enxerga nem altera os ciclos da Ana" time="0.001951749">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-02] tentativa de gravar com user_id alheio é barrada pela política (RLS)" time="0.00061382">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-03] registro diário: um por dia, edição sobrescreve sem duplicar" time="0.001625019">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-04] DEF-005: salvar registro vazio remove o registro existente" time="0.000437482">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-05] DEF-004: limpar todos os humores remove o registro de humor do dia" time="0.000809917">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-06] dados inválidos são barrados antes de chegar ao banco" time="0.00087705">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-07] tokens de sintomas desconhecidos são descartados na gravação" time="0.000310893">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-08] intensidade do humor é normalizada e zerada quando não há humor" time="0.000293826">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="frontend ⇄ banco (isolamento por usuária) &gt; [IT-DB-09] diário preserva fluxo e sintomas ao salvar só a anotação" time="0.000520093">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-HIS-01] ciclos registrados aparecem no histórico em ordem e com durações" time="0.007471631">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-CAL-01] calendário reflete o registro: dias registrados e próxima previsão" time="0.001081474">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-CAL-02] editar o fim da menstruação atualiza o cálculo" time="0.00047339">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="registro menstrual ⇄ histórico ⇄ calendário ⇄ estatísticas &gt; [IT-STA-01] registros diários alimentam as estatísticas do período" time="0.001265163">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="exportação de dados &gt; [IT-EXP-01] exporta somente os dados da própria usuária, em formato documentado" time="0.000572457">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="exportação de dados &gt; [IT-EXP-02] CSV do histórico gerado a partir da nuvem" time="0.000940236">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-01] preferências do ciclo persistem e são relidas" time="0.000554232">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-02] valores fora dos limites não são gravados" time="0.000458118">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-03] troca de senha valida a regra e trata a senha repetida" time="0.000822853">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="configurações e persistência &gt; [IT-CFG-04] encerrar outras sessões mantém a sessão atual" time="0.000272869">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-01] apagar registros remove ciclos, diários e humores da usuária — e só dela" time="0.000728946">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-02] excluir conta chama a função de servidor e encerra a sessão local" time="0.00100912">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="exclusão de dados &gt; [IT-DEL-03] falha na exclusão da conta não encerra a sessão e informa a usuária" time="0.000432228">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-01] queda de rede vira mensagem amigável que preserva o formulário" time="0.000421846">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-02] erro interno do servidor não expõe detalhes técnicos" time="0.000331738">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-03] resposta em formato inesperado é rejeitada" time="0.000213117">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-04] sintomas nulos vindos do banco são tratados como lista vazia" time="0.000298252">
+        </testcase>
+        <testcase classname="tests/integration/services.test.ts" name="falhas de comunicação e respostas inválidas &gt; [IT-ERR-05] menstruação duplicada no mesmo dia é recusada pelo banco" time="0.000272624">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/bloomies.test.ts" timestamp="2026-12-03T04:19:15.903Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="0.015103251">
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-01] todo humor do catálogo tem um personagem próprio, com nome igual ao rótulo" time="0.002177916">
+    <testsuite name="tests/integration/wellbeing-store.test.tsx" timestamp="2026-12-03T05:27:48.082Z" hostname="vm" tests="4" failures="0" errors="0" skipped="0" time="0.02258202">
+        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-01] sessão concluída aparece no hook e é gravada no aparelho" time="0.015865499">
         </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-02] humores do app publicado (Amorosa, Animada) continuam suportados" time="0.000265393">
+        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-02] marcar e desmarcar um item da rotina; dias com mais de 14 dias são descartados" time="0.002231109">
         </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-03] identidade visual: todas as cores na família vermelho → rosa" time="0.000408679">
+        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-03] dados corrompidos no aparelho não quebram a tela" time="0.001385425">
         </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-04] ids únicos e expressões diferentes entre humores" time="0.000203021">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-05] id desconhecido cai no personagem neutro" time="0.000267592">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-06] humor registrado tem prioridade sobre a menstruação registrada" time="0.001178865">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-07] menstruação registrada é sólida; estimada é marcada como estimativa" time="0.000201026">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-08] ovulação e janela fértil são sempre estimativas" time="0.000128758">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-09] fase estimada aparece só quando não há nada mais específico" time="0.000306708">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-10] humores desconhecidos são ignorados" time="0.000092458">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="personagem principal da Home &gt; [UT-BLM-11] humor de hoje &gt; fase atual &gt; boas-vindas" time="0.000748474">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-12] sem registros não inventa números" time="0.000308911">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-13] humor dominante, dias leves e estabilidade" time="0.006738049">
-        </testcase>
-        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-14] estabilidade exige pelo menos dois dias" time="0.000143919">
+        <testcase classname="tests/integration/wellbeing-store.test.tsx" name="armazenamento de bem-estar &gt; [IT-WB-04] exclusão da conta apaga os dados de bem-estar do aparelho" time="0.001367042">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/cycle.test.ts" timestamp="2026-12-03T04:19:15.906Z" hostname="vm" tests="47" failures="0" errors="0" skipped="0" time="0.018346852">
-        <testcase classname="tests/unit/cycle.test.ts" name="datas &gt; [UT-CYC-01] soma dias atravessando o mês" time="0.001788606">
+    <testsuite name="tests/unit/bloomies.test.ts" timestamp="2026-12-03T05:27:48.082Z" hostname="vm" tests="14" failures="0" errors="0" skipped="0" time="0.014254023">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-01] todo humor do catálogo tem um personagem próprio, com nome igual ao rótulo" time="0.001979606">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas &gt; [UT-CYC-02] conta a diferença em dias" time="0.000174388">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-02] humores do app publicado (Amorosa, Animada) continuam suportados" time="0.000216414">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-03] calcula as durações entre menstruações" time="0.007000277">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-03] identidade visual: todas as cores na família vermelho → rosa" time="0.000327831">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-04] usa os ciclos registrados em vez do valor de referência" time="0.000286136">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-04] ids únicos e expressões diferentes entre humores" time="0.000143522">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-05] volta para o valor informado quando não há ciclos" time="0.000132755">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomies — personagens &gt; [UT-BLM-05] id desconhecido cai no personagem neutro" time="0.000203095">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-06] calcula a duração média do sangramento" time="0.000166128">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-06] humor registrado tem prioridade sobre a menstruação registrada" time="0.001104494">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-07] mede a variação entre ciclos" time="0.000107951">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-07] menstruação registrada é sólida; estimada é marcada como estimativa" time="0.000180389">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-08] prevê a próxima menstruação a partir do último início" time="0.000138923">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-08] ovulação e janela fértil são sempre estimativas" time="0.000128246">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-09] marca os dias estimados de menstruação" time="0.000941685">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-09] fase estimada aparece só quando não há nada mais específico" time="0.000243769">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-10] calcula o dia atual do ciclo" time="0.000143119">
+        <testcase classname="tests/unit/bloomies.test.ts" name="Bloomie do dia — dados reais antes de estimativas &gt; [UT-BLM-10] humores desconhecidos são ignorados" time="0.000088925">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-11] não devolve previsão sem nenhum ciclo" time="0.000135894">
+        <testcase classname="tests/unit/bloomies.test.ts" name="personagem principal da Home &gt; [UT-BLM-11] humor de hoje &gt; fase atual &gt; boas-vindas" time="0.000698403">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-12] classifica o primeiro dia como menstrual" time="0.000129346">
+        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-12] sem registros não inventa números" time="0.00026388">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-13] classifica a fase lútea depois da ovulação" time="0.000079599">
+        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-13] humor dominante, dias leves e estabilidade" time="0.006646419">
         </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-14] classifica a janela ovulatória estimada" time="0.000065207">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-15] rejeita datas futuras" time="0.000271533">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-16] rejeita fim antes do início" time="0.00013224">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-17] rejeita duas menstruações no mesmo dia" time="0.000095042">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-18] aceita ciclos irregulares apenas com aviso" time="0.000145201">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-30] DEF-001: data ISO interpretada ao meio-dia UTC não muda de dia em UTC-3" time="0.000135279">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-31] DEF-003: dia da semana independe do fuso (11/11/2026 é quarta-feira)" time="0.000133338">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-32] soma dias atravessando ano bissexto" time="0.000116888">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-33] diferença negativa quando a data final é anterior" time="0.000080536">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-02-30) = false" time="0.000097883">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-13-01) = false" time="0.000068467">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(26-01-01) = false" time="0.000068468">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-1-1) = false" time="0.00006297">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate() = false" time="0.000098978">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(abc) = false" time="0.00006845">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2028-02-29) = true" time="0.000077027">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-02-29) = false" time="0.000069296">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-35] menstruação de um único dia tem duração 1" time="0.000142001">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-36] ciclos fora da faixa plausível (15–90) não entram na média" time="0.000119484">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-37] limites exatos 15 e 90 são aceitos na média" time="0.000188577">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-38] usa só os 6 ciclos mais recentes na média" time="0.000159743">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-39] confiança cresce com o número de ciclos" time="0.00015118">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-40] overview sem registros não inventa dia do ciclo nem fase" time="0.000231015">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-41] overview usa o padrão declarado quando não há ciclos completos" time="0.00019941">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-42] dias registrados: ciclo em aberto é limitado à duração média e a hoje" time="0.000266041">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-43] dias registrados incluem início e fim" time="0.000186756">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-44] dia do ciclo para datas passadas usa o início anterior mais próximo" time="0.000165241">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-45] projeções: janela fértil de 7 dias e ovulação 14 dias antes do próximo ciclo" time="0.000448825">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-46] projeções vazias sem nenhum registro" time="0.000097288">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-47] rejeita início dentro de uma menstruação já registrada" time="0.000233238">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-48] avisa (sem bloquear) sangramento maior que 15 dias" time="0.000146841">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-49] avisa intervalo longo desde o ciclo anterior" time="0.00011687">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-50] data de início inválida interrompe a validação com erro" time="0.000106017">
-        </testcase>
-        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-51] ao editar, o próprio ciclo é ignorado na checagem de duplicidade" time="0.000102798">
+        <testcase classname="tests/unit/bloomies.test.ts" name="resumo emocional &gt; [UT-BLM-14] estabilidade exige pelo menos dois dias" time="0.000149767">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/export.test.ts" timestamp="2026-12-03T04:19:15.913Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.018119157">
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-01] protege contra injeção de fórmula em planilhas" time="0.002067736">
+    <testsuite name="tests/unit/cycle.test.ts" timestamp="2026-12-03T05:27:48.085Z" hostname="vm" tests="47" failures="0" errors="0" skipped="0" time="0.022999207">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas &gt; [UT-CYC-01] soma dias atravessando o mês" time="0.001793513">
         </testcase>
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-02] escapa separador, aspas e quebra de linha" time="0.000262206">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas &gt; [UT-CYC-02] conta a diferença em dias" time="0.000194144">
         </testcase>
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-03] CSV do histórico traz rótulos legíveis e todas as categorias" time="0.013508888">
+        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-03] calcula as durações entre menstruações" time="0.008187171">
         </testcase>
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-04] CSV respeita o filtro de período" time="0.000344447">
+        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-04] usa os ciclos registrados em vez do valor de referência" time="0.000336891">
         </testcase>
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-05] CSV vazio mantém o cabeçalho" time="0.00012859">
+        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-05] volta para o valor informado quando não há ciclos" time="0.000190899">
         </testcase>
-        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-06] nome de arquivo previsível" time="0.000114287">
+        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-06] calcula a duração média do sangramento" time="0.000338386">
         </testcase>
-    </testsuite>
-    <testsuite name="tests/unit/format.test.ts" timestamp="2026-12-03T04:19:15.914Z" hostname="vm" tests="13" failures="0" errors="0" skipped="0" time="0.006779193">
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-01] o ambiente de teste está realmente em UTC-3 (pré-condição dos testes de regressão)" time="0.00185266">
+        <testcase classname="tests/unit/cycle.test.ts" name="médias do ciclo &gt; [UT-CYC-07] mede a variação entre ciclos" time="0.00017414">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-02] DEF-001: formatShort mostra o mesmo dia da data ISO" time="0.000922225">
+        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-08] prevê a próxima menstruação a partir do último início" time="0.000238571">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-03] DEF-002: cabeçalho do calendário mostra o mês correto" time="0.000256598">
+        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-09] marca os dias estimados de menstruação" time="0.001728612">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-04] formatos longos, curtos e com dia da semana" time="0.000279308">
+        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-10] calcula o dia atual do ciclo" time="0.000252557">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-05] todayISO usa a data local do aparelho" time="0.000270426">
+        <testcase classname="tests/unit/cycle.test.ts" name="previsões &gt; [UT-CYC-11] não devolve previsão sem nenhum ciclo" time="0.000131566">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-06] isoToLocalDate cria data local ao meio-dia" time="0.00076583">
+        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-12] classifica o primeiro dia como menstrual" time="0.000200793">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(0) = hoje" time="0.000172333">
+        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-13] classifica a fase lútea depois da ovulação" time="0.00011498">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(1) = amanhã" time="0.000067254">
+        <testcase classname="tests/unit/cycle.test.ts" name="fases &gt; [UT-CYC-14] classifica a janela ovulatória estimada" time="0.000083414">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(-1) = ontem" time="0.000058669">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-15] rejeita datas futuras" time="0.000391329">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(5) = em 5 dias" time="0.000054006">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-16] rejeita fim antes do início" time="0.000206983">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(-3) = há 3 dias" time="0.000069475">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-17] rejeita duas menstruações no mesmo dia" time="0.000213769">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-08] saudação conforme o horário, com e sem nome" time="0.000170548">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação de registros &gt; [UT-CYC-18] aceita ciclos irregulares apenas com aviso" time="0.000155051">
         </testcase>
-        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-09] pluralize" time="0.00010057">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-30] DEF-001: data ISO interpretada ao meio-dia UTC não muda de dia em UTC-3" time="0.000157055">
         </testcase>
-    </testsuite>
-    <testsuite name="tests/unit/insights.test.ts" timestamp="2026-12-03T04:19:15.917Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.02196361">
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-01] sem dados não gera insights" time="0.002905515">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-31] DEF-003: dia da semana independe do fuso (11/11/2026 é quarta-feira)" time="0.000193809">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-02] ciclos regulares: comparação, variação, sintoma recorrente e humor por fase" time="0.014533099">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-32] soma dias atravessando ano bissexto" time="0.000154305">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-03] sintoma recorrente informa a faixa de dias do ciclo" time="0.000635933">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-33] diferença negativa quando a data final é anterior" time="0.00014068">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-04] ciclos irregulares geram aviso de variação alta" time="0.000288416">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-02-30) = false" time="0.000128538">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-05] um único ciclo completo não gera padrão" time="0.000240781">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-13-01) = false" time="0.000080681">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-06] nenhum insight usa linguagem de diagnóstico e todos informam a base" time="0.00102502">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(26-01-01) = false" time="0.000074462">
         </testcase>
-        <testcase classname="tests/unit/insights.test.ts" name="regressão de texto &gt; [UT-INS-07] ciclos de mesma duração não geram texto &apos;entre 28 e 28 dias&apos;" time="0.000369457">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-1-1) = false" time="0.000073822">
         </testcase>
-    </testsuite>
-    <testsuite name="tests/unit/metrics.test.ts" timestamp="2026-12-03T04:19:15.918Z" hostname="vm" tests="19" failures="0" errors="0" skipped="0" time="0.016208338">
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-01] codifica e decodifica sem perda (ida e volta)" time="0.002144846">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate() = false" time="0.000079824">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-02] mantém compatibilidade com registros antigos (só sintomas simples)" time="0.000181963">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(abc) = false" time="0.000074302">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-03] descarta valores desconhecidos, duplicados e fora de faixa" time="0.000240826">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2028-02-29) = true" time="0.000093766">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 0) = true" time="0.000193575">
+        <testcase classname="tests/unit/cycle.test.ts" name="datas — limites e fuso horário &gt; [UT-CYC-34] isValidISODate(2026-02-29) = false" time="0.000077693">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 3) = true" time="0.000070922">
+        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-35] menstruação de um único dia tem duração 1" time="0.000247843">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 4) = false" time="0.00007228">
+        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-36] ciclos fora da faixa plausível (15–90) não entram na média" time="0.000248306">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(energy, 0) = false" time="0.00011696">
+        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-37] limites exatos 15 e 90 são aceitos na média" time="0.000302946">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(energy, 5) = true" time="0.000062797">
+        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-38] usa só os 6 ciclos mais recentes na média" time="0.000223271">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 0) = true" time="0.000109044">
+        <testcase classname="tests/unit/cycle.test.ts" name="durações — casos limite &gt; [UT-CYC-39] confiança cresce com o número de ciclos" time="0.000199816">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 16) = true" time="0.000076431">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-40] overview sem registros não inventa dia do ciclo nem fase" time="0.000251385">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 16.5) = false" time="0.000071343">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-41] overview usa o padrão declarado quando não há ciclos completos" time="0.000174769">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 6.5) = true" time="0.000088878">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-42] dias registrados: ciclo em aberto é limitado à duração média e a hoje" time="0.000323418">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, NaN) = false" time="0.000072315">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-43] dias registrados incluem início e fim" time="0.000243665">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(unknown, 1) = false" time="0.000055705">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-44] dia do ciclo para datas passadas usa o início anterior mais próximo" time="0.000209797">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-05] encodeSymptoms ignora métricas inválidas e entradas vazias" time="0.000161581">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-45] projeções: janela fértil de 7 dias e ovulação 14 dias antes do próximo ciclo" time="0.000680164">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-06] sanitizeStoredSymptoms normaliza listas vindas do cliente" time="0.00013891">
+        <testcase classname="tests/unit/cycle.test.ts" name="visão geral e projeções &gt; [UT-CYC-46] projeções vazias sem nenhum registro" time="0.000150394">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-07] rótulos legíveis" time="0.010290133">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-47] rejeita início dentro de uma menstruação já registrada" time="0.000250786">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-08] hasAnyContent" time="0.000264681">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-48] avisa (sem bloquear) sangramento maior que 15 dias" time="0.000180715">
         </testcase>
-        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-09] tolera entrada nula ou com tipos inesperados" time="0.000126998">
+        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-49] avisa intervalo longo desde o ciclo anterior" time="0.000142689">
+        </testcase>
+        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-50] data de início inválida interrompe a validação com erro" time="0.00018022">
+        </testcase>
+        <testcase classname="tests/unit/cycle.test.ts" name="validação — sobreposição e avisos &gt; [UT-CYC-51] ao editar, o próprio ciclo é ignorado na checagem de duplicidade" time="0.000157931">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/reminders.test.ts" timestamp="2026-12-03T04:19:15.923Z" hostname="vm" tests="15" failures="0" errors="0" skipped="0" time="0.007128041">
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-01] tudo desligado por padrão" time="0.002163958">
+    <testsuite name="tests/unit/export.test.ts" timestamp="2026-12-03T05:27:48.093Z" hostname="vm" tests="6" failures="0" errors="0" skipped="0" time="0.018148923">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-01] protege contra injeção de fórmula em planilhas" time="0.002085173">
         </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-02] dispara somente depois do horário configurado" time="0.000469331">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-02] escapa separador, aspas e quebra de linha" time="0.000311842">
         </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-03] às 20h: registro diário, previsão e lembrete personalizado do dia" time="0.000210773">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-03] CSV do histórico traz rótulos legíveis e todas as categorias" time="0.01335146">
         </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-04] não repete lembretes já disparados no dia" time="0.000161541">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-04] CSV respeita o filtro de período" time="0.000317011">
         </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-05] não lembra de registrar quem já registrou hoje" time="0.000719443">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-05] CSV vazio mantém o cabeçalho" time="0.000153522">
         </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-06] previsão fora da antecedência não dispara; previsão no dia dispara com texto próprio" time="0.000307534">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-07] sintomas só durante a menstruação" time="0.000161373">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-08] lembrete personalizado respeita o dia da semana" time="0.000107986">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(00:00) = 0" time="0.000159829">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(23:59) = 1439" time="0.000066124">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(24:00) = null" time="0.000063411">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(9:00) = null" time="0.000057976">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(aa:bb) = null" time="0.000059219">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-10] normaliza configurações corrompidas sem quebrar" time="0.000502509">
-        </testcase>
-        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-11] limpeza das chaves antigas" time="0.000193678">
+        <testcase classname="tests/unit/export.test.ts" name="exportação &gt; [UT-EXP-06] nome de arquivo previsível" time="0.00028098">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/sound-messages-content.test.ts" timestamp="2026-12-03T04:19:15.926Z" hostname="vm" tests="15" failures="0" errors="0" skipped="0" time="0.009716907">
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-01] sons vêm desligados por padrão (nada toca sem consentimento)" time="0.002359083">
+    <testsuite name="tests/unit/format.test.ts" timestamp="2026-12-03T05:27:48.094Z" hostname="vm" tests="13" failures="0" errors="0" skipped="0" time="0.006981135">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-01] o ambiente de teste está realmente em UTC-3 (pré-condição dos testes de regressão)" time="0.001763498">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-02] volume zero é silêncio; volume aplica proporcionalmente" time="0.00029722">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-02] DEF-001: formatShort mostra o mesmo dia da data ISO" time="0.001076407">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-03] volume é limitado a 0–1 e valores inválidos voltam ao padrão" time="0.000309169">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-03] DEF-002: cabeçalho do calendário mostra o mês correto" time="0.000256806">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-04] todos os eventos têm notas audíveis e curtas (&lt; 1 s)" time="0.000523452">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-04] formatos longos, curtos e com dia da semana" time="0.000302009">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-01] sem registros convida a registrar" time="0.0004619">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-05] todayISO usa a data local do aparelho" time="0.000364076">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-02] durante a menstruação" time="0.000276485">
+        <testcase classname="tests/unit/format.test.ts" name="formatação de datas (fuso America/Sao_Paulo) &gt; [UT-FMT-06] isoToLocalDate cria data local ao meio-dia" time="0.000756079">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-03] previsão próxima é apresentada como estimativa" time="0.000241581">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(0) = hoje" time="0.000163111">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-04] previsão vencida fala de variação, sem alarmismo" time="0.000256037">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(1) = amanhã" time="0.0000647">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-05] janela fértil lembra que não é contraceptivo" time="0.000135753">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(-1) = ontem" time="0.000060506">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-01] todos os artigos têm categoria válida, seções e ids únicos" time="0.001100518">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(5) = em 5 dias" time="0.000054525">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-02] linguagem responsável: não promete diagnóstico nem contracepção" time="0.000383343">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-07] relativeDaysLabel(-3) = há 3 dias" time="0.000068717">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-03] filtro por categoria" time="0.000549761">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-08] saudação conforme o horário, com e sem nome" time="0.000149955">
         </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-01] padrões seguros: sons e lembretes desligados, tema do sistema" time="0.000167106">
-        </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-02] normaliza armazenamento corrompido" time="0.000380375">
-        </testcase>
-        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-03] tema resolvido a partir do sistema" time="0.000142651">
+        <testcase classname="tests/unit/format.test.ts" name="textos auxiliares &gt; [UT-FMT-09] pluralize" time="0.00013888">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/statistics.test.ts" timestamp="2026-12-03T04:19:15.929Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="0.040154314">
-        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-01] lista vazia não inventa valores" time="0.005221714">
+    <testsuite name="tests/unit/insights.test.ts" timestamp="2026-12-03T05:27:48.097Z" hostname="vm" tests="7" failures="0" errors="0" skipped="0" time="0.017312065">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-01] sem dados não gera insights" time="0.002153894">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-02] um único valor tem desvio zero" time="0.00179313">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-02] ciclos regulares: comparação, variação, sintoma recorrente e humor por fase" time="0.011546605">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-03] mediana com quantidade par e desvio-padrão amostral" time="0.000812137">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-03] sintoma recorrente informa a faixa de dias do ciclo" time="0.000523866">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-04] ignora valores não finitos" time="0.000233674">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-04] ciclos irregulares geram aviso de variação alta" time="0.00022968">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-05] ciclos regulares: duração, menstruação e ciclo atual em andamento" time="0.014269826">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-05] um único ciclo completo não gera padrão" time="0.00019533">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-06] sinaliza ciclos fora da faixa de referência, com motivo descritivo" time="0.000934875">
+        <testcase classname="tests/unit/insights.test.ts" name="insights pessoais &gt; [UT-INS-06] nenhum insight usa linguagem de diagnóstico e todos informam a base" time="0.000893579">
         </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-07] sinaliza sangramento maior que 8 dias" time="0.00037643">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-08] agrega sintomas e humor dentro de cada ciclo" time="0.002269573">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-09] frequência de sintomas ordenada e com percentual sobre dias registrados" time="0.00085315">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-10] sem registros → frequência vazia" time="0.000449439">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-11] série de humor ignora dias sem humor reconhecido" time="0.000894206">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-12] frequência de humores" time="0.000433675">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-13] séries e médias de métricas" time="0.001541372">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-14] início de cada período" time="0.000462731">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-15] filtro por data inclui as bordas" time="0.000605746">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-16] relatório usa apenas registros do período" time="0.003042256">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-17] relatório vazio sem dados não inventa números" time="0.000669667">
-        </testcase>
-        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-18] sequência de dias registrados" time="0.000757321">
+        <testcase classname="tests/unit/insights.test.ts" name="regressão de texto &gt; [UT-INS-07] ciclos de mesma duração não geram texto &apos;entre 28 e 28 dias&apos;" time="0.000243295">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/validation.test.ts" timestamp="2026-12-03T04:19:15.933Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.009229094">
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-01] registro diário válido normaliza observações vazias para null" time="0.003152138">
+    <testsuite name="tests/unit/metrics.test.ts" timestamp="2026-12-03T05:27:48.099Z" hostname="vm" tests="19" failures="0" errors="0" skipped="0" time="0.019087511">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-01] codifica e decodifica sem perda (ida e volta)" time="0.002470999">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-02] registro diário rejeita data e fluxo inválidos" time="0.000645703">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-02] mantém compatibilidade com registros antigos (só sintomas simples)" time="0.000371434">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-03] observações: 2000 caracteres aceitos, 2001 rejeitados" time="0.000370906">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-03] descarta valores desconhecidos, duplicados e fora de faixa" time="0.000215279">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-04] humor: valores fora do catálogo e intensidade fora de 1–5 são rejeitados" time="0.000931761">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 0) = true" time="0.00030444">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-05] ciclo: fim antes do início é rejeitado" time="0.0003484">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 3) = true" time="0.000137809">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-06] preferências de ciclo: limites 15/90 e 1/15" time="0.000354781">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(cramps, 4) = false" time="0.000076821">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-07] credenciais: e-mail inválido e senha curta" time="0.000548773">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(energy, 0) = false" time="0.000068664">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-08] troca de senha exige letras, números e confirmação igual" time="0.000341083">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(energy, 5) = true" time="0.000065818">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-09] perfil: nome vazio vira null; nome longo é rejeitado" time="0.000189823">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 0) = true" time="0.000079554">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-10] lembrete personalizado: horário, título e dias" time="0.000510383">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 16) = true" time="0.000066523">
         </testcase>
-        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-11] parseOptionalInt" time="0.000210561">
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 16.5) = false" time="0.000061064">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, 6.5) = true" time="0.000062409">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(sleep_hours, NaN) = false" time="0.000095911">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-04] isValidMetric(unknown, 1) = false" time="0.000064365">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-05] encodeSymptoms ignora métricas inválidas e entradas vazias" time="0.000165378">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-06] sanitizeStoredSymptoms normaliza listas vindas do cliente" time="0.000139776">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-07] rótulos legíveis" time="0.012190093">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-08] hasAnyContent" time="0.000251774">
+        </testcase>
+        <testcase classname="tests/unit/metrics.test.ts" name="métricas do registro diário &gt; [UT-MET-09] tolera entrada nula ou com tipos inesperados" time="0.000180875">
         </testcase>
     </testsuite>
-    <testsuite name="tests/unit/wellbeing.test.ts" timestamp="2026-12-03T04:19:15.939Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="0.015663447">
-        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-01] duração do ciclo de cada técnica" time="0.001901039">
+    <testsuite name="tests/unit/reminders.test.ts" timestamp="2026-12-03T05:27:48.103Z" hostname="vm" tests="15" failures="0" errors="0" skipped="0" time="0.00763822">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-01] tudo desligado por padrão" time="0.002329177">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-02] etapas na ordem certa com contagem regressiva" time="0.001415729">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-02] dispara somente depois do horário configurado" time="0.000567557">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-03] o personagem enche ao inspirar, fica cheio ao segurar e esvazia ao expirar" time="0.000331299">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-03] às 20h: registro diário, previsão e lembrete personalizado do dia" time="0.000256948">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-04] termina exatamente no fim dos ciclos; tempo negativo é tratado como zero" time="0.000186113">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-04] não repete lembretes já disparados no dia" time="0.000117692">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-05] ciclos para a duração escolhida (mínimo 1)" time="0.000187377">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-05] não lembra de registrar quem já registrou hoje" time="0.000759865">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-06] frases guiadas mudam ao longo do tempo e há mensagem final" time="0.000284388">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-06] previsão fora da antecedência não dispara; previsão no dia dispara com texto próprio" time="0.000271358">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(0) = 0:00" time="0.000128117">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-07] sintomas só durante a menstruação" time="0.000143389">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(5) = 0:05" time="0.000069413">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-08] lembrete personalizado respeita o dia da semana" time="0.000103706">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(59.2) = 1:00" time="0.000070879">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(00:00) = 0" time="0.000203699">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(180) = 3:00" time="0.000160254">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(23:59) = 1439" time="0.000070858">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(-3) = 0:00" time="0.000154589">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(24:00) = null" time="0.000059667">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-08] itens automáticos são marcados pelos dados reais do dia" time="0.000337025">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(9:00) = null" time="0.000057808">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-09] marcações manuais somam ao progresso e lista vazia não divide por zero" time="0.000118936">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-09] timeToMinutes(aa:bb) = null" time="0.000074657">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-10] sessões: semana, minutos e sequência de dias" time="0.000348646">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-10] normaliza configurações corrompidas sem quebrar" time="0.000509171">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-11] armazenamento corrompido é normalizado sem quebrar" time="0.000403506">
+        <testcase classname="tests/unit/reminders.test.ts" name="lembretes &gt; [UT-REM-11] limpeza das chaves antigas" time="0.000262729">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-12] noites vêm apenas de registros com dados de sono, no período" time="0.006721917">
+    </testsuite>
+    <testsuite name="tests/unit/sound-messages-content.test.ts" timestamp="2026-12-03T05:27:48.106Z" hostname="vm" tests="15" failures="0" errors="0" skipped="0" time="0.010651844">
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-01] sons vêm desligados por padrão (nada toca sem consentimento)" time="0.002680254">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-13] resumo: médias, noites curtas e melhor noite" time="0.00052964">
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-02] volume zero é silêncio; volume aplica proporcionalmente" time="0.000291038">
         </testcase>
-        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-14] personagem e rótulo de horas" time="0.00027517">
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-03] volume é limitado a 0–1 e valores inválidos voltam ao padrão" time="0.000243481">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="identidade sonora &gt; [UT-SND-04] todos os eventos têm notas audíveis e curtas (&lt; 1 s)" time="0.000375206">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-01] sem registros convida a registrar" time="0.00039897">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-02] durante a menstruação" time="0.000309576">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-03] previsão próxima é apresentada como estimativa" time="0.00028411">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-04] previsão vencida fala de variação, sem alarmismo" time="0.000190261">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="mensagens contextuais &gt; [UT-MSG-05] janela fértil lembra que não é contraceptivo" time="0.000128737">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-01] todos os artigos têm categoria válida, seções e ids únicos" time="0.001408502">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-02] linguagem responsável: não promete diagnóstico nem contracepção" time="0.000520505">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="central de informações &gt; [UT-CNT-03] filtro por categoria" time="0.000603438">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-01] padrões seguros: sons e lembretes desligados, tema do sistema" time="0.00020805">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-02] normaliza armazenamento corrompido" time="0.000443788">
+        </testcase>
+        <testcase classname="tests/unit/sound-messages-content.test.ts" name="preferências do aparelho &gt; [UT-DEV-03] tema resolvido a partir do sistema" time="0.000217376">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/statistics.test.ts" timestamp="2026-12-03T05:27:48.109Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="0.017800772">
+        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-01] lista vazia não inventa valores" time="0.002360362">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-02] um único valor tem desvio zero" time="0.000688336">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-03] mediana com quantidade par e desvio-padrão amostral" time="0.000320054">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="summarize (estatística descritiva) &gt; [UT-STA-04] ignora valores não finitos" time="0.000108584">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-05] ciclos regulares: duração, menstruação e ciclo atual em andamento" time="0.008384517">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-06] sinaliza ciclos fora da faixa de referência, com motivo descritivo" time="0.000306989">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-07] sinaliza sangramento maior que 8 dias" time="0.000116133">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="resumo por ciclo &gt; [UT-STA-08] agrega sintomas e humor dentro de cada ciclo" time="0.000690463">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-09] frequência de sintomas ordenada e com percentual sobre dias registrados" time="0.000249051">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-10] sem registros → frequência vazia" time="0.000111853">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-11] série de humor ignora dias sem humor reconhecido" time="0.000270569">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-12] frequência de humores" time="0.000190448">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="frequências e séries &gt; [UT-STA-13] séries e médias de métricas" time="0.000436183">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-14] início de cada período" time="0.00014702">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-15] filtro por data inclui as bordas" time="0.000181633">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-16] relatório usa apenas registros do período" time="0.000986735">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-17] relatório vazio sem dados não inventa números" time="0.000172481">
+        </testcase>
+        <testcase classname="tests/unit/statistics.test.ts" name="filtros e relatório por período &gt; [UT-STA-18] sequência de dias registrados" time="0.000218387">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/validation.test.ts" timestamp="2026-12-03T05:27:48.113Z" hostname="vm" tests="11" failures="0" errors="0" skipped="0" time="0.009500995">
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-01] registro diário válido normaliza observações vazias para null" time="0.003182301">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-02] registro diário rejeita data e fluxo inválidos" time="0.0006347">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-03] observações: 2000 caracteres aceitos, 2001 rejeitados" time="0.000365817">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-04] humor: valores fora do catálogo e intensidade fora de 1–5 são rejeitados" time="0.000971077">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-05] ciclo: fim antes do início é rejeitado" time="0.000371127">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-06] preferências de ciclo: limites 15/90 e 1/15" time="0.000466345">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-07] credenciais: e-mail inválido e senha curta" time="0.000581527">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-08] troca de senha exige letras, números e confirmação igual" time="0.000319954">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-09] perfil: nome vazio vira null; nome longo é rejeitado" time="0.000187872">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-10] lembrete personalizado: horário, título e dias" time="0.000549327">
+        </testcase>
+        <testcase classname="tests/unit/validation.test.ts" name="validação de formulários &gt; [UT-VAL-11] parseOptionalInt" time="0.000199273">
+        </testcase>
+    </testsuite>
+    <testsuite name="tests/unit/wellbeing.test.ts" timestamp="2026-12-03T05:27:48.115Z" hostname="vm" tests="18" failures="0" errors="0" skipped="0" time="0.013349044">
+        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-01] duração do ciclo de cada técnica" time="0.001696364">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-02] etapas na ordem certa com contagem regressiva" time="0.001244715">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-03] o personagem enche ao inspirar, fica cheio ao segurar e esvazia ao expirar" time="0.000283608">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-04] termina exatamente no fim dos ciclos; tempo negativo é tratado como zero" time="0.0002083">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="respiração guiada &gt; [UT-WB-05] ciclos para a duração escolhida (mínimo 1)" time="0.00012663">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-06] frases guiadas mudam ao longo do tempo e há mensagem final" time="0.000179074">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(0) = 0:00" time="0.000152797">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(5) = 0:05" time="0.000057919">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(59.2) = 1:00" time="0.000056156">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(180) = 3:00" time="0.000102803">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="meditação e relógio &gt; [UT-WB-07] formatClock(-3) = 0:00" time="0.000106507">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-08] itens automáticos são marcados pelos dados reais do dia" time="0.000267334">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-09] marcações manuais somam ao progresso e lista vazia não divide por zero" time="0.000098218">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-10] sessões: semana, minutos e sequência de dias" time="0.000261752">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="rotina de autocuidado &gt; [UT-WB-11] armazenamento corrompido é normalizado sem quebrar" time="0.000349438">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-12] noites vêm apenas de registros com dados de sono, no período" time="0.005699055">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-13] resumo: médias, noites curtas e melhor noite" time="0.000536675">
+        </testcase>
+        <testcase classname="tests/unit/wellbeing.test.ts" name="sono &gt; [UT-WB-14] personagem e rótulo de horas" time="0.000225592">
         </testcase>
     </testsuite>
 </testsuites>

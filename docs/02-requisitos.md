@@ -34,6 +34,7 @@ O Bloom é um aplicativo web responsivo (desktop, tablet e smartphone) para regi
 | RF-24 | Respiração guiada (3 técnicas) e meditação com cronômetro, pausa e registro de sessões | Bem-estar |
 | RF-25 | Registro de sono (qualidade e horas) sem apagar os demais dados do dia, com histórico de 14 noites | Sono |
 | RF-26 | Rotina diária de autocuidado com itens marcados manualmente ou automaticamente a partir dos registros | Home |
+| RF-27 | Mascote do Bloom como favicon e ícone de tela inicial (SVG, PNG, ICO e manifest), gerado do mesmo componente usado no app | Identidade |
 
 ## Requisitos de qualidade (não funcionais)
 

@@ -1,6 +1,6 @@
 # Métricas reais de execução
 
-Gerado automaticamente por `npm run metrics` em 2026-12-03T04:19:16.133Z.
+Gerado automaticamente por `npm run metrics` em 2026-12-03T05:27:48.319Z.
 Fontes: reports/vitest/results.json, reports/playwright/results.json, reports/coverage/coverage-summary.json.
 
 ## Testes por nível
@@ -29,4 +29,4 @@ Escopo da cobertura: `src/domain`, `src/services`, `src/lib`, `src/hooks` (regra
 
 | Identificados | Corrigidos | Pendentes |
 |---:|---:|---:|
-| 26 | 26 | 0 |
+| 28 | 28 | 0 |

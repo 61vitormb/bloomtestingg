@@ -24,17 +24,10 @@ export interface DayMarks {
   logged: ReadonlySet<string>;
 }
 
-const PHASE_TINT: Record<CyclePhase, string> = {
-  menstrual: "bg-phase-menstrual-soft/45",
-  follicular: "bg-phase-follicular-soft/45",
-  ovulatory: "bg-phase-ovulatory-soft/45",
-  luteal: "bg-phase-luteal-soft/45",
-};
-
 /**
- * Célula de dia com a mesma linguagem visual em todo o app: número + Bloomie.
- * Registrado = personagem sólido; estimativa = personagem tracejado ("fantasma");
- * fase estimada = fundo levemente tingido.
+ * Célula de dia minimalista: círculo cheio = menstruação registrada; tracejado =
+ * estimativa; contorno = período fértil; o Bloomie do humor aparece pequeno
+ * embaixo do número. A fase estimada continua no rótulo acessível.
  */
 export function DayCell({
   iso,
@@ -81,14 +74,13 @@ export function DayCell({
   ]
     .filter(Boolean)
     .join(", ");
-  const showBloomie = spec && kind !== "phase" && kind !== "fertile";
-  const dims =
+  const showMood = spec && kind === "mood";
+  const circle =
     size === "sm"
-      ? "h-12 w-9"
+      ? "size-8 text-xs"
       : size === "lg"
-        ? "h-[58px] w-full max-w-[64px] md:h-[78px]"
-        : "h-14 w-11";
-  const bloomieSize = size === "lg" ? 30 : 22;
+        ? "size-10 text-sm md:size-12"
+        : "size-9 text-sm";
   return (
     <button
       type="button"
@@ -100,44 +92,38 @@ export function DayCell({
       data-kind={
         isRecorded ? "recorded" : isPredicted ? "predicted" : isFertile ? "fertile" : "none"
       }
-      className={cn(
-        "press relative mx-auto flex flex-col items-center justify-start gap-0.5 rounded-2xl pt-1 transition-all duration-200",
-        dims,
-        isRecorded
-          ? "bg-phase-menstrual-soft"
-          : isFertile
-            ? "bg-phase-ovulatory-soft"
-            : phase && !isPredicted
-              ? PHASE_TINT[phase]
-              : "hover:bg-secondary",
-        isToday && "ring-2 ring-foreground/80",
-        selected && "z-10 scale-105 bg-card shadow-[var(--shadow-lift)] ring-2 ring-primary",
-      )}
+      className="press group relative mx-auto flex flex-col items-center gap-0.5 py-0.5"
     >
       <span
         className={cn(
-          "text-[11px] leading-none font-extrabold tabular-nums md:text-xs",
+          "flex items-center justify-center rounded-full font-bold tabular-nums transition-all duration-200",
+          circle,
           isRecorded
-            ? "text-phase-menstrual"
-            : isToday
-              ? "text-foreground"
-              : "text-muted-foreground",
+            ? "bg-[#f15b65] text-white shadow-[0_6px_14px_-6px_rgb(232_61_82/0.7)]"
+            : isOvulation
+              ? "bg-[#f8b5cc] text-[#9b1c35]"
+              : isPredicted
+                ? "border-2 border-dashed border-[#f15b65]/60 text-[#e83d52]"
+                : isFertile
+                  ? "border-2 border-[#f47ba8]/70 text-foreground"
+                  : isToday
+                    ? "border-2 border-[#e83d52] text-foreground"
+                    : "text-foreground group-hover:bg-secondary",
+          isToday &&
+            (isRecorded || isFertile || isPredicted || isOvulation) &&
+            "ring-2 ring-[#e83d52] ring-offset-2 ring-offset-card",
+          selected && !isToday && "ring-2 ring-foreground/70 ring-offset-2 ring-offset-card",
         )}
       >
         {Number(iso.slice(-2))}
       </span>
-      {showBloomie ? (
-        <Bloomie
-          character={spec}
-          size={bloomieSize}
-          variant={estimated ? "ghost" : "solid"}
-          blink={false}
-        />
-      ) : isFertile ? (
-        <span className="mt-1.5 size-2 rounded-full bg-phase-ovulatory/60" aria-hidden="true" />
-      ) : marks.logged.has(iso) ? (
-        <span className="mt-1.5 size-1.5 rounded-full bg-primary" aria-hidden="true" />
-      ) : null}
+      <span className="flex h-4 items-center justify-center" aria-hidden="true">
+        {showMood ? (
+          <Bloomie character={spec} size={size === "lg" ? 18 : 15} blink={false} />
+        ) : marks.logged.has(iso) ? (
+          <span className="size-1.5 rounded-full bg-primary/70" />
+        ) : null}
+      </span>
     </button>
   );
 }
@@ -145,29 +131,20 @@ export function DayCell({
 export function CalendarLegend({ className }: { className?: string }) {
   const items = [
     {
-      label: "Menstruação registrada",
-      el: <Bloomie character="phase-menstrual" size={22} blink={false} />,
+      label: "Menstruação",
+      el: <span className="size-4 rounded-full bg-[#f15b65]" />,
     },
     {
       label: "Menstruação estimada",
-      el: <Bloomie character="phase-menstrual" size={22} variant="ghost" />,
+      el: <span className="size-4 rounded-full border-2 border-dashed border-[#f15b65]/60" />,
     },
     {
-      label: "Ovulação estimada",
-      el: <Bloomie character="phase-ovulatory" size={22} variant="ghost" />,
+      label: "Período fértil",
+      el: <span className="size-4 rounded-full border-2 border-[#f47ba8]/70" />,
     },
-    {
-      label: "Janela fértil estimada",
-      el: (
-        <span className="size-4 rounded-md bg-phase-ovulatory-soft ring-1 ring-phase-ovulatory/40" />
-      ),
-    },
-    { label: "Humor registrado", el: <Bloomie character="happy" size={22} blink={false} /> },
-    {
-      label: "Folicular (estim.)",
-      el: <span className="size-4 rounded-md bg-phase-follicular-soft" />,
-    },
-    { label: "Lútea (estim.)", el: <span className="size-4 rounded-md bg-phase-luteal-soft" /> },
+    { label: "Ovulação estimada", el: <span className="size-4 rounded-full bg-[#f8b5cc]" /> },
+    { label: "Hoje", el: <span className="size-4 rounded-full border-2 border-[#e83d52]" /> },
+    { label: "Humor registrado", el: <Bloomie character="happy" size={18} blink={false} /> },
   ];
   return (
     <ul

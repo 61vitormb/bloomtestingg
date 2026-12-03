@@ -526,5 +526,46 @@
       "E2E-18"
     ],
     "correcao": "Execução com 2 workers (playwright.config.ts); navigate() espera a URL de destino (até 30 s); E2E-18 avança o relógio com clock.fastForward e tem 120 s; E2E-08 aguarda o estado de erro por até 40 s. tests/e2e/support/nav.ts, bem-estar.spec.ts, fluxos-negativos.spec.ts"
+  },
+  {
+    "id": "DEF-027",
+    "descricao": "Tela Humor no celular com rolagem horizontal (página com 935 px em uma tela de 412 px): os textos para leitor de tela (sr-only, posicionados de forma absoluta) dentro do novo carrossel de personagens escapavam do contêiner de rolagem, que não era um contexto de posicionamento.",
+    "modulo": "Humor (redesign minimalista)",
+    "passos": [
+      "Abrir Humor em um celular (Pixel 7, 412 px)",
+      "Arrastar a tela para o lado"
+    ],
+    "esperado": "Somente o carrossel rola na horizontal; a página não",
+    "obtido": "A página inteira rolava para o lado e a barra de navegação inferior ficava deslocada",
+    "severidade": "Média",
+    "prioridade": "Alta",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Teste E2E-14 (rolagem horizontal)",
+    "evidencias": [
+      "E2E-14",
+      "reports/screenshots/mobile/06-humor.png"
+    ],
+    "correcao": "Carrosséis (Humor, faixa de dias e cartões da Home) passaram a ser contexto de posicionamento (position: relative). src/routes/_authenticated/app.humor.tsx, app.index.tsx, src/components/bloom/DayStrip.tsx"
+  },
+  {
+    "id": "DEF-028",
+    "descricao": "No redesign minimalista da Home, o aviso de modo discreto virou só um ícone: a usuária deixava de ver, em texto, que os números e as fases estavam ocultos.",
+    "modulo": "Home / Privacidade",
+    "passos": [
+      "Ativar o modo discreto em Ajustes",
+      "Abrir a Home"
+    ],
+    "esperado": "Aviso visível 'Modo discreto ativo' com acesso aos Ajustes",
+    "obtido": "Apenas um ícone de olho cortado no cabeçalho",
+    "severidade": "Média",
+    "prioridade": "Alta",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Teste E2E-12",
+    "evidencias": [
+      "E2E-12"
+    ],
+    "correcao": "Aviso em texto restaurado ao lado da data, como link para Ajustes. src/routes/_authenticated/app.index.tsx"
   }
 ]

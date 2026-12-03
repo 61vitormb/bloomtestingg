@@ -1,3 +1,4 @@
+import { Bloomie } from "@/components/bloom/Bloomie";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
@@ -253,20 +254,26 @@ function SettingsScreen() {
     <div className="mx-auto max-w-3xl">
       <PageHeader eyebrow="Ajustes" title="Perfil e preferências" />
 
-      <section className="bloom-card bloom-gradient grain mb-6 flex items-center gap-4 overflow-hidden p-5 text-white">
-        <div
-          className="relative z-10 flex size-16 shrink-0 items-center justify-center rounded-full bg-white/25 text-2xl font-bold backdrop-blur"
-          aria-hidden="true"
-        >
-          {name.slice(0, 1).toUpperCase()}
+      <section className="mb-6 flex flex-col items-center text-center">
+        <div className="relative">
+          <div
+            className="flex size-24 items-center justify-center rounded-full bg-ink text-4xl font-bold text-ink-foreground"
+            aria-hidden="true"
+          >
+            {name.slice(0, 1).toUpperCase()}
+          </div>
+          <span
+            className="absolute -right-1 -bottom-1 flex size-10 items-center justify-center rounded-full bg-card shadow-[var(--shadow-soft)]"
+            aria-hidden="true"
+          >
+            <Bloomie character="hello" size={30} blink={false} />
+          </span>
         </div>
-        <div className="relative z-10 min-w-0">
-          <p className="truncate text-lg font-bold">{name}</p>
-          <p className="truncate text-sm text-white/85">{user?.email}</p>
-          {memberSince ? (
-            <p className="text-xs text-white/75">No Bloom desde {memberSince}</p>
-          ) : null}
-        </div>
+        <p className="font-display mt-3 max-w-full truncate text-xl">{name}</p>
+        <p className="max-w-full truncate text-sm text-muted-foreground">{user?.email}</p>
+        {memberSince ? (
+          <p className="text-xs text-muted-foreground">No Bloom desde {memberSince}</p>
+        ) : null}
       </section>
 
       <div className="space-y-6">

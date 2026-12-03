@@ -177,4 +177,19 @@ test("[E2E-16] tela inicial pública e login", async ({ page }, info) => {
   });
   await page.goto("/entrar?modo=login");
   await page.screenshot({ path: `reports/screenshots/${info.project.name}/00-entrar.png` });
+
+  // o mascote é o favicon e o ícone de tela inicial
+  await expect(page.locator('link[rel="icon"][type="image/svg+xml"]')).toHaveAttribute(
+    "href",
+    "/favicon.svg",
+  );
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute(
+    "href",
+    "/apple-touch-icon.png",
+  );
+  const icon = await page.request.get("/favicon.svg");
+  expect(icon.ok()).toBe(true);
+  expect(await icon.text()).toContain("<svg");
+  const manifest = await (await page.request.get("/site.webmanifest")).json();
+  expect(manifest.icons.map((i: { src: string }) => i.src)).toContain("/icon-512.png");
 });

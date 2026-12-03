@@ -52,7 +52,7 @@ export function DayStrip({
     <ul
       ref={scroller}
       aria-label="Próximos dias"
-      className="scrollbar-none -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pt-1 pb-2 md:mx-0 md:px-0"
+      className="scrollbar-none relative -mx-4 flex snap-x justify-between gap-1 overflow-x-auto px-4 pt-1 pb-2 md:mx-0 md:px-0"
     >
       {days.map((day, i) => {
         const cycleDay = cycleDayForDate(cycles, day);
@@ -70,6 +70,8 @@ export function DayStrip({
         const { spec, kind, estimated } = dayBloomie(facts);
         const isToday = day === today;
         const label = `${formatWeekdayLong(day)}${spec ? `: ${kind === "mood" ? `humor ${spec.name}` : spec.name}${estimated ? " (estimativa)" : ""}` : ""}`;
+        const past = day < today;
+        const showCharacter = spec && kind !== "phase";
         return (
           <li key={day} className="snap-center">
             <button
@@ -79,10 +81,10 @@ export function DayStrip({
               aria-label={label}
               data-day={day}
               className={cn(
-                "press flex w-[62px] flex-col items-center gap-1 rounded-[1.4rem] border px-1 pt-2 pb-2.5 transition-colors",
+                "press flex w-12 flex-col items-center gap-1.5 rounded-full px-1 pt-2.5 pb-2 transition-colors",
                 isToday
-                  ? "border-transparent bg-ink text-ink-foreground shadow-[var(--shadow-lift)]"
-                  : "border-border bg-card hover:bg-secondary",
+                  ? "bg-ink text-ink-foreground shadow-[var(--shadow-lift)]"
+                  : "hover:bg-secondary",
               )}
             >
               <span
@@ -91,23 +93,35 @@ export function DayStrip({
                   isToday ? "opacity-80" : "text-muted-foreground",
                 )}
               >
-                {isToday ? "Hoje" : formatWeekdayShort(day)}
+                {formatWeekdayShort(day).slice(0, 1)}
               </span>
-              <span className="flex h-9 items-center justify-center">
-                {spec ? (
+              <span
+                className={cn(
+                  "flex size-8 items-center justify-center rounded-full text-sm font-extrabold tabular-nums",
+                  isToday && "bg-[#ff858c] text-white",
+                  !isToday && past && "text-muted-foreground/70",
+                )}
+              >
+                {Number(day.slice(8))}
+              </span>
+              <span className="flex h-6 items-center justify-center" aria-hidden="true">
+                {showCharacter ? (
                   <Bloomie
                     character={spec}
-                    size={kind === "phase" ? 26 : 34}
-                    variant={estimated && kind !== "phase" ? "ghost" : "solid"}
+                    size={22}
+                    variant={estimated ? "ghost" : "solid"}
                     blink={false}
                     delay={i * 0.3}
-                    className={kind === "phase" ? "opacity-60" : undefined}
                   />
                 ) : (
-                  <span className="size-2 rounded-full bg-border" aria-hidden="true" />
+                  <span
+                    className={cn(
+                      "size-1 rounded-full",
+                      isToday ? "bg-white/50" : "bg-transparent",
+                    )}
+                  />
                 )}
               </span>
-              <span className="text-sm font-extrabold tabular-nums">{Number(day.slice(8))}</span>
             </button>
           </li>
         );

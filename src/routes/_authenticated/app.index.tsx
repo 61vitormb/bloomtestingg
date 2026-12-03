@@ -3,22 +3,23 @@ import { useEffect, useMemo } from "react";
 import {
   Activity,
   ArrowRight,
+  CalendarDays,
   Check,
   Droplet,
   EyeOff,
   Moon,
   NotebookPen,
-  Play,
   Smile,
+  Sparkles,
   Zap,
 } from "lucide-react";
 import { Bloomie } from "@/components/bloom/Bloomie";
+import { BloomMark } from "@/components/bloom/BloomLogo";
 import { CycleRing } from "@/components/bloom/CycleRing";
 import type { FlowerSection } from "@/components/bloom/DayFlower";
 import { DayStrip } from "@/components/bloom/DayStrip";
 import { ErrorState, LoadingBloom } from "@/components/bloom/Feedback";
 import { useLogSheet } from "@/components/bloom/LogSheetContext";
-import { MoodShape } from "@/components/bloom/MoodShape";
 import { PHASE_INFO, moodLabel } from "@/domain/catalog";
 import { addDays } from "@/domain/cycle";
 import { currentBloomie, WELLBEING_BLOOMIES } from "@/domain/bloomies";
@@ -82,8 +83,8 @@ function HomeScreen() {
     }
   }, [preferences.data, preferences.isFetching, navigate]);
 
-  const daily = dailyLogs.data ?? [];
-  const moods = moodLogs.data ?? [];
+  const daily = useMemo(() => dailyLogs.data ?? [], [dailyLogs.data]);
+  const moods = useMemo(() => moodLogs.data ?? [], [moodLogs.data]);
   const todayDaily = daily.find((l) => l.log_date === today) ?? null;
   const todayMood = moods.find((l) => l.log_date === today) ?? null;
   const decodedToday = decodeSymptoms(todayDaily?.symptoms);
@@ -92,13 +93,6 @@ function HomeScreen() {
   const logged = useMemo(
     () => new Set([...daily, ...moods].map((l) => l.log_date)),
     [daily, moods],
-  );
-  const recentMoods = useMemo(
-    () =>
-      moods
-        .filter((m) => m.moods.length && m.log_date >= addDays(today, -6) && m.log_date <= today)
-        .slice(0, 7),
-    [moods, today],
   );
   const topSymptoms = useMemo(
     () => symptomFrequency(filterByDate(daily, addDays(today, -90), today)).slice(0, 4),
@@ -145,11 +139,38 @@ function HomeScreen() {
     headline = `Menstruação ${Math.abs(days)} ${Math.abs(days) === 1 ? "dia" : "dias"} após a estimativa`;
   else headline = `Dia ${overview.dayOfCycle} do ciclo`;
 
+  const moodToday = todayMood?.moods[0] ?? null;
+  const sleepValue =
+    lastNight?.hours != null
+      ? hoursLabel(lastNight.hours)
+      : sleep.avgHours !== null
+        ? hoursLabel(sleep.avgHours)
+        : "—";
+
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-5xl space-y-7">
+      {/* Marca centralizada */}
+      <header className="relative flex min-h-12 items-center justify-center animate-fade-up">
+        <Link
+          to="/app"
+          aria-label="Bloom, início"
+          className="press inline-flex items-center gap-2 rounded-full px-2 py-1"
+        >
+          <BloomMark animated className="size-10" />
+          <span className="font-display text-2xl tracking-tight">bloom</span>
+        </Link>
+        <Link
+          to="/app/calendario"
+          aria-label="Abrir calendário"
+          className="press absolute right-0 flex size-11 items-center justify-center rounded-full text-foreground hover:bg-secondary"
+        >
+          <CalendarDays className="size-5" aria-hidden="true" />
+        </Link>
+      </header>
+
       {/* Saudação */}
-      <header className="animate-fade-up">
-        <div className="flex items-center justify-between gap-3">
+      <div className="animate-fade-up">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="eyebrow first-letter:uppercase">{formatWeekdayLong(today)}</p>
           {discreet ? (
             <Link
@@ -160,26 +181,19 @@ function HomeScreen() {
             </Link>
           ) : null}
         </div>
-        <h1 className="font-display mt-1 text-[2.1rem] leading-[1.05] md:text-5xl">
+        <h1 className="font-display mt-1 text-[1.9rem] leading-tight md:text-4xl">
           {greeting()}
           {name ? `, ${name}` : ""}!
         </h1>
-        <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted-foreground">
+        <p className="mt-1 max-w-xl text-sm leading-relaxed text-muted-foreground">
           {overview.dayOfCycle && !discreet ? (
             <>
-              Você está no{" "}
-              <span className="rounded-full bg-accent px-2 py-0.5 font-bold text-accent-foreground">
-                dia {overview.dayOfCycle}
-              </span>{" "}
-              do ciclo
+              Hoje é seu <strong className="text-foreground">{overview.dayOfCycle}º dia</strong>
               {phase ? (
                 <>
-                  , na{" "}
-                  <span
-                    className="rounded-full px-2 py-0.5 font-bold"
-                    style={{ background: phase.soft, color: phase.color }}
-                  >
-                    fase {phase.label.toLowerCase()}
+                  {" "}
+                  · fase <span style={{ color: phase.color }}>
+                    {phase.label.toLowerCase()}
                   </span>{" "}
                   estimada
                 </>
@@ -192,7 +206,7 @@ function HomeScreen() {
             </>
           )}
         </p>
-      </header>
+      </div>
 
       {/* Calendário horizontal */}
       <section aria-label="Seus próximos dias" className="animate-fade-up">
@@ -208,240 +222,186 @@ function HomeScreen() {
         />
       </section>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
-        {/* Personagem principal */}
-        <section
-          aria-labelledby="hero-title"
-          className="grain relative mt-10 overflow-visible rounded-[2.25rem] p-6 pt-24 text-white shadow-[var(--shadow-lift)] animate-scale-in md:pt-28"
-          style={{
-            background: `radial-gradient(120% 100% at 85% 0%, color-mix(in oklab, ${hero.spec.color} 55%, white) 0%, transparent 55%), linear-gradient(150deg, color-mix(in oklab, ${hero.spec.color} 80%, white) 0%, ${hero.spec.color} 55%, color-mix(in oklab, ${hero.spec.color} 75%, #6e0f2c) 100%)`,
-          }}
-        >
+      {/* Anel do ciclo com o personagem do momento */}
+      <section aria-labelledby="hero-title" className="text-center">
+        <div className="relative mx-auto w-full max-w-[330px] animate-scale-in">
+          <div
+            aria-hidden="true"
+            className="absolute inset-[10%] rounded-full opacity-35 blur-3xl"
+            style={{ background: hero.spec.color }}
+          />
+          <CycleRing
+            cycleStart={overview.lastPeriodStart}
+            cycleLength={overview.cycleLength.value}
+            today={today}
+            dayOfCycle={overview.dayOfCycle}
+            recorded={model.recorded}
+            predicted={model.predicted}
+            fertile={model.fertile}
+            ovulation={model.ovulation}
+            loggedDays={logged}
+            discreet={discreet}
+            label={`${headline}${phase && !discreet ? `. Fase estimada: ${phase.label}` : ""}`}
+            className="max-w-[330px]"
+          >
+            <div className="flex size-[108%] shrink-0 flex-col items-center justify-end rounded-full bg-card pb-[15%] shadow-[0_10px_30px_-12px_rgb(232_61_82/0.35)]">
+              <p className="text-[10px] font-bold text-muted-foreground">
+                Hoje, {formatShort(today)}
+              </p>
+              <p className="font-display mt-0.5 max-w-[80%] text-[15px] leading-tight text-balance">
+                {headline}
+              </p>
+            </div>
+          </CycleRing>
           <div
             key={hero.spec.id}
-            className="bloomie-pop absolute -top-14 right-4 md:-top-16 md:right-8"
+            className="bloomie-pop absolute top-[25%] left-1/2 -translate-x-1/2"
           >
             <Bloomie
               character={hero.spec}
-              size={170}
+              size={84}
               float
-              glow
               interactive
               label={`Personagem do momento: ${hero.spec.name}`}
             />
           </div>
-          <div className="relative z-10 max-w-[62%] sm:max-w-[70%]">
-            <p className="text-xs font-bold tracking-wide text-white/85 uppercase">
-              {hero.source === "mood"
-                ? "Hoje você está"
-                : hero.source === "phase"
-                  ? "Seu momento do ciclo"
-                  : "Olá!"}
-            </p>
-            <h2 id="hero-title" className="font-display mt-1 text-3xl leading-tight">
-              {hero.source === "welcome" ? "Vamos começar?" : hero.spec.name}
-            </h2>
-            <p className="mt-1 text-sm text-white/90">
-              {hero.source === "welcome" ? message.body : hero.spec.feeling}
-            </p>
-          </div>
-          <div className="relative z-10 mt-5 flex flex-wrap gap-2">
-            <Link
-              to="/app/humor"
-              className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-white px-4 text-sm font-extrabold text-[#9b1c35] shadow-[var(--shadow-soft)]"
-            >
-              Como você está?
-            </Link>
-            <button
-              type="button"
-              onClick={() => openLog(today)}
-              className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-white/20 px-4 text-sm font-bold backdrop-blur hover:bg-white/30"
-            >
-              Registrar o dia <ArrowRight className="size-4" aria-hidden="true" />
-            </button>
-          </div>
-        </section>
+        </div>
 
-        {/* Ciclo */}
-        <section
-          aria-labelledby="ring-title"
-          className="bloom-card blush-gradient relative overflow-hidden p-5 lg:mt-10"
-        >
-          <div className="flex items-start justify-between gap-2">
-            <div>
-              <h2 id="ring-title" className="font-display text-lg">
-                Seu ciclo
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Estimativas a partir dos seus registros
-              </p>
-            </div>
-            <Link to="/app/calendario" className="text-xs font-bold text-primary">
-              Calendário
-            </Link>
-          </div>
-          <div className="mt-2 grid items-center gap-4 sm:grid-cols-[minmax(0,1fr)_auto]">
-            <CycleRing
-              cycleStart={overview.lastPeriodStart}
-              cycleLength={overview.cycleLength.value}
-              today={today}
-              dayOfCycle={overview.dayOfCycle}
-              recorded={model.recorded}
-              predicted={model.predicted}
-              fertile={model.fertile}
-              ovulation={model.ovulation}
-              loggedDays={logged}
-              discreet={discreet}
-              label={`${headline}${phase && !discreet ? `. Fase estimada: ${phase.label}` : ""}`}
-              className="max-w-[250px]"
-            >
-              <p className="text-[11px] font-bold text-muted-foreground">
-                Hoje, {formatShort(today)}
-              </p>
-              <p className="font-display mt-0.5 text-lg leading-tight text-balance">{headline}</p>
-            </CycleRing>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-1">
-              {!discreet ? (
-                <>
-                  <div className="rounded-2xl bg-card/80 p-3">
-                    <p className="eyebrow">Próxima</p>
-                    <p className="font-display text-lg">
-                      {overview.nextPeriod ? formatShort(overview.nextPeriod.date) : "—"}
-                    </p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {overview.nextPeriod && days !== null
-                        ? `${relativeDaysLabel(days)} · estimativa`
-                        : "sem dados"}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl bg-card/80 p-3">
-                    <p className="eyebrow">Ciclo médio</p>
-                    <p className="font-display text-lg">{overview.cycleLength.value} dias</p>
-                    <p className="text-[11px] text-muted-foreground">
-                      {overview.cycleLength.isFallback
-                        ? "referência"
-                        : `${overview.cycleLength.sampleSize} ciclos`}
-                    </p>
-                  </div>
-                </>
-              ) : null}
-            </div>
-          </div>
+        <p className="eyebrow mt-4">
+          {hero.source === "mood"
+            ? "Hoje você está"
+            : hero.source === "phase"
+              ? "Seu momento do ciclo"
+              : "Olá!"}
+        </p>
+        <h2 id="hero-title" className="font-display text-2xl" style={{ color: hero.spec.color }}>
+          {hero.source === "welcome" ? "Vamos começar?" : hero.spec.name}
+        </h2>
+        <p className="text-sm text-muted-foreground">
+          {hero.source === "welcome" ? message.body : hero.spec.feeling}
+        </p>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
           {overview.lastPeriodStart === null ? (
             <button
               type="button"
               onClick={() => openLog(today, "flow")}
-              className="press mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary font-bold text-primary-foreground"
+              className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)]"
             >
               <Droplet className="size-4" aria-hidden="true" /> Registrar menstruação
             </button>
-          ) : null}
-        </section>
-      </div>
-
-      {/* Cards de bem-estar */}
-      <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 stagger">
-        <Link
-          to="/app/humor"
-          className="pink-gradient grain press relative col-span-2 flex min-h-44 flex-col overflow-hidden rounded-[2rem] p-5 text-white shadow-[var(--shadow-soft)] lg:col-span-2"
-        >
-          <p className="relative z-10 text-xs font-bold tracking-wide uppercase opacity-90">
-            Humor
-          </p>
-          <h2 className="font-display relative z-10 text-xl">Sua semana</h2>
-          {recentMoods.length ? (
-            <ul
-              className="relative z-10 mt-auto flex flex-wrap gap-2 pt-3"
-              aria-label="Humores dos últimos 7 dias"
-            >
-              {recentMoods.map((m, i) => (
-                <li
-                  key={m.log_date}
-                  className="flex flex-col items-center rounded-2xl bg-white/20 px-1.5 pt-1.5 pb-1 backdrop-blur"
-                >
-                  <MoodShape mood={m.moods[0]!} size={36} delay={i * 0.4} />
-                  <span className="text-[10px] font-bold">
-                    {formatShort(m.log_date).split(" ")[0]}
-                  </span>
-                  <span className="sr-only">{moodLabel(m.moods[0]!)}</span>
-                </li>
-              ))}
-            </ul>
           ) : (
-            <p className="relative z-10 mt-auto max-w-[70%] pt-3 text-sm text-white/90">
-              Nenhum humor nos últimos 7 dias. Toque para escolher seu Bloomie de hoje.
-            </p>
-          )}
-          {!recentMoods.length ? (
-            <Bloomie
-              character="sensitive"
-              size={92}
-              float
-              className="absolute right-3 bottom-2 opacity-95"
-            />
-          ) : null}
-        </Link>
-
-        <Link
-          to="/app/respirar"
-          className="coral-gradient grain press relative flex min-h-52 flex-col overflow-hidden rounded-[2rem] p-4 text-white shadow-[var(--shadow-soft)]"
-        >
-          <p className="relative z-10 text-xs font-bold tracking-wide uppercase opacity-90">
-            Respiração
-          </p>
-          <h2 className="font-display relative z-10 text-lg leading-tight">Um respiro para você</h2>
-          <Bloomie
-            character={WELLBEING_BLOOMIES.breath}
-            size={84}
-            float
-            className="mx-auto mt-auto"
-          />
-          <span className="relative z-10 mt-2 flex items-center justify-between text-xs font-bold">
-            {sessions.weekCount ? `${sessions.weekCount} na semana` : "3 minutos"}
-            <span
-              className="flex size-9 items-center justify-center rounded-full bg-white text-[#e83d52]"
-              aria-hidden="true"
+            <button
+              type="button"
+              onClick={() => openLog(today)}
+              className="press inline-flex min-h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-bold text-primary-foreground shadow-[var(--shadow-soft)]"
             >
-              <Play className="size-4 fill-current" />
-            </span>
-          </span>
-        </Link>
+              Registrar o dia <ArrowRight className="size-4" aria-hidden="true" />
+            </button>
+          )}
+          <Link
+            to="/app/humor"
+            className="press inline-flex min-h-11 items-center rounded-full bg-secondary px-5 text-sm font-bold text-secondary-foreground"
+          >
+            Como você está?
+          </Link>
+        </div>
+      </section>
 
-        <Link
-          to="/app/sono"
-          className="wine-gradient press relative flex min-h-52 flex-col overflow-hidden rounded-[2rem] p-4 text-white shadow-[var(--shadow-soft)]"
-        >
-          <p className="text-xs font-bold tracking-wide uppercase opacity-80">Sono</p>
-          <p className="font-display text-2xl">
-            {lastNight?.hours != null
-              ? hoursLabel(lastNight.hours)
-              : sleep.avgHours !== null
-                ? hoursLabel(sleep.avgHours)
-                : "—"}
-          </p>
-          <p className="text-[11px] text-white/75">
-            {lastNight?.hours != null
-              ? "esta noite"
-              : sleep.avgHours !== null
-                ? "média da semana"
-                : "anote sua noite"}
-          </p>
-          <div className="mt-auto flex h-14 items-end gap-1" aria-hidden="true">
-            {Array.from({ length: 7 }, (_, i) => {
-              const date = addDays(today, i - 6);
-              const h = nights.find((x) => x.date === date)?.hours ?? 0;
-              return (
-                <span
-                  key={date}
-                  className="flex-1 rounded-full bg-white/80"
-                  style={{ height: h ? Math.max(8, (h / 10) * 56) : 6, opacity: h ? 0.9 : 0.25 }}
-                />
-              );
-            })}
-          </div>
-          <Bloomie character="sleep" size={46} className="absolute top-3 right-3" />
-        </Link>
-      </div>
+      {/* Bolhas: humor, sono, respiração */}
+      <nav
+        aria-label="Bem-estar"
+        className="mx-auto flex max-w-sm items-start justify-between px-1"
+      >
+        <Bubble
+          to="/app/humor"
+          label="Humor"
+          value={moodToday ? moodLabel(moodToday) : "—"}
+          character={moodToday ?? "neutral"}
+          ghost={!moodToday}
+        />
+        <Bubble to="/app/sono" label="Sono" value={sleepValue} character="sleep" className="mt-8" />
+        <Bubble
+          to="/app/respirar"
+          label="Respirar"
+          value={sessions.weekCount ? `${sessions.weekCount} na semana` : "3 min"}
+          character={WELLBEING_BLOOMIES.breath.id}
+        />
+      </nav>
+
+      {/* Cartões deslizantes */}
+      <section aria-label="Resumo">
+        <ul className="scrollbar-none relative -mx-4 flex snap-x gap-3 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:px-0">
+          {!discreet ? (
+            <li className="w-[78%] shrink-0 snap-center md:w-auto">
+              <div className="h-full rounded-[1.6rem] bg-[#fce0e8] p-4">
+                <p className="flex items-center gap-2 text-sm font-bold text-[#9b1c35]">
+                  <Droplet className="size-4" aria-hidden="true" /> Próxima menstruação
+                </p>
+                <p className="font-display mt-1 text-xl">
+                  {overview.nextPeriod ? formatShort(overview.nextPeriod.date) : "—"}
+                </p>
+                <p className="text-xs text-[#9b1c35]/75">
+                  {overview.nextPeriod && days !== null
+                    ? `${relativeDaysLabel(days)} · estimativa`
+                    : "registre seu ciclo para estimar"}
+                  {` · ciclo médio de ${overview.cycleLength.value} dias${overview.cycleLength.isFallback ? " (referência)" : ""}`}
+                </p>
+              </div>
+            </li>
+          ) : null}
+          <li className="w-[78%] shrink-0 snap-center md:w-auto">
+            <div className="h-full rounded-[1.6rem] bg-[#fff0f3] p-4">
+              <p className="flex items-center gap-2 text-sm font-bold text-[#9b1c35]">
+                <Activity className="size-4" aria-hidden="true" /> Sintomas mais frequentes
+              </p>
+              {topSymptoms.length ? (
+                <ul className="mt-2 space-y-1.5">
+                  {topSymptoms.slice(0, 3).map((s) => (
+                    <li key={s.value} className="flex items-center gap-2 text-xs">
+                      <span className="w-24 truncate font-semibold">{s.label}</span>
+                      <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-white">
+                        <span
+                          className="block h-full rounded-full bg-[#f15b65]"
+                          style={{ width: `${(s.count / topSymptoms[0]!.count) * 100}%` }}
+                        />
+                      </span>
+                      <span className="w-6 text-right text-muted-foreground tabular-nums">
+                        {s.count}×
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Seus sintomas aparecerão aqui conforme você registrar.
+                </p>
+              )}
+            </div>
+          </li>
+          <li className="w-[78%] shrink-0 snap-center md:w-auto">
+            <Link
+              to="/app/analise"
+              className="press block h-full rounded-[1.6rem] border border-border bg-card p-4"
+            >
+              <p className="flex items-center gap-2 text-sm font-bold text-primary">
+                <Sparkles className="size-4" aria-hidden="true" /> Insight pessoal
+              </p>
+              {insight ? (
+                <>
+                  <p className="mt-1 text-sm font-bold">{insight.title}</p>
+                  <p className="line-clamp-3 text-xs text-muted-foreground">
+                    {insight.body} Baseado em {insight.basedOn}; descritivo, não é diagnóstico.
+                  </p>
+                </>
+              ) : (
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Registre pelo menos dois ciclos para ver padrões dos seus dados.
+                </p>
+              )}
+            </Link>
+          </li>
+        </ul>
+      </section>
 
       <div className="grid items-start gap-5 lg:grid-cols-2">
         {/* Rotina */}
@@ -455,7 +415,7 @@ function HomeScreen() {
                 {routine.count} de {routine.total} hoje
               </p>
             </div>
-            <div className="relative size-12" aria-hidden="true">
+            <div className="relative size-11" aria-hidden="true">
               <svg viewBox="0 0 36 36" className="size-full -rotate-90">
                 <circle cx="18" cy="18" r="15" fill="none" stroke="var(--muted)" strokeWidth="4" />
                 <circle
@@ -470,12 +430,12 @@ function HomeScreen() {
                   className="transition-[stroke-dasharray] duration-700"
                 />
               </svg>
-              <span className="absolute inset-0 flex items-center justify-center text-[11px] font-extrabold">
+              <span className="absolute inset-0 flex items-center justify-center text-[10px] font-extrabold">
                 {routine.pct}%
               </span>
             </div>
           </div>
-          <ul className="mt-4 space-y-2">
+          <ul className="mt-2 divide-y divide-border">
             {DEFAULT_ROUTINE.map((item) => {
               const done = routine.done.has(item.id);
               const automatic =
@@ -491,22 +451,17 @@ function HomeScreen() {
                       playSound(done ? "tap" : "save");
                       toggleRoutine(today, item.id);
                     }}
-                    className={cn(
-                      "press flex min-h-14 w-full items-center gap-3 rounded-2xl border px-3 text-left transition-colors",
-                      done
-                        ? "border-transparent bg-accent"
-                        : "border-border bg-card hover:bg-secondary",
-                    )}
+                    className="press flex min-h-14 w-full items-center gap-3 py-2 text-left"
                   >
                     <span
                       className={cn(
-                        "flex size-7 shrink-0 items-center justify-center rounded-full border-2 transition-all",
+                        "flex size-6 shrink-0 items-center justify-center rounded-full border-2 transition-all",
                         done ? "border-primary bg-primary text-white" : "border-border",
                       )}
                     >
                       {done ? (
                         <Check
-                          className="size-4 animate-scale-in"
+                          className="size-3.5 animate-scale-in"
                           strokeWidth={3}
                           aria-hidden="true"
                         />
@@ -514,7 +469,10 @@ function HomeScreen() {
                     </span>
                     <span className="min-w-0 flex-1">
                       <span
-                        className={cn("block text-sm font-bold", done && "text-accent-foreground")}
+                        className={cn(
+                          "block text-sm font-bold",
+                          done && "text-muted-foreground line-through decoration-primary/40",
+                        )}
                       >
                         {item.title}
                       </span>
@@ -529,103 +487,53 @@ function HomeScreen() {
           </ul>
         </section>
 
-        <div className="space-y-5">
-          {/* Registro rápido */}
-          <section aria-labelledby="quick-title" className="bloom-card p-5">
-            <h2 id="quick-title" className="font-display text-lg">
-              Registro rápido
-            </h2>
-            <ul className="mt-3 grid grid-cols-3 gap-2">
-              {QUICK_LOG.map((q) => {
-                const filled =
-                  q.id === "flow"
-                    ? Boolean(todayDaily?.flow_intensity) || model.recorded.has(today)
-                    : q.id === "mood"
-                      ? Boolean(todayMood?.moods.length)
-                      : q.id === "symptoms"
-                        ? decodedToday.physical.length + decodedToday.emotional.length > 0 ||
-                          decodedToday.metrics.cramps !== undefined
-                        : q.id === "energy"
-                          ? decodedToday.metrics.energy !== undefined
-                          : q.id === "sleep"
-                            ? decodedToday.metrics.sleep_hours !== undefined ||
-                              decodedToday.metrics.sleep_quality !== undefined
-                            : Boolean(todayDaily?.notes);
-                return (
-                  <li key={q.id}>
-                    <button
-                      type="button"
-                      onClick={() => openLog(today, q.id)}
-                      aria-label={`${q.label}: ${filled ? "registrado hoje" : "registrar"}`}
+        {/* Registro rápido */}
+        <section aria-labelledby="quick-title" className="bloom-card p-5">
+          <h2 id="quick-title" className="font-display text-lg">
+            Registro rápido
+          </h2>
+          <p className="text-xs text-muted-foreground">Toque para anotar o seu dia</p>
+          <ul className="mt-4 grid grid-cols-3 gap-y-4">
+            {QUICK_LOG.map((q) => {
+              const filled =
+                q.id === "flow"
+                  ? Boolean(todayDaily?.flow_intensity) || model.recorded.has(today)
+                  : q.id === "mood"
+                    ? Boolean(todayMood?.moods.length)
+                    : q.id === "symptoms"
+                      ? decodedToday.physical.length + decodedToday.emotional.length > 0 ||
+                        decodedToday.metrics.cramps !== undefined
+                      : q.id === "energy"
+                        ? decodedToday.metrics.energy !== undefined
+                        : q.id === "sleep"
+                          ? decodedToday.metrics.sleep_hours !== undefined ||
+                            decodedToday.metrics.sleep_quality !== undefined
+                          : Boolean(todayDaily?.notes);
+              return (
+                <li key={q.id} className="flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => openLog(today, q.id)}
+                    aria-label={`${q.label}: ${filled ? "registrado hoje" : "registrar"}`}
+                    className="press flex flex-col items-center gap-1.5 text-xs font-bold"
+                  >
+                    <span
                       className={cn(
-                        "press flex min-h-16 w-full flex-col items-center justify-center gap-1 rounded-2xl text-xs font-bold transition-colors",
+                        "flex size-14 items-center justify-center rounded-full transition-colors",
                         filled
-                          ? "bg-primary text-primary-foreground"
-                          : "bg-secondary hover:bg-accent",
+                          ? "bg-primary text-primary-foreground shadow-[var(--shadow-soft)]"
+                          : "bg-secondary text-primary hover:bg-accent",
                       )}
                     >
                       <q.icon className="size-5" aria-hidden="true" />
-                      {q.label}
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </section>
-
-          {/* Sintomas + insight */}
-          <section aria-labelledby="symptoms-title" className="bloom-card p-5">
-            <div className="flex items-center justify-between">
-              <h2 id="symptoms-title" className="font-display text-lg">
-                Sintomas mais frequentes
-              </h2>
-              <span className="text-xs text-muted-foreground">90 dias</span>
-            </div>
-            {topSymptoms.length ? (
-              <ul className="mt-3 space-y-2.5">
-                {topSymptoms.map((s) => (
-                  <li key={s.value}>
-                    <div className="flex justify-between text-sm">
-                      <span className="font-semibold">{s.label}</span>
-                      <span className="text-muted-foreground tabular-nums">{s.count}×</span>
-                    </div>
-                    <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
-                      <div
-                        className="coral-gradient h-full rounded-full transition-[width] duration-700"
-                        style={{ width: `${(s.count / topSymptoms[0]!.count) * 100}%` }}
-                      />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-2 text-sm text-muted-foreground">
-                Seus sintomas aparecerão aqui conforme você registrar.
-              </p>
-            )}
-            <div className="mt-4 rounded-2xl bg-secondary p-3">
-              <p className="text-xs font-bold text-primary">Insight pessoal</p>
-              {insight ? (
-                <>
-                  <p className="mt-0.5 text-sm font-bold">{insight.title}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {insight.body} Baseado em {insight.basedOn}; descritivo, não é diagnóstico.
-                  </p>
-                </>
-              ) : (
-                <p className="mt-0.5 text-xs text-muted-foreground">
-                  Registre pelo menos dois ciclos para ver padrões dos seus dados.
-                </p>
-              )}
-              <Link
-                to="/app/analise"
-                className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-primary"
-              >
-                Ver análise <ArrowRight className="size-3.5" aria-hidden="true" />
-              </Link>
-            </div>
-          </section>
-        </div>
+                    </span>
+                    {q.label}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
       </div>
 
       <p className="text-center text-[11px] leading-relaxed text-muted-foreground">
@@ -633,5 +541,37 @@ function HomeScreen() {
         contraceptivo nem ferramenta de diagnóstico.
       </p>
     </div>
+  );
+}
+
+/** Bolha redonda flutuante com um Bloomie, rótulo e valor (estilo das telas antigas). */
+function Bubble({
+  to,
+  label,
+  value,
+  character,
+  ghost,
+  className,
+}: {
+  to: "/app/humor" | "/app/sono" | "/app/respirar";
+  label: string;
+  value: string;
+  character: string;
+  ghost?: boolean;
+  className?: string;
+}) {
+  return (
+    <Link
+      to={to}
+      aria-label={`${label}: ${value}`}
+      className={cn(
+        "press flex size-[6.25rem] flex-col items-center justify-center rounded-full bg-card shadow-[0_12px_30px_-14px_rgb(232_61_82/0.45)] transition-transform hover:-translate-y-0.5",
+        className,
+      )}
+    >
+      <Bloomie character={character} size={34} variant={ghost ? "ghost" : "solid"} blink={false} />
+      <span className="mt-0.5 text-[11px] font-semibold text-muted-foreground">{label}</span>
+      <span className="max-w-[5.2rem] truncate text-xs font-extrabold">{value}</span>
+    </Link>
   );
 }
