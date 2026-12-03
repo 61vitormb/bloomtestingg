@@ -20,7 +20,8 @@
     "test:e2e:report": "playwright show-report reports/playwright/html",
     "test:coverage": "vitest run --coverage",
     "test:all": "npm run typecheck && npm run test:coverage && npm run test:e2e",
-    "metrics": "node scripts/test-metrics.mjs"
+    "metrics": "node scripts/test-metrics.mjs",
+    "icons": "node scripts/generate-favicon.mjs && node scripts/rasterize-icons.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1"

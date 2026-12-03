@@ -48,7 +48,7 @@ npm run metrics            # consolida métricas reais em docs/evidencias/metric
 
 Na primeira execução do E2E fora deste ambiente: `npx playwright install chromium`.
 
-Resultado da última execução completa: **275 testes, 275 aprovados** (183 unitários, 38 de integração, 14 de aceitação, 40 execuções E2E) · cobertura de linhas **87,94%** (domínio, serviços, hooks e utilitários) · **26 defeitos registrados e corrigidos**. Detalhes em [`docs/evidencias/metricas-execucao.md`](docs/evidencias/metricas-execucao.md).
+Resultado da última execução completa: **275 testes, 275 aprovados** (183 unitários, 38 de integração, 14 de aceitação, 40 execuções E2E) · cobertura de linhas **87,94%** (domínio, serviços, hooks e utilitários) · **28 defeitos registrados e corrigidos**. Detalhes em [`docs/evidencias/metricas-execucao.md`](docs/evidencias/metricas-execucao.md).
 
 ## Documentação acadêmica
 

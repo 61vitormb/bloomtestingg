@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T04:19:16.133Z",
+  "generatedAt": "2026-12-03T05:27:48.319Z",
   "levels": {
     "Unitário": {
       "total": 183,
@@ -71,8 +71,8 @@
     }
   },
   "defects": {
-    "identificados": 26,
-    "corrigidos": 26,
+    "identificados": 28,
+    "corrigidos": 28,
     "pendentes": 0
   }
 }

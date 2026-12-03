@@ -40,7 +40,7 @@ Arquivo: `tests/acceptance/registro-diario.test.tsx`. Os componentes reais são 
 | E2E-13 | Sons desligados por padrão | desktop, mobile |
 | E2E-14 | Todas as telas sem rolagem horizontal + navegação adequada + capturas | desktop, mobile |
 | E2E-15 | Folha de registro lateral (desktop) / inferior (mobile) | desktop, mobile |
-| E2E-16 | Telas públicas | desktop, mobile |
+| E2E-16 | Telas públicas; favicon e ícones do mascote publicados | desktop, mobile |
 | E2E-17 | Escolher um personagem de humor grava na nuvem, muda o personagem da Home e desmarcar remove o registro | desktop, mobile |
 | E2E-18 | Respiração guiada: etapas, personagem que enche e esvazia, pausa congela o tempo, sessão concluída e contabilizada | desktop, mobile |
 | E2E-19 | Registrar noite de sono preserva fluxo, sintomas e notas do dia | desktop, mobile |

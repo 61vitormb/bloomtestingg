@@ -42,6 +42,8 @@ Resultados da execução de 03/12/2026 (ver [métricas](evidencias/metricas-exec
 | RF-25 Registro de sono preserva fluxo, sintomas e notas | UT-WB-12…14, E2E-19 | Unitário/Sistema | Aprovado | e2e-junit.xml, screenshots/*/11-sono.png |
 | RF-24/26 Sessões e rotina gravadas no aparelho, apagadas na exclusão da conta | IT-WB-01…04 | Integração | Aprovado | vitest-junit.xml |
 | RF-26 Rotina de autocuidado (manual e automática, persistente) | UT-WB-08, UT-WB-09, UT-WB-11, E2E-20 | Unitário/Sistema | Aprovado | e2e-junit.xml |
+| RF-27 Mascote como favicon e ícone de tela inicial | E2E-16 | Sistema | Aprovado | e2e-junit.xml |
+| RNF-05 Sem rolagem horizontal nos carrosséis (Home, Humor) | E2E-14 | Sistema | Aprovado | screenshots/mobile/01-ciclo.png, 06-humor.png |
 | RNF-03 Tratamento de erros | IT-ERR-01…05, IT-HK-03, IT-HK-04, AT-09, E2E-08 | Integ./Aceit./Sistema | Aprovado | vitest-junit.xml |
 | RNF-04 Fuso horário | UT-FMT-01…06, UT-CYC-30, UT-CYC-31 | Unitário | Aprovado | vitest-junit.xml |
 | RNF-05 Responsividade | E2E-14, E2E-15 (desktop e mobile) | Sistema | Aprovado | screenshots/desktop, screenshots/mobile |
