@@ -7,6 +7,8 @@ import { useDeleteDailyLog, useDeleteMoodLog } from "@/hooks/useBloomData";
 import { formatWeekdayLong } from "@/lib/format";
 import type { DailyLog, MoodLog } from "@/services/bloom";
 import { MoodShape } from "./MoodShape";
+import { Bloomie } from "./Bloomie";
+import { dayBloomie } from "@/domain/bloomies";
 
 /** Painel de consulta de um dia: mostra registros e diferencia dados registrados de estimativas. */
 export function DayDetails({
@@ -30,13 +32,34 @@ export function DayDetails({
   const cycleDay = cycleDayForDate(cycles, date);
   const hasRecords = Boolean(daily || mood);
 
+  const character = dayBloomie({
+    moods: mood?.moods ?? [],
+    recorded: status.recorded,
+    predicted: status.predicted,
+    ovulation: status.ovulation,
+    fertile: status.fertile,
+    phase: null,
+  });
+
   return (
     <div className="space-y-4" data-testid="day-details">
-      <div>
+      <div className="relative pr-20">
+        {character.spec ? (
+          <div key={character.spec.id + date} className="bloomie-pop absolute -top-1 right-0">
+            <Bloomie
+              character={character.spec}
+              size={72}
+              float
+              variant={character.estimated ? "ghost" : "solid"}
+            />
+          </div>
+        ) : null}
         <p className="eyebrow">
           {cycleDay ? `Dia ${cycleDay} do ciclo` : "Fora de um ciclo registrado"}
         </p>
-        <h2 className="mt-1 text-xl font-bold first-letter:uppercase">{formatWeekdayLong(date)}</h2>
+        <h2 className="font-display mt-1 text-xl first-letter:uppercase">
+          {formatWeekdayLong(date)}
+        </h2>
         <div className="mt-2 flex flex-wrap gap-1.5">
           {status.recorded ? (
             <Badge color="var(--phase-menstrual)" solid>

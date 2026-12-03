@@ -1,9 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Bloomie } from "./Bloomie";
 import { cn } from "@/lib/utils";
 
-/** Carregamento próprio: uma flor que abre e fecha suavemente. */
+/** Carregamento próprio: três Bloomies quicando em sequência. */
 export function LoadingBloom({
   label = "Carregando…",
   className,
@@ -15,82 +16,39 @@ export function LoadingBloom({
     <div
       role="status"
       aria-live="polite"
-      className={cn("flex flex-col items-center justify-center gap-3 py-10", className)}
+      className={cn("flex flex-col items-center justify-center gap-4 py-10", className)}
     >
-      <svg viewBox="-50 -50 100 100" className="size-14" aria-hidden="true">
-        {Array.from({ length: 6 }, (_, i) => (
-          <g key={i} transform={`rotate(${i * 60})`}>
-            <ellipse
-              cx="0"
-              cy="-20"
-              rx="11"
-              ry="20"
-              fill={
-                [
-                  "var(--petal-rose)",
-                  "var(--petal-amber)",
-                  "var(--petal-coral)",
-                  "var(--petal-teal)",
-                  "var(--petal-blue)",
-                  "var(--petal-lilac)",
-                ][i]
-              }
-              opacity="0.85"
-              style={{
-                animation: `pop 1.4s ${i * 0.12}s ease-in-out infinite`,
-                transformBox: "fill-box",
-                transformOrigin: "50% 100%",
-              }}
-            />
-          </g>
+      <div className="flex items-end gap-2" aria-hidden="true">
+        {(["happy", "calm", "excited"] as const).map((id, i) => (
+          <span
+            key={id}
+            style={{ animation: `bloomie-bounce 1.1s ${i * 0.15}s ease-in-out infinite` }}
+          >
+            <Bloomie character={id} size={34} blink={false} />
+          </span>
         ))}
-        <circle r="9" fill="var(--card)" />
-      </svg>
-      <span className="text-sm text-muted-foreground">{label}</span>
+      </div>
+      <span className="text-sm font-semibold text-muted-foreground">{label}</span>
     </div>
   );
 }
 
-/** Ilustração dos estados vazios: broto com folhas, em traço suave. */
-export function SproutIllustration({ className }: { className?: string }) {
+/** Ilustração dos estados vazios: Bloomie esperando o primeiro registro. */
+export function SproutIllustration({
+  className,
+  character = "calm",
+}: {
+  className?: string;
+  character?: string;
+}) {
   return (
-    <svg viewBox="0 0 160 120" className={cn("h-28 w-auto", className)} aria-hidden="true">
-      <ellipse cx="80" cy="108" rx="54" ry="8" fill="var(--muted)" />
-      <path
-        d="M80 106 C80 80 78 62 80 44"
-        stroke="var(--phase-ovulatory)"
-        strokeWidth="4"
-        fill="none"
-        strokeLinecap="round"
-      />
-      <path
-        d="M80 70 C60 66 48 52 50 38 C66 38 80 52 80 70Z"
-        fill="var(--phase-ovulatory-soft)"
-        stroke="var(--phase-ovulatory)"
-        strokeWidth="2.5"
-      />
-      <path
-        d="M80 60 C98 56 112 42 110 28 C92 28 80 42 80 60Z"
-        fill="var(--phase-ovulatory-soft)"
-        stroke="var(--phase-ovulatory)"
-        strokeWidth="2.5"
-      />
-      <g className="origin-center animate-float" style={{ transformBox: "fill-box" }}>
-        {Array.from({ length: 5 }, (_, i) => (
-          <ellipse
-            key={i}
-            cx="80"
-            cy="30"
-            rx="7"
-            ry="12"
-            fill="var(--petal-pink)"
-            opacity="0.9"
-            transform={`rotate(${i * 72} 80 42)`}
-          />
-        ))}
-        <circle cx="80" cy="42" r="6" fill="var(--petal-amber)" />
-      </g>
-    </svg>
+    <div
+      className={cn("relative flex h-28 items-end justify-center", className)}
+      aria-hidden="true"
+    >
+      <span className="absolute bottom-0 h-3 w-28 rounded-full bg-muted" />
+      <Bloomie character={character} size={96} float glow />
+    </div>
   );
 }
 
@@ -99,17 +57,19 @@ export function EmptyState({
   description,
   action,
   className,
+  character,
 }: {
   title: string;
   description: string;
   action?: ReactNode;
   className?: string;
+  character?: string;
 }) {
   return (
     <div
       className={cn("flex flex-col items-center px-6 py-10 text-center animate-fade-up", className)}
     >
-      <SproutIllustration />
+      <SproutIllustration character={character ?? "calm"} />
       <h3 className="mt-4 text-base font-semibold">{title}</h3>
       <p className="mt-1 max-w-sm text-sm text-muted-foreground">{description}</p>
       {action ? <div className="mt-5">{action}</div> : null}
@@ -184,22 +144,30 @@ export function PageHeader({
   title,
   description,
   actions,
+  character,
 }: {
   eyebrow?: string;
   title: string;
   description?: string;
   actions?: ReactNode;
+  /** Personagem que acompanha o título (id de Bloomie). */
+  character?: string;
 }) {
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3 animate-fade-up">
-      <div className="min-w-0">
-        {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
-        <h1 className="mt-1 text-[1.75rem] leading-tight font-bold tracking-tight md:text-3xl">
-          {title}
-        </h1>
-        {description ? (
-          <p className="mt-1 max-w-xl text-sm text-muted-foreground">{description}</p>
+      <div className="flex min-w-0 items-center gap-3">
+        {character ? (
+          <Bloomie character={character} size={58} float className="hidden sm:inline-flex" />
         ) : null}
+        <div className="min-w-0">
+          {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
+          <h1 className="font-display mt-1 text-[1.9rem] leading-tight md:text-[2.2rem]">
+            {title}
+          </h1>
+          {description ? (
+            <p className="mt-1 max-w-xl text-sm text-muted-foreground">{description}</p>
+          ) : null}
+        </div>
       </div>
       {actions ? <div className="flex flex-wrap items-center gap-2">{actions}</div> : null}
     </header>

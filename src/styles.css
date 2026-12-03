@@ -12,7 +12,7 @@
  */
 
 @theme inline {
-  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
@@ -80,132 +80,142 @@
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 1.25rem;
 
-  --background: #fbf7f4;
-  --surface: #f5eeea;
-  --foreground: #22172b;
+  --background: #fffafb;
+  --surface: #fdf0f3;
+  --foreground: #252124;
   --card: #ffffff;
-  --card-foreground: #22172b;
+  --card-foreground: #252124;
   --popover: #ffffff;
-  --popover-foreground: #22172b;
-  --primary: #d52d63;
+  --popover-foreground: #252124;
+  --primary: #e83d52;
   --primary-foreground: #ffffff;
-  --secondary: #f4ecee;
-  --secondary-foreground: #22172b;
-  --muted: #f4ecee;
-  --muted-foreground: #6e6273;
-  --accent: #fbe3ea;
-  --accent-foreground: #7d1238;
-  --destructive: #c62828;
+  --secondary: #fdf0f3;
+  --secondary-foreground: #252124;
+  --muted: #fbeaef;
+  --muted-foreground: #74656c;
+  --accent: #fce0e8;
+  --accent-foreground: #9b1c35;
+  --destructive: #b3261e;
   --destructive-foreground: #ffffff;
-  --success: #1f8a5b;
-  --border: #ece2e5;
-  --input: #e5d9dd;
-  --ring: #d52d63;
-  --ink: #22172b;
+  --success: #2f8a5b;
+  --border: #f4dde4;
+  --input: #f0d3dc;
+  --ring: #e83d52;
+  --ink: #252124;
   --ink-foreground: #ffffff;
   --nav: #ffffff;
-  --nav-foreground: #8a7d8e;
+  --nav-foreground: #9a8a91;
 
-  /* Fases do ciclo (inspiração: anel de ciclo com arcos de cor) */
-  --phase-menstrual: #e2365b;
-  --phase-menstrual-soft: #fcdbe2;
-  --phase-follicular: #e8962a;
-  --phase-follicular-soft: #fdecd3;
-  --phase-ovulatory: #127f90;
-  --phase-ovulatory-soft: #d2eef1;
-  --phase-luteal: #7c62dd;
-  --phase-luteal-soft: #e6e0fa;
+  /* Fases do ciclo — todas na família vermelho → rosa, diferenciadas por tom e padrão */
+  --phase-menstrual: #e83d52;
+  --phase-menstrual-soft: #fcd9df;
+  --phase-follicular: #f0706f;
+  --phase-follicular-soft: #ffe7e4;
+  --phase-ovulatory: #d9478a;
+  --phase-ovulatory-soft: #fce0ee;
+  --phase-luteal: #a34d78;
+  --phase-luteal-soft: #f3e1ea;
 
-  /* Pétalas — cores das categorias e humores */
-  --petal-rose: #ef4361;
-  --petal-pink: #ec5fa6;
-  --petal-coral: #ff6b3d;
-  --petal-amber: #f2a01f;
-  --petal-teal: #159fb3;
-  --petal-blue: #4f6bf5;
-  --petal-lilac: #9877ee;
-  --petal-sand: #c4ad9b;
-  --petal-slate: #7b8496;
-  --petal-green: #5bb54a;
+  /* Pétalas: cores de categorias, todas na mesma família */
+  --petal-rose: #e83d52;
+  --petal-pink: #f47ba8;
+  --petal-coral: #f15b65;
+  --petal-amber: #ff858c;
+  --petal-teal: #d9478a;
+  --petal-blue: #b5547f;
+  --petal-lilac: #c98bb0;
+  --petal-sand: #f8b5cc;
+  --petal-slate: #8e6b7b;
+  --petal-green: #f8b5cc;
 
-  --chart-1: #d52d63;
-  --chart-2: #127f90;
-  --chart-3: #f2a01f;
-  --chart-4: #7c62dd;
-  --chart-5: #ff6b3d;
+  --chart-1: #e83d52;
+  --chart-2: #f47ba8;
+  --chart-3: #ff858c;
+  --chart-4: #b5547f;
+  --chart-5: #f8b5cc;
 
   --sidebar: #ffffff;
-  --sidebar-foreground: #22172b;
-  --sidebar-primary: #d52d63;
+  --sidebar-foreground: #252124;
+  --sidebar-primary: #e83d52;
   --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #fbe3ea;
-  --sidebar-accent-foreground: #7d1238;
-  --sidebar-border: #ece2e5;
-  --sidebar-ring: #d52d63;
+  --sidebar-accent: #fce0e8;
+  --sidebar-accent-foreground: #9b1c35;
+  --sidebar-border: #f4dde4;
+  --sidebar-ring: #e83d52;
 
-  --shadow-xs: 0 1px 2px rgb(34 23 43 / 0.05);
-  --shadow-soft: 0 1px 2px rgb(34 23 43 / 0.04), 0 8px 24px -12px rgb(34 23 43 / 0.14);
-  --shadow-lift: 0 2px 6px rgb(34 23 43 / 0.05), 0 18px 40px -18px rgb(34 23 43 / 0.25);
-  --shadow-nav: 0 -1px 0 rgb(34 23 43 / 0.04), 0 -12px 32px -20px rgb(34 23 43 / 0.25);
-  --shadow-glow: 0 10px 30px -10px rgb(213 45 99 / 0.55);
+  --shadow-xs: 0 1px 2px rgb(110 15 44 / 0.05);
+  --shadow-soft: 0 1px 2px rgb(110 15 44 / 0.04), 0 10px 28px -14px rgb(110 15 44 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(110 15 44 / 0.05), 0 22px 44px -20px rgb(110 15 44 / 0.3);
+  --shadow-nav: 0 -1px 0 rgb(110 15 44 / 0.04), 0 -12px 32px -20px rgb(110 15 44 / 0.25);
+  --shadow-glow: 0 12px 30px -10px rgb(232 61 82 / 0.55);
   --shadow-petal: var(--shadow-soft);
 
-  --gradient-bloom: radial-gradient(120% 90% at 15% 20%, #ff8fb1 0%, transparent 55%),
-    radial-gradient(90% 80% at 85% 15%, #ffb36b 0%, transparent 55%),
-    radial-gradient(100% 90% at 70% 100%, #8b7bff 0%, transparent 60%), #e8456f;
-  --gradient-dawn: radial-gradient(100% 120% at 0% 0%, #ffe1ea 0%, transparent 60%),
-    radial-gradient(100% 120% at 100% 0%, #fff1dc 0%, transparent 55%),
-    radial-gradient(120% 100% at 50% 100%, #e9e3ff 0%, transparent 60%), var(--background);
+  --gradient-bloom:
+    radial-gradient(120% 90% at 10% 0%, #ff9aa6 0%, transparent 55%),
+    radial-gradient(90% 90% at 100% 20%, #f47ba8 0%, transparent 60%),
+    radial-gradient(110% 90% at 60% 110%, #c0396a 0%, transparent 60%), #e83d52;
+  --gradient-coral: linear-gradient(145deg, #ff9b9f 0%, #f15b65 55%, #e83d52 100%);
+  --gradient-pink: linear-gradient(150deg, #fbc6d8 0%, #f47ba8 60%, #e0578f 100%);
+  --gradient-blush: linear-gradient(160deg, #fff4f7 0%, #fce0e8 100%);
+  --gradient-wine:
+    radial-gradient(120% 80% at 50% 0%, #6b2348 0%, transparent 70%),
+    linear-gradient(180deg, #3a1027 0%, #22091a 100%);
+  --gradient-dawn:
+    radial-gradient(100% 120% at 0% 0%, #ffe3ea 0%, transparent 60%),
+    radial-gradient(100% 120% at 100% 0%, #ffe8e6 0%, transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, #fde4ef 0%, transparent 60%), var(--background);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 .dark {
-  --background: #120c16;
-  --surface: #1a131f;
-  --foreground: #f7eef3;
-  --card: #1d1523;
-  --card-foreground: #f7eef3;
-  --popover: #221a29;
-  --popover-foreground: #f7eef3;
-  --primary: #ff5a8a;
-  --primary-foreground: #1b0710;
-  --secondary: #2a2030;
-  --secondary-foreground: #f7eef3;
-  --muted: #2a2030;
-  --muted-foreground: #ab9db0;
-  --accent: #3a1a2a;
-  --accent-foreground: #ffc2d5;
-  --destructive: #ff6b6b;
+  --background: #1a0d14;
+  --surface: #23121b;
+  --foreground: #fdeef3;
+  --card: #26131d;
+  --card-foreground: #fdeef3;
+  --popover: #2c1622;
+  --popover-foreground: #fdeef3;
+  --primary: #ff5f74;
+  --primary-foreground: #26070f;
+  --secondary: #331a27;
+  --secondary-foreground: #fdeef3;
+  --muted: #331a27;
+  --muted-foreground: #c7a9b6;
+  --accent: #4a1b2e;
+  --accent-foreground: #ffc9d6;
+  --destructive: #ff7a7a;
   --destructive-foreground: #1b0707;
-  --success: #4ccf8f;
-  --border: #30253a;
-  --input: #3a2e44;
-  --ring: #ff5a8a;
-  --ink: #f7eef3;
-  --ink-foreground: #160e1a;
-  --nav: #1a131f;
-  --nav-foreground: #9a8c9f;
-  --phase-menstrual: #ff5c7d;
-  --phase-menstrual-soft: #44192a;
-  --phase-follicular: #ffb455;
-  --phase-follicular-soft: #3b2a15;
-  --phase-ovulatory: #36c3d6;
-  --phase-ovulatory-soft: #12333a;
-  --phase-luteal: #a990ff;
-  --phase-luteal-soft: #2a2246;
-  --sidebar: #160f1b;
-  --sidebar-foreground: #f7eef3;
-  --sidebar-accent: #3a1a2a;
-  --sidebar-accent-foreground: #ffc2d5;
-  --sidebar-border: #2a2030;
+  --success: #5fd39a;
+  --border: #3e2231;
+  --input: #4a2a3b;
+  --ring: #ff5f74;
+  --ink: #fdeef3;
+  --ink-foreground: #1a0d14;
+  --nav: #23121b;
+  --nav-foreground: #b896a5;
+  --phase-menstrual: #ff5f74;
+  --phase-menstrual-soft: #4a1724;
+  --phase-follicular: #ff8f8a;
+  --phase-follicular-soft: #42201f;
+  --phase-ovulatory: #ff7fb4;
+  --phase-ovulatory-soft: #4a1a33;
+  --phase-luteal: #d58ab0;
+  --phase-luteal-soft: #3d2032;
+  --sidebar: #1f0f18;
+  --sidebar-foreground: #fdeef3;
+  --sidebar-accent: #4a1b2e;
+  --sidebar-accent-foreground: #ffc9d6;
+  --sidebar-border: #331a27;
   --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
   --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.7);
   --shadow-nav: 0 -12px 32px -20px rgb(0 0 0 / 0.8);
-  --gradient-dawn: radial-gradient(100% 120% at 0% 0%, #3a1426 0%, transparent 60%),
-    radial-gradient(100% 120% at 100% 0%, #2c1d10 0%, transparent 55%),
-    radial-gradient(120% 100% at 50% 100%, #1d1a3d 0%, transparent 60%), var(--background);
+  --gradient-blush: linear-gradient(160deg, #2c1622 0%, #3a1a2a 100%);
+  --gradient-dawn:
+    radial-gradient(100% 120% at 0% 0%, #3d1424 0%, transparent 60%),
+    radial-gradient(100% 120% at 100% 0%, #3a1820 0%, transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, #2e1630 0%, transparent 60%), var(--background);
 }
 
 @layer base {
@@ -227,7 +237,6 @@
     font-family: var(--font-sans);
     font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01", "cv11";
   }
 
   :focus-visible {
@@ -260,8 +269,12 @@
     background: var(--card);
     font-size: 0.875rem;
     font-weight: 500;
-    transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease,
-      transform 160ms ease, box-shadow 180ms ease;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 160ms ease,
+      box-shadow 180ms ease;
   }
   .bloom-chip:hover {
     background: var(--secondary);
@@ -327,15 +340,33 @@
     animation: fade-up 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     animation-delay: calc(var(--i, 0) * 55ms);
   }
-  .stagger > *:nth-child(1) { --i: 0; }
-  .stagger > *:nth-child(2) { --i: 1; }
-  .stagger > *:nth-child(3) { --i: 2; }
-  .stagger > *:nth-child(4) { --i: 3; }
-  .stagger > *:nth-child(5) { --i: 4; }
-  .stagger > *:nth-child(6) { --i: 5; }
-  .stagger > *:nth-child(7) { --i: 6; }
-  .stagger > *:nth-child(8) { --i: 7; }
-  .stagger > *:nth-child(n + 9) { --i: 8; }
+  .stagger > *:nth-child(1) {
+    --i: 0;
+  }
+  .stagger > *:nth-child(2) {
+    --i: 1;
+  }
+  .stagger > *:nth-child(3) {
+    --i: 2;
+  }
+  .stagger > *:nth-child(4) {
+    --i: 3;
+  }
+  .stagger > *:nth-child(5) {
+    --i: 4;
+  }
+  .stagger > *:nth-child(6) {
+    --i: 5;
+  }
+  .stagger > *:nth-child(7) {
+    --i: 6;
+  }
+  .stagger > *:nth-child(8) {
+    --i: 7;
+  }
+  .stagger > *:nth-child(n + 9) {
+    --i: 8;
+  }
 
   .skeleton {
     background: linear-gradient(90deg, var(--muted) 0%, var(--card) 50%, var(--muted) 100%);
@@ -354,6 +385,28 @@
 
 @utility bloom-gradient {
   background: var(--gradient-bloom);
+}
+
+@utility coral-gradient {
+  background: var(--gradient-coral);
+}
+
+@utility pink-gradient {
+  background: var(--gradient-pink);
+}
+
+@utility blush-gradient {
+  background: var(--gradient-blush);
+}
+
+@utility wine-gradient {
+  background: var(--gradient-wine);
+}
+
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 @utility dawn {
@@ -385,44 +438,203 @@
 }
 
 @keyframes fade-up {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 @keyframes scale-in {
-  from { opacity: 0; transform: scale(0.92); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes pop {
-  0% { transform: scale(1); }
-  45% { transform: scale(1.12); }
-  100% { transform: scale(1); }
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 @keyframes bloom-open {
-  from { opacity: 0; transform: scale(0.6) rotate(-20deg); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
 }
 @keyframes shimmer {
-  from { background-position: 200% 0; }
-  to { background-position: -200% 0; }
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
 }
 @keyframes page-in {
-  from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
 }
 @keyframes ring-draw {
-  from { stroke-dashoffset: var(--ring-length, 600); }
+  from {
+    stroke-dashoffset: var(--ring-length, 600);
+  }
 }
 @keyframes petal-burst {
-  0% { opacity: 1; transform: translate(0, 0) scale(0.4) rotate(0deg); }
-  100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); }
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+  }
+}
+
+/* ---------------- Bloomies: personagens ---------------- */
+.bloomie svg {
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 90%;
+}
+.bloomie-float svg {
+  animation: bloomie-float 4.6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.bloomie-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bloomie-blink 5.8s infinite;
+}
+.bloomie-interactive {
+  cursor: pointer;
+}
+.bloomie-interactive:hover svg {
+  transform: translateY(-3px) scale(1.04);
+}
+.bloomie-interactive:active svg,
+:active > .bloomie-interactive svg {
+  transform: scale(1.08, 0.9);
+}
+.bloomie-zzz {
+  animation: bloomie-zzz 3.2s ease-in-out infinite;
+}
+.bloomie-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomie-twinkle 2.4s ease-in-out infinite;
+}
+.bloomie-pop {
+  animation: bloomie-pop 520ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes bloomie-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-2deg);
+  }
+}
+@keyframes bloomie-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.1);
+  }
+  94% {
+    transform: scaleY(1);
+  }
+}
+@keyframes bloomie-zzz {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes bloomie-twinkle {
+  0%,
+  100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+}
+@keyframes bloomie-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-14px) scale(0.96, 1.04);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+}
+@keyframes bloomie-pop {
+  0% {
+    transform: scale(0.6) translateY(12px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
 }
 
 /* Respeita "reduzir movimento" do sistema operacional */

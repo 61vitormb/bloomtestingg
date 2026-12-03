@@ -8,9 +8,11 @@ import {
   History,
   LibraryBig,
   Menu,
+  Moon,
   Plus,
   Settings,
   Smile,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 import {
@@ -45,6 +47,8 @@ export const SECONDARY_NAV: NavItem[] = [
   { to: "/app/historico", label: "Histórico", icon: History },
   { to: "/app/diario", label: "Diário", icon: BookHeart },
   { to: "/app/humor", label: "Humor", icon: Smile },
+  { to: "/app/respirar", label: "Respirar", icon: Wind },
+  { to: "/app/sono", label: "Sono", icon: Moon },
   { to: "/app/conteudo", label: "Conteúdo", icon: LibraryBig },
   { to: "/app/ajustes", label: "Ajustes", icon: Settings },
 ];
@@ -85,11 +89,12 @@ function Sidebar() {
   const name = profile.data?.display_name || user?.email?.split("@")[0] || "Você";
   return (
     <aside
-      className="sticky top-0 hidden h-dvh flex-col border-r border-sidebar-border bg-sidebar px-4 py-6 md:flex"
+      className="sticky top-0 hidden h-dvh flex-col overflow-y-auto border-r border-sidebar-border bg-sidebar px-4 py-6 md:flex"
       aria-label="Navegação lateral"
     >
       <Link to="/app" className="flex items-center gap-2.5 px-2 text-xl font-bold tracking-tight">
-        <BloomMark animated className="size-9" /> Bloom
+        <BloomMark animated className="size-10" />{" "}
+        <span className="font-display text-2xl">bloom</span>
       </Link>
       <button
         type="button"
@@ -158,7 +163,7 @@ function BottomNav() {
 
   return (
     <nav aria-label="Navegação principal" className="fixed inset-x-0 bottom-0 z-40 md:hidden">
-      <ul className="mx-auto grid h-[72px] max-w-lg grid-cols-5 items-center border-t border-border bg-nav/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[var(--shadow-nav)] backdrop-blur-xl">
+      <ul className="mx-3 mb-[max(10px,env(safe-area-inset-bottom))] grid h-[68px] grid-cols-5 items-center rounded-[2rem] border border-white/60 bg-nav/80 px-1 shadow-[var(--shadow-lift)] backdrop-blur-2xl sm:mx-auto sm:max-w-lg dark:border-white/10">
         <BottomItem item={first} />
         <BottomItem item={second} />
         <li className="flex justify-center">
@@ -169,7 +174,7 @@ function BottomNav() {
               playSound("tap");
               openLog(todayISO());
             }}
-            className="press -mt-5 flex h-12 w-16 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
+            className="press flex size-[52px] items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[var(--shadow-glow)]"
           >
             <Plus className="size-6" strokeWidth={2.5} aria-hidden="true" />
           </button>
@@ -199,7 +204,7 @@ function BottomNav() {
             <SheetTitle>Mais no Bloom</SheetTitle>
             <SheetDescription>Seu histórico, diário, conteúdos e ajustes.</SheetDescription>
           </SheetHeader>
-          <ul className="mt-2 grid grid-cols-2 gap-2 stagger">
+          <ul className="mt-2 grid grid-cols-2 gap-2 stagger sm:grid-cols-3">
             {SECONDARY_NAV.map((item) => (
               <li key={item.to}>
                 <Link

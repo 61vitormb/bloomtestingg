@@ -48,6 +48,7 @@ function AuthPage() {
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [consent, setConsent] = useState(false);
+  const [remember, setRemember] = useState(true);
 
   useEffect(() => setMode(modo), [modo]);
 
@@ -120,6 +121,12 @@ function AuthPage() {
       return;
     }
 
+    try {
+      localStorage.setItem("bloom-remember", remember ? "1" : "0");
+      sessionStorage.setItem("bloom-session-alive", "1");
+    } catch {
+      /* armazenamento indisponível */
+    }
     const { error: signInError } = await supabase.auth.signInWithPassword({
       email: parsed.data.email,
       password: parsed.data.password,
@@ -151,7 +158,7 @@ function AuthPage() {
 
   return (
     <AuthLayout>
-      <h1 className="text-3xl font-bold tracking-tight">
+      <h1 className="font-display text-3xl">
         {isRecover ? "Recuperar acesso" : isSignUp ? "Criar conta no Bloom" : "Entrar no Bloom"}
       </h1>
       <p className="mt-2 text-sm text-muted-foreground">
@@ -204,6 +211,18 @@ function AuthPage() {
               <p className="text-xs text-muted-foreground">Use pelo menos 8 caracteres.</p>
             ) : null}
           </div>
+        ) : null}
+
+        {mode === "login" ? (
+          <label className="flex items-center gap-2 px-1 text-sm font-medium">
+            <input
+              type="checkbox"
+              checked={remember}
+              onChange={(e) => setRemember(e.target.checked)}
+              className="size-4 rounded accent-[var(--primary)]"
+            />
+            Lembrar de mim
+          </label>
         ) : null}
 
         {isSignUp ? (

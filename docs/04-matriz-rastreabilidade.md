@@ -1,7 +1,7 @@
 # 04 — Matriz de rastreabilidade
 
 Requisito → Caso de teste → Nível → Resultado → Evidência.
-Resultados da execução de 11/11/2026 (ver [métricas](evidencias/metricas-execucao.md)). Evidências: `docs/evidencias/vitest-junit.xml` (UT/IT/AT), `docs/evidencias/e2e-junit.xml` (E2E), capturas em `docs/evidencias/screenshots`.
+Resultados da execução de 03/12/2026 (ver [métricas](evidencias/metricas-execucao.md)). Evidências: `docs/evidencias/vitest-junit.xml` (UT/IT/AT), `docs/evidencias/e2e-junit.xml` (E2E), capturas em `docs/evidencias/screenshots`.
 
 | Requisito | Casos de teste | Nível | Resultado | Evidência |
 |---|---|---|---|---|
@@ -34,6 +34,14 @@ Resultados da execução de 11/11/2026 (ver [métricas](evidencias/metricas-exec
 | RF-21 Conteúdo educativo | UT-CNT-01…03, E2E-14 | Unitário/Sistema | Aprovado | screenshots/*/07-conteudo.png |
 | RNF-01 Isolamento (RLS) | IT-DB-01, IT-DB-02, IT-EXP-01, IT-DEL-01, E2E-06, E2E-07 | Integração/Sistema | Aprovado | vitest-junit.xml, e2e-junit.xml |
 | RNF-02 Validação | UT-VAL-01…11, IT-DB-06 | Unitário/Integração | Aprovado | vitest-junit.xml |
+| RF-22 Personagens por humor, fase e dia (prioridades, estimativa) | UT-BLM-01…14 | Unitário | Aprovado | vitest-junit.xml |
+| RF-22 Paleta restrita ao vermelho/rosa | UT-BLM (verificação de matiz 320°–15°) | Unitário | Aprovado | vitest-junit.xml |
+| RF-22 Personagens renderizados em todas as telas | E2E-14 | Sistema | Aprovado | screenshots/*/01-ciclo.png, 06-humor.png |
+| RF-23 Humor por personagem salvo na nuvem e refletido na Home | E2E-17 | Sistema | Aprovado | e2e-junit.xml |
+| RF-24 Etapas e escala da respiração, meditação, sessões | UT-WB-01…07, UT-WB-10, E2E-18 | Unitário/Sistema | Aprovado | vitest-junit.xml, e2e-junit.xml, screenshots/*/10-respirar.png |
+| RF-25 Registro de sono preserva fluxo, sintomas e notas | UT-WB-12…14, E2E-19 | Unitário/Sistema | Aprovado | e2e-junit.xml, screenshots/*/11-sono.png |
+| RF-24/26 Sessões e rotina gravadas no aparelho, apagadas na exclusão da conta | IT-WB-01…04 | Integração | Aprovado | vitest-junit.xml |
+| RF-26 Rotina de autocuidado (manual e automática, persistente) | UT-WB-08, UT-WB-09, UT-WB-11, E2E-20 | Unitário/Sistema | Aprovado | e2e-junit.xml |
 | RNF-03 Tratamento de erros | IT-ERR-01…05, IT-HK-03, IT-HK-04, AT-09, E2E-08 | Integ./Aceit./Sistema | Aprovado | vitest-junit.xml |
 | RNF-04 Fuso horário | UT-FMT-01…06, UT-CYC-30, UT-CYC-31 | Unitário | Aprovado | vitest-junit.xml |
 | RNF-05 Responsividade | E2E-14, E2E-15 (desktop e mobile) | Sistema | Aprovado | screenshots/desktop, screenshots/mobile |

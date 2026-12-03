@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { BarChart3, CalendarHeart, Lock, NotebookPen, ShieldCheck, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BloomMark } from "@/components/bloom/BloomLogo";
-import { HeroFlower } from "@/components/bloom/AuthLayout";
+import { BloomieCrowd } from "@/components/bloom/AuthLayout";
 import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/")({
@@ -69,8 +69,9 @@ function Welcome() {
   return (
     <div className="min-h-dvh bg-background">
       <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
-        <span className="flex items-center gap-2 text-xl font-bold tracking-tight">
-          <BloomMark animated className="size-9" /> Bloom
+        <span className="flex items-center gap-2">
+          <BloomMark animated className="size-10" />{" "}
+          <span className="font-display text-2xl">bloom</span>
         </span>
         <Button asChild variant="ghost" className="rounded-full">
           <Link to="/entrar" search={{ modo: "login" }}>
@@ -80,24 +81,24 @@ function Welcome() {
       </header>
 
       <main className="mx-auto max-w-6xl px-6 pb-16">
-        <section className="bloom-gradient grain relative overflow-hidden rounded-[2.5rem] px-6 py-12 text-white shadow-[var(--shadow-lift)] md:px-12 md:py-16">
-          <div className="relative z-10 grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
+        <section className="dawn relative overflow-hidden rounded-[2.75rem] border border-border px-6 py-10 shadow-[var(--shadow-soft)] md:px-12 md:py-14">
+          <div className="relative z-10 grid items-center gap-8 md:grid-cols-[1.05fr_1fr]">
             <div className="animate-fade-up">
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold tracking-wide uppercase backdrop-blur">
-                Acompanhamento menstrual
+              <span className="inline-flex items-center gap-2 rounded-full bg-accent px-3 py-1 text-xs font-extrabold tracking-wide text-accent-foreground uppercase">
+                Ciclo · humor · bem-estar
               </span>
-              <h1 className="mt-5 text-4xl leading-[1.05] font-bold tracking-tight text-balance md:text-6xl">
+              <h1 className="font-display mt-5 text-[2.6rem] leading-[1.02] text-balance md:text-6xl">
                 Seu ciclo, acompanhado com calma.
               </h1>
-              <p className="mt-5 max-w-md text-lg text-white/90">
-                Registre menstruação, sintomas, humor e bem-estar em poucos toques. Estimativas
-                sempre transparentes e baseadas no que você registrou.
+              <p className="mt-5 max-w-md text-lg text-muted-foreground">
+                Escolha o Bloomie que combina com o seu dia, registre o ciclo em poucos toques e
+                respire junto com a turma. Estimativas sempre transparentes.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button
                   asChild
                   size="lg"
-                  className="min-h-12 rounded-full bg-white px-6 text-base text-[#22172b] hover:bg-white/90"
+                  className="min-h-12 rounded-full px-6 text-base font-extrabold shadow-[var(--shadow-glow)]"
                 >
                   <Link to="/entrar" search={{ modo: "cadastro" }}>
                     Criar minha conta
@@ -107,7 +108,7 @@ function Welcome() {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="min-h-12 rounded-full border-white/60 bg-transparent px-6 text-base text-white hover:bg-white/15 hover:text-white"
+                  className="min-h-12 rounded-full bg-card px-6 text-base font-bold"
                 >
                   <Link to="/entrar" search={{ modo: "login" }}>
                     Já tenho conta
@@ -115,7 +116,7 @@ function Welcome() {
                 </Button>
               </div>
             </div>
-            <HeroFlower className="mx-auto w-full max-w-sm animate-float" />
+            <BloomieCrowd />
           </div>
         </section>
 
@@ -125,7 +126,7 @@ function Welcome() {
               <span className="flex size-11 items-center justify-center rounded-2xl bg-accent text-accent-foreground">
                 <f.icon className="size-5" aria-hidden="true" />
               </span>
-              <h2 className="mt-4 font-bold">{f.title}</h2>
+              <h2 className="font-display mt-4 text-lg">{f.title}</h2>
               <p className="mt-1 text-sm text-muted-foreground">{f.text}</p>
             </li>
           ))}

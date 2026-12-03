@@ -29,6 +29,11 @@ O Bloom é um aplicativo web responsivo (desktop, tablet e smartphone) para regi
 | RF-19 | Insights pessoais descritivos com base informada | Insights |
 | RF-20 | Diário pessoal organizado por data e dia do ciclo | Diário |
 | RF-21 | Central de informações educativas | Conteúdo |
+| RF-22 | Personagens emocionais (Bloomies) como identidade visual: humor, fase do ciclo e telas de bem-estar representadas por personagens próprios, sem emojis | Identidade / Todas as telas |
+| RF-23 | Registrar humor escolhendo um personagem, com feedback imediato e reflexo no calendário, na Home e no histórico emocional | Humor |
+| RF-24 | Respiração guiada (3 técnicas) e meditação com cronômetro, pausa e registro de sessões | Bem-estar |
+| RF-25 | Registro de sono (qualidade e horas) sem apagar os demais dados do dia, com histórico de 14 noites | Sono |
+| RF-26 | Rotina diária de autocuidado com itens marcados manualmente ou automaticamente a partir dos registros | Home |
 
 ## Requisitos de qualidade (não funcionais)
 

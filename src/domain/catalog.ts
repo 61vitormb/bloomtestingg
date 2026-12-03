@@ -69,33 +69,18 @@ export function flowLabel(value: string | null | undefined): string | null {
  * (de -2 a +2) — é uma convenção visual, não uma medida psicológica.
  */
 export const MOOD_OPTIONS = [
-  { value: "happy", label: "Feliz", color: "var(--petal-amber)", valence: 2, shape: "petal" },
-  { value: "calm", label: "Tranquila", color: "var(--petal-teal)", valence: 1, shape: "wave" },
-  {
-    value: "energized",
-    label: "Energizada",
-    color: "var(--petal-coral)",
-    valence: 2,
-    shape: "burst",
-  },
-  { value: "neutral", label: "Neutra", color: "var(--petal-sand)", valence: 0, shape: "circle" },
-  { value: "anxious", label: "Ansiosa", color: "var(--petal-lilac)", valence: -1, shape: "ripple" },
-  { value: "sad", label: "Triste", color: "var(--petal-blue)", valence: -2, shape: "drop" },
-  {
-    value: "irritated",
-    label: "Irritada",
-    color: "var(--petal-rose)",
-    valence: -1,
-    shape: "burst",
-  },
-  {
-    value: "sensitive",
-    label: "Sensível",
-    color: "var(--petal-pink)",
-    valence: -1,
-    shape: "petal",
-  },
-  { value: "tired", label: "Cansada", color: "var(--petal-slate)", valence: -1, shape: "wave" },
+  { value: "happy", label: "Feliz", color: "#F47BA8", valence: 2, shape: "petal" },
+  { value: "calm", label: "Tranquila", color: "#F8A9C3", valence: 1, shape: "wave" },
+  // "Amorosa" e "Animada" foram adicionados no app publicado (Lovable) — preservados
+  { value: "loving", label: "Amorosa", color: "#F15B65", valence: 2, shape: "petal" },
+  { value: "excited", label: "Animada", color: "#FF858C", valence: 2, shape: "burst" },
+  { value: "energized", label: "Energizada", color: "#E83D52", valence: 2, shape: "burst" },
+  { value: "neutral", label: "Neutra", color: "#EFB3C6", valence: 0, shape: "circle" },
+  { value: "anxious", label: "Ansiosa", color: "#FF7F7A", valence: -1, shape: "ripple" },
+  { value: "sad", label: "Triste", color: "#C98BB0", valence: -2, shape: "drop" },
+  { value: "irritated", label: "Irritada", color: "#D9283F", valence: -1, shape: "burst" },
+  { value: "sensitive", label: "Sensível", color: "#F59AB8", valence: -1, shape: "petal" },
+  { value: "tired", label: "Cansada", color: "#E7A9C0", valence: -1, shape: "wave" },
 ] as const;
 
 export type MoodValue = (typeof MOOD_OPTIONS)[number]["value"];

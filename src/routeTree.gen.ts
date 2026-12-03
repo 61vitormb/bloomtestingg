@@ -21,8 +21,11 @@ import { Route as AuthenticatedAppAnaliseRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAppCalendarioRouteImport } from './routes/_authenticated/app.calendario'
 import { Route as AuthenticatedAppConteudoRouteImport } from './routes/_authenticated/app.conteudo'
 import { Route as AuthenticatedAppDiarioRouteImport } from './routes/_authenticated/app.diario'
+import { Route as AuthenticatedAppEstatisticasRouteImport } from './routes/_authenticated/app.estatisticas'
 import { Route as AuthenticatedAppHistoricoRouteImport } from './routes/_authenticated/app.historico'
 import { Route as AuthenticatedAppHumorRouteImport } from './routes/_authenticated/app.humor'
+import { Route as AuthenticatedAppRespirarRouteImport } from './routes/_authenticated/app.respirar'
+import { Route as AuthenticatedAppSonoRouteImport } from './routes/_authenticated/app.sono'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -85,6 +88,12 @@ const AuthenticatedAppDiarioRoute = AuthenticatedAppDiarioRouteImport.update({
   path: '/diario',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
+const AuthenticatedAppEstatisticasRoute =
+  AuthenticatedAppEstatisticasRouteImport.update({
+    id: '/estatisticas',
+    path: '/estatisticas',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
 const AuthenticatedAppHistoricoRoute =
   AuthenticatedAppHistoricoRouteImport.update({
     id: '/historico',
@@ -94,6 +103,17 @@ const AuthenticatedAppHistoricoRoute =
 const AuthenticatedAppHumorRoute = AuthenticatedAppHumorRouteImport.update({
   id: '/humor',
   path: '/humor',
+  getParentRoute: () => AuthenticatedAppRoute,
+} as any)
+const AuthenticatedAppRespirarRoute =
+  AuthenticatedAppRespirarRouteImport.update({
+    id: '/respirar',
+    path: '/respirar',
+    getParentRoute: () => AuthenticatedAppRoute,
+  } as any)
+const AuthenticatedAppSonoRoute = AuthenticatedAppSonoRouteImport.update({
+  id: '/sono',
+  path: '/sono',
   getParentRoute: () => AuthenticatedAppRoute,
 } as any)
 
@@ -108,8 +128,11 @@ export interface FileRoutesByFullPath {
   '/app/calendario': typeof AuthenticatedAppCalendarioRoute
   '/app/conteudo': typeof AuthenticatedAppConteudoRoute
   '/app/diario': typeof AuthenticatedAppDiarioRoute
+  '/app/estatisticas': typeof AuthenticatedAppEstatisticasRoute
   '/app/historico': typeof AuthenticatedAppHistoricoRoute
   '/app/humor': typeof AuthenticatedAppHumorRoute
+  '/app/respirar': typeof AuthenticatedAppRespirarRoute
+  '/app/sono': typeof AuthenticatedAppSonoRoute
   '/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesByTo {
@@ -122,8 +145,11 @@ export interface FileRoutesByTo {
   '/app/calendario': typeof AuthenticatedAppCalendarioRoute
   '/app/conteudo': typeof AuthenticatedAppConteudoRoute
   '/app/diario': typeof AuthenticatedAppDiarioRoute
+  '/app/estatisticas': typeof AuthenticatedAppEstatisticasRoute
   '/app/historico': typeof AuthenticatedAppHistoricoRoute
   '/app/humor': typeof AuthenticatedAppHumorRoute
+  '/app/respirar': typeof AuthenticatedAppRespirarRoute
+  '/app/sono': typeof AuthenticatedAppSonoRoute
   '/app': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRoutesById {
@@ -139,8 +165,11 @@ export interface FileRoutesById {
   '/_authenticated/app/calendario': typeof AuthenticatedAppCalendarioRoute
   '/_authenticated/app/conteudo': typeof AuthenticatedAppConteudoRoute
   '/_authenticated/app/diario': typeof AuthenticatedAppDiarioRoute
+  '/_authenticated/app/estatisticas': typeof AuthenticatedAppEstatisticasRoute
   '/_authenticated/app/historico': typeof AuthenticatedAppHistoricoRoute
   '/_authenticated/app/humor': typeof AuthenticatedAppHumorRoute
+  '/_authenticated/app/respirar': typeof AuthenticatedAppRespirarRoute
+  '/_authenticated/app/sono': typeof AuthenticatedAppSonoRoute
   '/_authenticated/app/': typeof AuthenticatedAppIndexRoute
 }
 export interface FileRouteTypes {
@@ -156,8 +185,11 @@ export interface FileRouteTypes {
     | '/app/calendario'
     | '/app/conteudo'
     | '/app/diario'
+    | '/app/estatisticas'
     | '/app/historico'
     | '/app/humor'
+    | '/app/respirar'
+    | '/app/sono'
     | '/app/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -170,8 +202,11 @@ export interface FileRouteTypes {
     | '/app/calendario'
     | '/app/conteudo'
     | '/app/diario'
+    | '/app/estatisticas'
     | '/app/historico'
     | '/app/humor'
+    | '/app/respirar'
+    | '/app/sono'
     | '/app'
   id:
     | '__root__'
@@ -186,8 +221,11 @@ export interface FileRouteTypes {
     | '/_authenticated/app/calendario'
     | '/_authenticated/app/conteudo'
     | '/_authenticated/app/diario'
+    | '/_authenticated/app/estatisticas'
     | '/_authenticated/app/historico'
     | '/_authenticated/app/humor'
+    | '/_authenticated/app/respirar'
+    | '/_authenticated/app/sono'
     | '/_authenticated/app/'
   fileRoutesById: FileRoutesById
 }
@@ -284,6 +322,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppDiarioRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/estatisticas': {
+      id: '/_authenticated/app/estatisticas'
+      path: '/estatisticas'
+      fullPath: '/app/estatisticas'
+      preLoaderRoute: typeof AuthenticatedAppEstatisticasRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
     '/_authenticated/app/historico': {
       id: '/_authenticated/app/historico'
       path: '/historico'
@@ -298,6 +343,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppHumorRouteImport
       parentRoute: typeof AuthenticatedAppRoute
     }
+    '/_authenticated/app/respirar': {
+      id: '/_authenticated/app/respirar'
+      path: '/respirar'
+      fullPath: '/app/respirar'
+      preLoaderRoute: typeof AuthenticatedAppRespirarRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
+    '/_authenticated/app/sono': {
+      id: '/_authenticated/app/sono'
+      path: '/sono'
+      fullPath: '/app/sono'
+      preLoaderRoute: typeof AuthenticatedAppSonoRouteImport
+      parentRoute: typeof AuthenticatedAppRoute
+    }
   }
 }
 
@@ -307,8 +366,11 @@ interface AuthenticatedAppRouteChildren {
   AuthenticatedAppCalendarioRoute: typeof AuthenticatedAppCalendarioRoute
   AuthenticatedAppConteudoRoute: typeof AuthenticatedAppConteudoRoute
   AuthenticatedAppDiarioRoute: typeof AuthenticatedAppDiarioRoute
+  AuthenticatedAppEstatisticasRoute: typeof AuthenticatedAppEstatisticasRoute
   AuthenticatedAppHistoricoRoute: typeof AuthenticatedAppHistoricoRoute
   AuthenticatedAppHumorRoute: typeof AuthenticatedAppHumorRoute
+  AuthenticatedAppRespirarRoute: typeof AuthenticatedAppRespirarRoute
+  AuthenticatedAppSonoRoute: typeof AuthenticatedAppSonoRoute
   AuthenticatedAppIndexRoute: typeof AuthenticatedAppIndexRoute
 }
 
@@ -318,8 +380,11 @@ const AuthenticatedAppRouteChildren: AuthenticatedAppRouteChildren = {
   AuthenticatedAppCalendarioRoute: AuthenticatedAppCalendarioRoute,
   AuthenticatedAppConteudoRoute: AuthenticatedAppConteudoRoute,
   AuthenticatedAppDiarioRoute: AuthenticatedAppDiarioRoute,
+  AuthenticatedAppEstatisticasRoute: AuthenticatedAppEstatisticasRoute,
   AuthenticatedAppHistoricoRoute: AuthenticatedAppHistoricoRoute,
   AuthenticatedAppHumorRoute: AuthenticatedAppHumorRoute,
+  AuthenticatedAppRespirarRoute: AuthenticatedAppRespirarRoute,
+  AuthenticatedAppSonoRoute: AuthenticatedAppSonoRoute,
   AuthenticatedAppIndexRoute: AuthenticatedAppIndexRoute,
 }
 

@@ -67,6 +67,39 @@ function seed(cloud: MockSupabase, userId: string) {
     ],
     ["user_id", "log_date"],
   );
+  // humores e noites de sono dos últimos dias (fictícios) para as telas de humor e sono
+  const moods = ["happy", "calm", "loving", "tired", "anxious", "energized", "sad"];
+  for (let i = 3; i <= 12; i += 1) {
+    const d = addDaysISO(t, -i);
+    cloud.backend.upsert(
+      "mood_logs",
+      userId,
+      [
+        {
+          user_id: userId,
+          log_date: d,
+          moods: [moods[i % moods.length]!],
+          intensity: 3,
+          notes: i === 4 ? "Dia corrido, mas terminei bem." : null,
+        },
+      ],
+      ["user_id", "log_date"],
+    );
+    cloud.backend.upsert(
+      "daily_logs",
+      userId,
+      [
+        {
+          user_id: userId,
+          log_date: d,
+          flow_intensity: null,
+          symptoms: [`m:sleep_hours:${5 + (i % 4)}`, `m:sleep_quality:${1 + (i % 5)}`],
+          notes: null,
+        },
+      ],
+      ["user_id", "log_date"],
+    );
+  }
 }
 
 const PAGES: [string, string][] = [
@@ -78,12 +111,15 @@ const PAGES: [string, string][] = [
   ["Humor", "06-humor"],
   ["Conteúdo", "07-conteudo"],
   ["Ajustes", "08-ajustes"],
+  ["Respirar", "10-respirar"],
+  ["Sono", "11-sono"],
 ];
 
 test("[E2E-14] todas as telas renderizam sem rolagem horizontal e com a navegação certa", async ({
   page,
   cloud,
 }, info) => {
+  test.setTimeout(180_000); // percorre 12 telas e salva capturas de página inteira
   const ana = await signIn(page, cloud, ANA);
   seed(cloud, ana.id);
   await page.reload();
@@ -105,7 +141,7 @@ test("[E2E-14] todas as telas renderizam sem rolagem horizontal e com a navegaç
   }
 
   const sidebar = page.getByRole("complementary", { name: "Navegação lateral" });
-  const bottomMore = page.getByRole("button", { name: "Mais" });
+  const bottomMore = page.getByRole("button", { name: "Mais", exact: true });
   if (wide) {
     await expect(sidebar).toBeVisible();
     await expect(bottomMore).toBeHidden();

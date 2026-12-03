@@ -98,7 +98,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "theme-color", content: "#fbf7f4" },
+      { name: "theme-color", content: "#fffafb" },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -106,7 +106,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap",
       },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
@@ -135,6 +135,21 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const router = useRouter();
+
+  useEffect(() => {
+    // "Lembrar de mim" desligado: encerra a sessão quando o navegador foi fechado (do app publicado)
+    try {
+      if (
+        localStorage.getItem("bloom-remember") === "0" &&
+        !sessionStorage.getItem("bloom-session-alive")
+      ) {
+        void supabase.auth.signOut();
+      }
+      sessionStorage.setItem("bloom-session-alive", "1");
+    } catch {
+      /* armazenamento indisponível */
+    }
+  }, []);
 
   useEffect(() => {
     // Marca a página como interativa (usado pelos testes E2E para não agir antes da hidratação)

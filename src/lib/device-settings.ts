@@ -121,5 +121,5 @@ export function applyAppearance(settings: DeviceSettings = readDeviceSettings())
   root.classList.toggle("reduce-motion", settings.reduceMotion);
   document
     .querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "dark" ? "#120c16" : "#fbf7f4");
+    ?.setAttribute("content", theme === "dark" ? "#1a0d14" : "#fffafb");
 }

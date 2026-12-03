@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-11T23:49:09.274Z",
+  "generatedAt": "2026-12-03T04:19:16.133Z",
   "levels": {
     "Unitário": {
-      "total": 151,
-      "passed": 151,
+      "total": 183,
+      "passed": 183,
       "failed": 0,
       "skipped": 0
     },
     "Integração": {
-      "total": 34,
-      "passed": 34,
+      "total": 38,
+      "passed": 38,
       "failed": 0,
       "skipped": 0
     },
@@ -20,48 +20,48 @@
       "skipped": 0
     },
     "E2E (desktop)": {
-      "total": 16,
-      "passed": 16,
+      "total": 20,
+      "passed": 20,
       "failed": 0,
       "skipped": 0
     },
     "E2E (mobile)": {
-      "total": 16,
-      "passed": 16,
+      "total": 20,
+      "passed": 20,
       "failed": 0,
       "skipped": 0
     }
   },
   "total": {
-    "total": 231,
-    "passed": 231,
+    "total": 275,
+    "passed": 275,
     "failed": 0,
     "skipped": 0
   },
   "coverage": {
     "lines": {
-      "total": 733,
-      "covered": 631,
+      "total": 879,
+      "covered": 773,
       "skipped": 0,
-      "pct": 86.08
+      "pct": 87.94
     },
     "statements": {
-      "total": 864,
-      "covered": 733,
+      "total": 1050,
+      "covered": 914,
       "skipped": 0,
-      "pct": 84.83
+      "pct": 87.04
     },
     "functions": {
-      "total": 256,
-      "covered": 220,
+      "total": 313,
+      "covered": 275,
       "skipped": 0,
-      "pct": 85.93
+      "pct": 87.85
     },
     "branches": {
-      "total": 639,
-      "covered": 529,
+      "total": 749,
+      "covered": 633,
       "skipped": 0,
-      "pct": 82.78
+      "pct": 84.51
     },
     "branchesTrue": {
       "total": 0,
@@ -71,8 +71,8 @@
     }
   },
   "defects": {
-    "identificados": 19,
-    "corrigidos": 19,
+    "identificados": 26,
+    "corrigidos": 26,
     "pendentes": 0
   }
 }

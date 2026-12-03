@@ -49,6 +49,6 @@ Pontos positivos já presentes: camada de domínio pura, serviços centralizados
 | Testes unitários | 18 testes | 151 testes |
 | Testes de integração | inexistentes | 34 testes (serviços + banco com RLS + hooks) |
 | Testes de aceitação | inexistentes | 14 cenários automatizados + casos manuais |
-| Testes de sistema (E2E) | inexistentes | 16 cenários × 2 dispositivos = 32 execuções |
+| Testes de sistema (E2E) | inexistentes | 20 cenários × 2 dispositivos = 40 execuções |
 | Cobertura / relatórios / CI | inexistentes | V8 + JUnit/JSON/HTML + GitHub Actions |
 | Defect log, rastreabilidade, métricas | inexistentes | `docs/` |

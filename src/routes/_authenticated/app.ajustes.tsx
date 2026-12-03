@@ -61,6 +61,7 @@ import {
   writeDeviceSettings,
   type ThemeMode,
 } from "@/lib/device-settings";
+import { resetWellbeing } from "@/lib/wellbeing-store";
 import { downloadText } from "@/lib/download";
 import { formatLong, todayISO } from "@/lib/format";
 import { playSound } from "@/lib/sound";
@@ -230,6 +231,7 @@ function SettingsScreen() {
         await deleteAccount();
         queryClient.clear();
         resetDeviceSettings();
+        resetWellbeing();
         toast.success("Sua conta e todos os dados foram excluídos.");
         navigate({ to: "/", replace: true });
       }

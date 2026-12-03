@@ -384,5 +384,147 @@
       "E2E-01"
     ],
     "correcao": "test.setTimeout(120_000) apenas na jornada completa. tests/e2e/jornada-completa.spec.ts"
+  },
+  {
+    "id": "DEF-020",
+    "descricao": "Cada personagem (Bloomie) usava filtros SVG feGaussianBlur para brilho e sombra; com dezenas de personagens por tela (calendário, faixa de dias), a renderização ficava pesada e as capturas de tela do E2E-14 excediam o tempo limite.",
+    "modulo": "Redesign / Personagens (desempenho)",
+    "passos": [
+      "Abrir o Calendário com um mês de registros",
+      "Executar E2E-14 (capturas de todas as telas)"
+    ],
+    "esperado": "Telas com personagens renderizam rápido também no celular",
+    "obtido": "Timeout ao capturar Calendário/Humor; quadros lentos",
+    "severidade": "Média",
+    "prioridade": "Alta",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Revisão de desempenho do redesign (E2E-14)",
+    "evidencias": [
+      "E2E-14",
+      "reports/screenshots/*/02-calendario.png"
+    ],
+    "correcao": "Brilho, sombra e reflexo passaram a ser gradientes radiais; o filtro de desfoque ficou opcional (prop glow) e é usado só no personagem principal. src/components/bloom/Bloomie.tsx"
+  },
+  {
+    "id": "DEF-021",
+    "descricao": "O logotipo da barra lateral aparecia gigante: BloomMark repassava size=\"100%\" ao Bloomie, que sobrescrevia as classes de tamanho.",
+    "modulo": "Navegação (AppShell)",
+    "passos": [
+      "Abrir qualquer tela autenticada no desktop"
+    ],
+    "esperado": "Logo com 32 px ao lado do nome",
+    "obtido": "Logo ocupando a largura da barra lateral",
+    "severidade": "Baixa",
+    "prioridade": "Média",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Revisão visual das capturas E2E-14",
+    "evidencias": [
+      "reports/screenshots/desktop/01-ciclo.png"
+    ],
+    "correcao": "O personagem foi envolvido em um span com size-8. src/components/bloom/BloomLogo.tsx"
+  },
+  {
+    "id": "DEF-022",
+    "descricao": "Barras do gráfico de sono (Home e tela Sono) ficavam invisíveis: alturas em % dentro de um item flex sem altura definida. O resumo também dizia '1 noites'.",
+    "modulo": "Bem-estar / Sono",
+    "passos": [
+      "Registrar uma noite",
+      "Abrir Sono e a Home"
+    ],
+    "esperado": "Barras proporcionais às horas dormidas; '1 noite registrada'",
+    "obtido": "Barras com altura 0; texto '1 noites'",
+    "severidade": "Média",
+    "prioridade": "Média",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Revisão visual das capturas E2E-14",
+    "evidencias": [
+      "E2E-19",
+      "reports/screenshots/*/11-sono.png"
+    ],
+    "correcao": "Alturas calculadas em px e pluralização corrigida. src/routes/_authenticated/app.sono.tsx, app.index.tsx"
+  },
+  {
+    "id": "DEF-023",
+    "descricao": "Respiração guiada: ao recomeçar depois de uma sessão concluída, o tempo acumulado não era zerado e a nova sessão terminava imediatamente.",
+    "modulo": "Bem-estar / Respiração",
+    "passos": [
+      "Concluir uma sessão",
+      "Tocar em Recomeçar e Começar"
+    ],
+    "esperado": "Nova sessão começa do zero",
+    "obtido": "Sessão encerrada logo ao iniciar",
+    "severidade": "Média",
+    "prioridade": "Alta",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Revisão de código do cronômetro (useTimer)",
+    "evidencias": [
+      "E2E-18",
+      "UT-WB-01..05"
+    ],
+    "correcao": "useTimer passou a devolver uma função de reset chamada ao recomeçar. src/routes/_authenticated/app.respirar.tsx"
+  },
+  {
+    "id": "DEF-024",
+    "descricao": "Defeito nos testes: seletores ambíguos depois das novas telas — 'Mais' também casava com 'Mais meia hora' e 'Começar' com 'Recomeçar' (strict mode violation).",
+    "modulo": "Testes (E2E)",
+    "passos": [
+      "npm run test:e2e"
+    ],
+    "esperado": "Seletores identificam um único elemento",
+    "obtido": "strict mode violation em E2E-14 e E2E-18",
+    "severidade": "Baixa",
+    "prioridade": "Média",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Execução da suíte E2E",
+    "evidencias": [
+      "E2E-14",
+      "E2E-18"
+    ],
+    "correcao": "Uso de exact: true. tests/e2e/support/nav.ts, tests/e2e/bem-estar.spec.ts"
+  },
+  {
+    "id": "DEF-025",
+    "descricao": "Calendário: fundos das fases muito fortes competiam com os personagens, e a legenda ainda citava a cor antiga 'verde-água'.",
+    "modulo": "Calendário",
+    "passos": [
+      "Abrir o Calendário"
+    ],
+    "esperado": "Fases discretas e legenda coerente com a nova paleta",
+    "obtido": "Contraste excessivo; texto desatualizado",
+    "severidade": "Baixa",
+    "prioridade": "Baixa",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Revisão visual das capturas E2E-14",
+    "evidencias": [
+      "reports/screenshots/*/02-calendario.png"
+    ],
+    "correcao": "Opacidade das fases reduzida (/45) e texto da legenda atualizado. src/components/bloom/MiniMonth.tsx, app.calendario.tsx"
+  },
+  {
+    "id": "DEF-026",
+    "descricao": "Defeito na infraestrutura de testes: com 3 workers em uma máquina de 2 CPUs (mais o servidor de desenvolvimento, que compila cada rota na primeira visita), testes passavam dos tempos-limite apenas na execução paralela — E2E-01 ao abrir o Calendário e no tempo total, E2E-08 ao exibir o estado de erro, E2E-18 no primeiro teste da suíte (que dependia também da taxa de quadros).",
+    "modulo": "Testes (configuração E2E)",
+    "passos": [
+      "npm run test:e2e com 3 workers em máquina de 2 CPUs"
+    ],
+    "esperado": "Suíte estável em paralelo",
+    "obtido": "E2E-01, E2E-08 e E2E-18 falhavam só em execução paralela",
+    "severidade": "Baixa",
+    "prioridade": "Média",
+    "status": "Corrigido",
+    "responsavel": "A preencher pela equipe",
+    "identificado_por": "Execução completa da suíte E2E",
+    "evidencias": [
+      "E2E-01",
+      "E2E-08",
+      "E2E-18"
+    ],
+    "correcao": "Execução com 2 workers (playwright.config.ts); navigate() espera a URL de destino (até 30 s); E2E-18 avança o relógio com clock.fastForward e tem 120 s; E2E-08 aguarda o estado de erro por até 40 s. tests/e2e/support/nav.ts, bem-estar.spec.ts, fluxos-negativos.spec.ts"
   }
 ]

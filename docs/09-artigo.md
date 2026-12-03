@@ -11,7 +11,7 @@ Autores: [Nome 1], [Nome 2], [Nome 3], [Nome 4] — [Curso], [UNISUL], [e-mails]
 
 ## Resumo (≈ 150 palavras) — rascunho
 
-Aplicativos de acompanhamento menstrual tratam dados pessoais sensíveis e oferecem estimativas que influenciam decisões das usuárias, o que exige rigor em correção e privacidade. Este trabalho apresenta a estratégia de garantia de qualidade aplicada ao Bloom, aplicação web de acompanhamento do ciclo, sintomas e humor, construída com React/TanStack Start e Supabase. Foram implementados testes automatizados em quatro níveis — unidade, integração, aceitação e sistema — com Vitest e Playwright, apoiados por um backend simulado com controle de acesso por linha. A suíte final contém 231 casos (151 unitários, 34 de integração, 14 de aceitação e 32 execuções E2E em desktop e mobile), todos aprovados, com 86,08% de cobertura de linhas nas camadas de regra de negócio. O processo registrou 19 defeitos, entre eles erros de fuso horário, falhas de validação por condição de corrida e um redirecionamento indevido após o cadastro, todos corrigidos. [Ajustar.]
+Aplicativos de acompanhamento menstrual tratam dados pessoais sensíveis e oferecem estimativas que influenciam decisões das usuárias, o que exige rigor em correção e privacidade. Este trabalho apresenta a estratégia de garantia de qualidade aplicada ao Bloom, aplicação web de acompanhamento do ciclo, sintomas e humor, construída com React/TanStack Start e Supabase. Foram implementados testes automatizados em quatro níveis — unidade, integração, aceitação e sistema — com Vitest e Playwright, apoiados por um backend simulado com controle de acesso por linha. A suíte final contém 275 casos (183 unitários, 38 de integração, 14 de aceitação e 40 execuções E2E em desktop e mobile), todos aprovados, com 87,94% de cobertura de linhas nas camadas de regra de negócio. O processo registrou 26 defeitos, entre eles erros de fuso horário, falhas de validação por condição de corrida e um redirecionamento indevido após o cadastro, todos corrigidos. [Ajustar.]
 
 **Abstract:** [tradução]
 
@@ -49,19 +49,19 @@ Aplicativos de acompanhamento menstrual tratam dados pessoais sensíveis e ofere
 
 ## 5. Resultados e discussão
 
-**Tabela 1 — Execução final (11/11/2026)**
+**Tabela 1 — Execução final (03/12/2026)**
 
 | Nível | Casos | Aprovados | Aprovação |
 |---|---:|---:|---:|
-| Unitário | 151 | 151 | 100% |
-| Integração | 34 | 34 | 100% |
+| Unitário | 183 | 183 | 100% |
+| Integração | 38 | 38 | 100% |
 | Aceitação | 14 | 14 | 100% |
-| Sistema (E2E, 16 cenários × 2 dispositivos) | 32 | 32 | 100% |
-| Total | 231 | 231 | 100% |
+| Sistema (E2E, 20 cenários × 2 dispositivos) | 40 | 40 | 100% |
+| Total | 275 | 275 | 100% |
 
-**Tabela 2 — Cobertura (V8):** linhas 86,08%; ramos 82,78%; funções 85,93%; domínio 97,21% de linhas.
+**Tabela 2 — Cobertura (V8):** linhas 87,94%; ramos 84,51%; funções 87,85%; domínio 97,37% de linhas.
 
-**Tabela 3 — Defeitos por origem:** auditoria 9; revisão de regras 1; build 1; testes automatizados e revisão de evidências 8 (unidade 1, integração 1, aceitação 1, E2E 3, revisão visual 2). Severidade: [contar em `defeitos.json`].
+**Tabela 3 — Defeitos por origem:** auditoria 9; revisão de regras 1; build 1; revisão de código do redesign 1; testes automatizados e revisão de evidências 14 (unidade 1, integração 1, aceitação 1, E2E 5, revisão visual 6). Severidade: [contar em `defeitos.json`].
 
 Discussão sugerida:
 - Cada nível encontrou defeitos que os outros não encontrariam (ex.: DEF-014 só aparece com o componente real e dados assíncronos; DEF-015 só na navegação completa).

@@ -23,6 +23,13 @@ Fonte de dados: `docs/defeitos/defeitos.json` (usada também por `npm run metric
 | DEF-017 | Dashboard | 'Humor recente' na Home exibia registros com data futura. | Baixa | Baixa | Corrigido | Revisão visual das capturas E2E-14 | reports/screenshots/*/01-ciclo.png |
 | DEF-018 | Insights | Insight exibia texto incoerente 'Entre 29 e 29 dias (diferença de 0 dias)'. | Baixa | Baixa | Corrigido | Revisão visual das capturas E2E-14 | UT-INS-07 |
 | DEF-019 | Testes (configuração E2E) | Teste E2E-01 (jornada de 12 etapas) excedia o limite de 60 s por teste quando executado em paralelo com outros testes. | Baixa | Média | Corrigido | Execução completa da suíte E2E | E2E-01 |
+| DEF-020 | Redesign / Personagens (desempenho) | Cada personagem (Bloomie) usava filtros SVG feGaussianBlur para brilho e sombra; com dezenas de personagens por tela (calendário, faixa de dias), a renderização ficava pesada e as capturas de tela do E2E-14 excediam o tempo limite. | Média | Alta | Corrigido | Revisão de desempenho do redesign (E2E-14) | E2E-14, reports/screenshots/*/02-calendario.png |
+| DEF-021 | Navegação (AppShell) | O logotipo da barra lateral aparecia gigante: BloomMark repassava size="100%" ao Bloomie, que sobrescrevia as classes de tamanho. | Baixa | Média | Corrigido | Revisão visual das capturas E2E-14 | reports/screenshots/desktop/01-ciclo.png |
+| DEF-022 | Bem-estar / Sono | Barras do gráfico de sono (Home e tela Sono) ficavam invisíveis: alturas em % dentro de um item flex sem altura definida. O resumo também dizia '1 noites'. | Média | Média | Corrigido | Revisão visual das capturas E2E-14 | E2E-19, reports/screenshots/*/11-sono.png |
+| DEF-023 | Bem-estar / Respiração | Respiração guiada: ao recomeçar depois de uma sessão concluída, o tempo acumulado não era zerado e a nova sessão terminava imediatamente. | Média | Alta | Corrigido | Revisão de código do cronômetro (useTimer) | E2E-18, UT-WB-01..05 |
+| DEF-024 | Testes (E2E) | Defeito nos testes: seletores ambíguos depois das novas telas — 'Mais' também casava com 'Mais meia hora' e 'Começar' com 'Recomeçar' (strict mode violation). | Baixa | Média | Corrigido | Execução da suíte E2E | E2E-14, E2E-18 |
+| DEF-025 | Calendário | Calendário: fundos das fases muito fortes competiam com os personagens, e a legenda ainda citava a cor antiga 'verde-água'. | Baixa | Baixa | Corrigido | Revisão visual das capturas E2E-14 | reports/screenshots/*/02-calendario.png |
+| DEF-026 | Testes (configuração E2E) | Defeito na infraestrutura de testes: com 3 workers em uma máquina de 2 CPUs (mais o servidor de desenvolvimento, que compila cada rota na primeira visita), testes passavam dos tempos-limite apenas na execução paralela — E2E-01 ao abrir o Calendário e no tempo total, E2E-08 ao exibir o estado de erro, E2E-18 no primeiro teste da suíte (que dependia também da taxa de quadros). | Baixa | Média | Corrigido | Execução completa da suíte E2E | E2E-01, E2E-08, E2E-18 |
 
 ## Detalhamento
 
@@ -303,3 +310,104 @@ Fonte de dados: `docs/defeitos/defeitos.json` (usada também por `npm run metric
 - **Responsável:** A preencher pela equipe
 - **Evidências:** E2E-01
 - **Correção aplicada:** test.setTimeout(120_000) apenas na jornada completa. tests/e2e/jornada-completa.spec.ts
+
+### DEF-020
+
+- **Descrição:** Cada personagem (Bloomie) usava filtros SVG feGaussianBlur para brilho e sombra; com dezenas de personagens por tela (calendário, faixa de dias), a renderização ficava pesada e as capturas de tela do E2E-14 excediam o tempo limite.
+- **Módulo:** Redesign / Personagens (desempenho)
+- **Passos para reprodução:**
+  1. Abrir o Calendário com um mês de registros
+  2. Executar E2E-14 (capturas de todas as telas)
+- **Resultado esperado:** Telas com personagens renderizam rápido também no celular
+- **Resultado obtido:** Timeout ao capturar Calendário/Humor; quadros lentos
+- **Severidade / Prioridade:** Média / Alta
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-14, reports/screenshots/*/02-calendario.png
+- **Correção aplicada:** Brilho, sombra e reflexo passaram a ser gradientes radiais; o filtro de desfoque ficou opcional (prop glow) e é usado só no personagem principal. src/components/bloom/Bloomie.tsx
+
+### DEF-021
+
+- **Descrição:** O logotipo da barra lateral aparecia gigante: BloomMark repassava size="100%" ao Bloomie, que sobrescrevia as classes de tamanho.
+- **Módulo:** Navegação (AppShell)
+- **Passos para reprodução:**
+  1. Abrir qualquer tela autenticada no desktop
+- **Resultado esperado:** Logo com 32 px ao lado do nome
+- **Resultado obtido:** Logo ocupando a largura da barra lateral
+- **Severidade / Prioridade:** Baixa / Média
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** reports/screenshots/desktop/01-ciclo.png
+- **Correção aplicada:** O personagem foi envolvido em um span com size-8. src/components/bloom/BloomLogo.tsx
+
+### DEF-022
+
+- **Descrição:** Barras do gráfico de sono (Home e tela Sono) ficavam invisíveis: alturas em % dentro de um item flex sem altura definida. O resumo também dizia '1 noites'.
+- **Módulo:** Bem-estar / Sono
+- **Passos para reprodução:**
+  1. Registrar uma noite
+  2. Abrir Sono e a Home
+- **Resultado esperado:** Barras proporcionais às horas dormidas; '1 noite registrada'
+- **Resultado obtido:** Barras com altura 0; texto '1 noites'
+- **Severidade / Prioridade:** Média / Média
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-19, reports/screenshots/*/11-sono.png
+- **Correção aplicada:** Alturas calculadas em px e pluralização corrigida. src/routes/_authenticated/app.sono.tsx, app.index.tsx
+
+### DEF-023
+
+- **Descrição:** Respiração guiada: ao recomeçar depois de uma sessão concluída, o tempo acumulado não era zerado e a nova sessão terminava imediatamente.
+- **Módulo:** Bem-estar / Respiração
+- **Passos para reprodução:**
+  1. Concluir uma sessão
+  2. Tocar em Recomeçar e Começar
+- **Resultado esperado:** Nova sessão começa do zero
+- **Resultado obtido:** Sessão encerrada logo ao iniciar
+- **Severidade / Prioridade:** Média / Alta
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-18, UT-WB-01..05
+- **Correção aplicada:** useTimer passou a devolver uma função de reset chamada ao recomeçar. src/routes/_authenticated/app.respirar.tsx
+
+### DEF-024
+
+- **Descrição:** Defeito nos testes: seletores ambíguos depois das novas telas — 'Mais' também casava com 'Mais meia hora' e 'Começar' com 'Recomeçar' (strict mode violation).
+- **Módulo:** Testes (E2E)
+- **Passos para reprodução:**
+  1. npm run test:e2e
+- **Resultado esperado:** Seletores identificam um único elemento
+- **Resultado obtido:** strict mode violation em E2E-14 e E2E-18
+- **Severidade / Prioridade:** Baixa / Média
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-14, E2E-18
+- **Correção aplicada:** Uso de exact: true. tests/e2e/support/nav.ts, tests/e2e/bem-estar.spec.ts
+
+### DEF-025
+
+- **Descrição:** Calendário: fundos das fases muito fortes competiam com os personagens, e a legenda ainda citava a cor antiga 'verde-água'.
+- **Módulo:** Calendário
+- **Passos para reprodução:**
+  1. Abrir o Calendário
+- **Resultado esperado:** Fases discretas e legenda coerente com a nova paleta
+- **Resultado obtido:** Contraste excessivo; texto desatualizado
+- **Severidade / Prioridade:** Baixa / Baixa
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** reports/screenshots/*/02-calendario.png
+- **Correção aplicada:** Opacidade das fases reduzida (/45) e texto da legenda atualizado. src/components/bloom/MiniMonth.tsx, app.calendario.tsx
+
+### DEF-026
+
+- **Descrição:** Defeito na infraestrutura de testes: com 3 workers em uma máquina de 2 CPUs (mais o servidor de desenvolvimento, que compila cada rota na primeira visita), testes passavam dos tempos-limite apenas na execução paralela — E2E-01 ao abrir o Calendário e no tempo total, E2E-08 ao exibir o estado de erro, E2E-18 no primeiro teste da suíte (que dependia também da taxa de quadros).
+- **Módulo:** Testes (configuração E2E)
+- **Passos para reprodução:**
+  1. npm run test:e2e com 3 workers em máquina de 2 CPUs
+- **Resultado esperado:** Suíte estável em paralelo
+- **Resultado obtido:** E2E-01, E2E-08 e E2E-18 falhavam só em execução paralela
+- **Severidade / Prioridade:** Baixa / Média
+- **Status:** Corrigido
+- **Responsável:** A preencher pela equipe
+- **Evidências:** E2E-01, E2E-08, E2E-18
+- **Correção aplicada:** Execução com 2 workers (playwright.config.ts); navigate() espera a URL de destino (até 30 s); E2E-18 avança o relógio com clock.fastForward e tem 120 s; E2E-08 aguarda o estado de erro por até 40 s. tests/e2e/support/nav.ts, bem-estar.spec.ts, fluxos-negativos.spec.ts

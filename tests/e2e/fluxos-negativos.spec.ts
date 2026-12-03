@@ -134,8 +134,9 @@ test.describe("falhas e validações na interface", () => {
     await navigate(page, "Análise");
     await page.reload();
     await page.waitForFunction(() => document.documentElement.dataset["hydrated"] === "true");
+    // com a suíte em paralelo numa máquina de 2 CPUs o estado de erro pode levar mais de 20 s (DEF-026)
     await expect(page.getByText("Não conseguimos carregar seus dados")).toBeVisible({
-      timeout: 20_000,
+      timeout: 40_000,
     });
     cloud.offline = false;
     await page.getByRole("button", { name: "Tentar novamente" }).click();

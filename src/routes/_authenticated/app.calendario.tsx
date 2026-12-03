@@ -12,6 +12,7 @@ import {
   buildMonthGrid,
 } from "@/components/bloom/MiniMonth";
 import { useCycleModel } from "@/hooks/useBloomData";
+import { addDays, cycleDayForDate, estimatePhase } from "@/domain/cycle";
 import { formatMonthYear } from "@/lib/format";
 import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
@@ -54,6 +55,15 @@ function CalendarScreen() {
     ovulation: model.ovulation,
     logged,
   };
+  const moodsByDate = new Map((moodLogs.data ?? []).map((m) => [m.log_date, m.moods]));
+  const horizon = addDays(today, 120);
+  const phaseOf = (iso: string) => {
+    if (iso > horizon) return null;
+    const day = cycleDayForDate(model.records, iso);
+    return day === null
+      ? null
+      : estimatePhase(day, model.overview.cycleLength.value, model.overview.periodLength.value);
+  };
 
   function shiftMonth(delta: 1 | -1) {
     playSound("tap");
@@ -80,7 +90,8 @@ function CalendarScreen() {
       <PageHeader
         eyebrow="Calendário"
         title="Seu mês"
-        description="Toque em um dia para consultar ou registrar. Tracejado e verde-água são estimativas."
+        character="phase-follicular"
+        description="Toque em um dia para consultar ou registrar. Personagens tracejados e fundos claros são estimativas."
         actions={
           <Button variant="outline" asChild className="rounded-full">
             <Link to="/app/historico">
@@ -106,7 +117,7 @@ function CalendarScreen() {
               <h2
                 id="month-title"
                 aria-live="polite"
-                className="text-xl font-bold first-letter:uppercase"
+                className="font-display text-xl first-letter:uppercase"
               >
                 {formatMonthYear(cursor.year, cursor.month)}
               </h2>
@@ -139,7 +150,7 @@ function CalendarScreen() {
           </div>
           <div
             key={`${cursor.year}-${cursor.month}`}
-            className="mt-2 grid grid-cols-7 gap-y-2"
+            className="mt-2 grid grid-cols-7 gap-x-1 gap-y-1.5"
             style={{
               animation: `${direction === 1 ? "fade-up" : "fade-in"} 360ms cubic-bezier(0.2,0.8,0.2,1) both`,
             }}
@@ -163,6 +174,8 @@ function CalendarScreen() {
                     selected={selected === iso}
                     onSelect={setSelected}
                     size="lg"
+                    moods={moodsByDate.get(iso) ?? []}
+                    phase={phaseOf(iso)}
                   />
                 </div>
               ) : (
