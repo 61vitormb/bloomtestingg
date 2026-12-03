@@ -1,0 +1,98 @@
+<testsuites id="" name="" tests="40" failures="0" skipped="0" errors="0" time="493.263909">
+<testsuite name="bem-estar.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="desktop" tests="4" failures="0" skipped="0" time="109.476" errors="0">
+<testcase name="[E2E-17] escolher um Bloomie registra o humor na nuvem e muda o personagem da Home" classname="bem-estar.spec.ts" time="30.756">
+</testcase>
+<testcase name="[E2E-18] respiração guiada: etapas, personagem que enche e esvazia, sessão concluída" classname="bem-estar.spec.ts" time="33.163">
+</testcase>
+<testcase name="[E2E-19] sono: registrar a noite preserva os outros dados do dia" classname="bem-estar.spec.ts" time="17.272">
+</testcase>
+<testcase name="[E2E-20] rotina de autocuidado: marcações persistem e itens automáticos seguem os registros" classname="bem-estar.spec.ts" time="28.285">
+</testcase>
+</testsuite>
+<testsuite name="fluxos-negativos.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="desktop" tests="12" failures="0" skipped="0" time="222.608" errors="0">
+<testcase name="autenticação › [E2E-02] senha incorreta mostra erro e não entra" classname="fluxos-negativos.spec.ts" time="8.044">
+</testcase>
+<testcase name="autenticação › [E2E-03] cadastro valida e-mail, senha curta e consentimento antes de enviar" classname="fluxos-negativos.spec.ts" time="8.152">
+</testcase>
+<testcase name="autenticação › [E2E-04] e-mail já cadastrado é informado com clareza" classname="fluxos-negativos.spec.ts" time="9.157">
+</testcase>
+<testcase name="autenticação › [E2E-05] rotas protegidas redirecionam para o login sem sessão" classname="fluxos-negativos.spec.ts" time="10.751">
+</testcase>
+<testcase name="permissões e isolamento de dados › [E2E-06] uma usuária nunca vê os registros de outra" classname="fluxos-negativos.spec.ts" time="16.748">
+</testcase>
+<testcase name="permissões e isolamento de dados › [E2E-07] requisição forjada com user_id de outra pessoa é recusada pelo banco (RLS)" classname="fluxos-negativos.spec.ts" time="10.745">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-08] nuvem indisponível: estado de erro com opção de tentar novamente" classname="fluxos-negativos.spec.ts" time="36.518">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-09] preferências de ciclo inválidas não são salvas" classname="fluxos-negativos.spec.ts" time="22.836">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-10] excluir conta exige digitar EXCLUIR; apagar registros remove tudo" classname="fluxos-negativos.spec.ts" time="26.525">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-11] troca de senha valida a confirmação e grava a nova senha" classname="fluxos-negativos.spec.ts" time="20.912">
+</testcase>
+<testcase name="configurações persistentes › [E2E-12] tema escuro e modo discreto persistem após recarregar" classname="fluxos-negativos.spec.ts" time="30.364">
+</testcase>
+<testcase name="configurações persistentes › [E2E-13] sons começam desligados e o controle de volume só funciona com eles ligados" classname="fluxos-negativos.spec.ts" time="21.856">
+</testcase>
+</testsuite>
+<testsuite name="jornada-completa.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="desktop" tests="1" failures="0" skipped="0" time="83.341" errors="0">
+<testcase name="[E2E-01] jornada completa: da criação da conta ao logout" classname="jornada-completa.spec.ts" time="83.341">
+</testcase>
+</testsuite>
+<testsuite name="responsividade.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="desktop" tests="3" failures="0" skipped="0" time="118.754" errors="0">
+<testcase name="[E2E-14] todas as telas renderizam sem rolagem horizontal e com a navegação certa" classname="responsividade.spec.ts" time="72.309">
+</testcase>
+<testcase name="[E2E-15] folha de registro: lateral no desktop, inferior no celular" classname="responsividade.spec.ts" time="25.909">
+</testcase>
+<testcase name="[E2E-16] tela inicial pública e login" classname="responsividade.spec.ts" time="20.536">
+</testcase>
+</testsuite>
+<testsuite name="bem-estar.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="mobile" tests="4" failures="0" skipped="0" time="81.542" errors="0">
+<testcase name="[E2E-17] escolher um Bloomie registra o humor na nuvem e muda o personagem da Home" classname="bem-estar.spec.ts" time="22.443">
+</testcase>
+<testcase name="[E2E-18] respiração guiada: etapas, personagem que enche e esvazia, sessão concluída" classname="bem-estar.spec.ts" time="20.556">
+</testcase>
+<testcase name="[E2E-19] sono: registrar a noite preserva os outros dados do dia" classname="bem-estar.spec.ts" time="17.632">
+</testcase>
+<testcase name="[E2E-20] rotina de autocuidado: marcações persistem e itens automáticos seguem os registros" classname="bem-estar.spec.ts" time="20.911">
+</testcase>
+</testsuite>
+<testsuite name="fluxos-negativos.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="mobile" tests="12" failures="0" skipped="0" time="186.683" errors="0">
+<testcase name="autenticação › [E2E-02] senha incorreta mostra erro e não entra" classname="fluxos-negativos.spec.ts" time="6.61">
+</testcase>
+<testcase name="autenticação › [E2E-03] cadastro valida e-mail, senha curta e consentimento antes de enviar" classname="fluxos-negativos.spec.ts" time="7.6">
+</testcase>
+<testcase name="autenticação › [E2E-04] e-mail já cadastrado é informado com clareza" classname="fluxos-negativos.spec.ts" time="7.473">
+</testcase>
+<testcase name="autenticação › [E2E-05] rotas protegidas redirecionam para o login sem sessão" classname="fluxos-negativos.spec.ts" time="11.809">
+</testcase>
+<testcase name="permissões e isolamento de dados › [E2E-06] uma usuária nunca vê os registros de outra" classname="fluxos-negativos.spec.ts" time="9.301">
+</testcase>
+<testcase name="permissões e isolamento de dados › [E2E-07] requisição forjada com user_id de outra pessoa é recusada pelo banco (RLS)" classname="fluxos-negativos.spec.ts" time="7.617">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-08] nuvem indisponível: estado de erro com opção de tentar novamente" classname="fluxos-negativos.spec.ts" time="31.433">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-09] preferências de ciclo inválidas não são salvas" classname="fluxos-negativos.spec.ts" time="15.175">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-10] excluir conta exige digitar EXCLUIR; apagar registros remove tudo" classname="fluxos-negativos.spec.ts" time="20.825">
+</testcase>
+<testcase name="falhas e validações na interface › [E2E-11] troca de senha valida a confirmação e grava a nova senha" classname="fluxos-negativos.spec.ts" time="18.435">
+</testcase>
+<testcase name="configurações persistentes › [E2E-12] tema escuro e modo discreto persistem após recarregar" classname="fluxos-negativos.spec.ts" time="30.416">
+</testcase>
+<testcase name="configurações persistentes › [E2E-13] sons começam desligados e o controle de volume só funciona com eles ligados" classname="fluxos-negativos.spec.ts" time="19.989">
+</testcase>
+</testsuite>
+<testsuite name="jornada-completa.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="mobile" tests="1" failures="0" skipped="0" time="51.321" errors="0">
+<testcase name="[E2E-01] jornada completa: da criação da conta ao logout" classname="jornada-completa.spec.ts" time="51.321">
+</testcase>
+</testsuite>
+<testsuite name="responsividade.spec.ts" timestamp="2026-12-03T04:10:44.628Z" hostname="mobile" tests="3" failures="0" skipped="0" time="113.146" errors="0">
+<testcase name="[E2E-14] todas as telas renderizam sem rolagem horizontal e com a navegação certa" classname="responsividade.spec.ts" time="78.444">
+</testcase>
+<testcase name="[E2E-15] folha de registro: lateral no desktop, inferior no celular" classname="responsividade.spec.ts" time="20.675">
+</testcase>
+<testcase name="[E2E-16] tela inicial pública e login" classname="responsividade.spec.ts" time="14.027">
+</testcase>
+</testsuite>
+</testsuites>

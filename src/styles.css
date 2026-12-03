@@ -5,22 +5,24 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Bloom design system.
- * Jardim, pétalas e mudanças naturais. Tipografia exclusiva: DM Sans.
- * Todas as cores são tokens semânticos em oklch.
+ * Bloom Design System — "Jardim em florescer".
+ * Tipografia exclusiva: DM Sans. Paleta floral: pétala (rosa), folha-água (teal),
+ * pólen (âmbar) e lavanda. Fundos claros e quentes; profundidade sutil.
+ * Tokens semânticos — nenhuma cor "solta" nos componentes.
  */
 
 @theme inline {
-  --font-sans: "Google Sans", "Google Sans Text", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-rounded, "SF Pro Rounded", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 6px);
   --radius-md: calc(var(--radius) - 3px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 6px);
-  --radius-2xl: calc(var(--radius) + 12px);
-  --radius-3xl: calc(var(--radius) + 20px);
+  --radius-2xl: calc(var(--radius) + 10px);
+  --radius-3xl: calc(var(--radius) + 18px);
   --radius-4xl: calc(var(--radius) + 28px);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
   --color-popover: var(--popover);
@@ -35,17 +37,24 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
-  --color-bloom-deep: var(--bloom-deep);
-  --color-bloom-green: var(--bloom-green);
-  --color-bloom-green-soft: var(--bloom-green-soft);
-  --color-bloom-pink: var(--bloom-pink);
-  --color-bloom-pink-soft: var(--bloom-pink-soft);
-  --color-bloom-lilac: var(--bloom-lilac);
-  --color-bloom-yellow: var(--bloom-yellow);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-neon: var(--primary);
+  --color-nav: var(--nav);
+  --color-nav-foreground: var(--nav-foreground);
+  --color-phase-menstrual: var(--phase-menstrual);
+  --color-phase-menstrual-soft: var(--phase-menstrual-soft);
+  --color-phase-follicular: var(--phase-follicular);
+  --color-phase-follicular-soft: var(--phase-follicular-soft);
+  --color-phase-ovulatory: var(--phase-ovulatory);
+  --color-phase-ovulatory-soft: var(--phase-ovulatory-soft);
+  --color-phase-luteal: var(--phase-luteal);
+  --color-phase-luteal-soft: var(--phase-luteal-soft);
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
   --color-chart-3: var(--chart-3);
@@ -59,101 +68,154 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-nav: var(--nav);
-  --color-nav-foreground: var(--nav-foreground);
-  --color-neon: var(--neon);
-  --color-coral: var(--coral);
-  --color-pink-soft: var(--pink-soft);
-  --color-pink-faint: var(--pink-faint);
-  --color-fertile: var(--fertile);
-  --color-hydration: var(--hydration);
+
+  --animate-fade-up: fade-up 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-fade-in: fade-in 400ms ease-out both;
+  --animate-scale-in: scale-in 420ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  --animate-pop: pop 380ms cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  --animate-bloom: bloom-open 900ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+  --animate-page: page-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 :root {
-  --radius: 1rem;
+  --radius: 1.25rem;
 
-  /* Paleta Bloom */
-  --bloom-deep: oklch(0.13 0 0);
-  --bloom-green: oklch(0.25 0 0);
-  --bloom-green-soft: oklch(0.96 0 0);
-  --bloom-pink: oklch(0.68 0.28 350);
-  --bloom-pink-soft: oklch(0.96 0.025 350);
-  --bloom-lilac: oklch(0.42 0 0);
-  --bloom-yellow: oklch(0.7 0 0);
-  --neon: #f45b9a;
-  --coral: #f4778b;
-  --pink-soft: #fce5ee;
-  --pink-faint: #fff5f8;
-  --fertile: #83c5b8;
-  --hydration: #e4f6fc;
+  --background: #fffafb;
+  --surface: #fdf0f3;
+  --foreground: #252124;
+  --card: #ffffff;
+  --card-foreground: #252124;
+  --popover: #ffffff;
+  --popover-foreground: #252124;
+  --primary: #e83d52;
+  --primary-foreground: #ffffff;
+  --secondary: #fdf0f3;
+  --secondary-foreground: #252124;
+  --muted: #fbeaef;
+  --muted-foreground: #74656c;
+  --accent: #fce0e8;
+  --accent-foreground: #9b1c35;
+  --destructive: #b3261e;
+  --destructive-foreground: #ffffff;
+  --success: #2f8a5b;
+  --border: #f4dde4;
+  --input: #f0d3dc;
+  --ring: #e83d52;
+  --ink: #252124;
+  --ink-foreground: #ffffff;
+  --nav: #ffffff;
+  --nav-foreground: #9a8a91;
 
-  --background: oklch(1 0 0);
-  --foreground: #171717;
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.12 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.12 0 0);
-  --primary: #f45b9a;
-  --primary-foreground: oklch(1 0 0);
-  --secondary: #fff5f8;
-  --secondary-foreground: oklch(0.12 0 0);
-  --muted: #f7f7f7;
-  --muted-foreground: #777777;
-  --accent: #fce5ee;
-  --accent-foreground: oklch(0.12 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.99 0.003 91);
-  --border: #e8e8e8;
-  --input: #e8e8e8;
-  --ring: #f45b9a;
-  --nav: rgb(255 255 255 / 0.55);
-  --nav-foreground: #8a8a8a;
+  /* Fases do ciclo — todas na família vermelho → rosa, diferenciadas por tom e padrão */
+  --phase-menstrual: #e83d52;
+  --phase-menstrual-soft: #fcd9df;
+  --phase-follicular: #f0706f;
+  --phase-follicular-soft: #ffe7e4;
+  --phase-ovulatory: #d9478a;
+  --phase-ovulatory-soft: #fce0ee;
+  --phase-luteal: #a34d78;
+  --phase-luteal-soft: #f3e1ea;
 
-  --chart-1: oklch(0.12 0 0);
-  --chart-2: oklch(0.3 0 0);
-  --chart-3: oklch(0.46 0 0);
-  --chart-4: oklch(0.62 0 0);
-  --chart-5: oklch(0.78 0 0);
+  /* Pétalas: cores de categorias, todas na mesma família */
+  --petal-rose: #e83d52;
+  --petal-pink: #f47ba8;
+  --petal-coral: #f15b65;
+  --petal-amber: #ff858c;
+  --petal-teal: #d9478a;
+  --petal-blue: #b5547f;
+  --petal-lilac: #c98bb0;
+  --petal-sand: #f8b5cc;
+  --petal-slate: #8e6b7b;
+  --petal-green: #f8b5cc;
 
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.12 0 0);
-  --sidebar-primary: oklch(0.12 0 0);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.94 0 0);
-  --sidebar-accent-foreground: oklch(0.12 0 0);
-  --sidebar-border: oklch(0.88 0 0);
-  --sidebar-ring: oklch(0.12 0 0);
+  --chart-1: #e83d52;
+  --chart-2: #f47ba8;
+  --chart-3: #ff858c;
+  --chart-4: #b5547f;
+  --chart-5: #f8b5cc;
 
-  /* Texturas monocromáticas por fase */
-  --gradient-menstrual: radial-gradient(
-    circle at 50% 45%,
-    oklch(0.3 0 0 / 0.85),
-    oklch(0.92 0 0 / 0.35) 70%
-  );
-  --gradient-follicular: radial-gradient(
-    circle at 50% 45%,
-    oklch(0.55 0 0 / 0.8),
-    oklch(0.94 0 0 / 0.4) 70%
-  );
-  --gradient-ovulatory: radial-gradient(
-    circle at 50% 45%,
-    oklch(0.18 0 0 / 0.9),
-    oklch(0.94 0 0 / 0.35) 72%
-  );
-  --gradient-luteal: radial-gradient(
-    circle at 50% 45%,
-    oklch(0.42 0 0 / 0.8),
-    oklch(0.92 0 0 / 0.35) 72%
-  );
-  --gradient-bloom: linear-gradient(
-    135deg,
-    oklch(0.12 0 0),
-    oklch(0.42 0 0) 55%,
-    oklch(0.72 0 0)
-  );
-  --shadow-petal: 0 14px 30px -22px oklch(0.12 0 0 / 0.35);
-  --shadow-soft: 0 2px 12px -8px oklch(0.12 0 0 / 0.22);
-  --shadow-nav: 0 10px 30px -12px rgb(244 91 154 / 0.35), inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 -1px 0 rgb(255 255 255 / 0.4);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #252124;
+  --sidebar-primary: #e83d52;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #fce0e8;
+  --sidebar-accent-foreground: #9b1c35;
+  --sidebar-border: #f4dde4;
+  --sidebar-ring: #e83d52;
+
+  --shadow-xs: 0 1px 2px rgb(110 15 44 / 0.05);
+  --shadow-soft: 0 1px 2px rgb(110 15 44 / 0.04), 0 10px 28px -14px rgb(110 15 44 / 0.18);
+  --shadow-lift: 0 2px 6px rgb(110 15 44 / 0.05), 0 22px 44px -20px rgb(110 15 44 / 0.3);
+  --shadow-nav: 0 -1px 0 rgb(110 15 44 / 0.04), 0 -12px 32px -20px rgb(110 15 44 / 0.25);
+  --shadow-glow: 0 12px 30px -10px rgb(232 61 82 / 0.55);
+  --shadow-petal: var(--shadow-soft);
+
+  --gradient-bloom:
+    radial-gradient(120% 90% at 10% 0%, #ff9aa6 0%, transparent 55%),
+    radial-gradient(90% 90% at 100% 20%, #f47ba8 0%, transparent 60%),
+    radial-gradient(110% 90% at 60% 110%, #c0396a 0%, transparent 60%), #e83d52;
+  --gradient-coral: linear-gradient(145deg, #ff9b9f 0%, #f15b65 55%, #e83d52 100%);
+  --gradient-pink: linear-gradient(150deg, #fbc6d8 0%, #f47ba8 60%, #e0578f 100%);
+  --gradient-blush: linear-gradient(160deg, #fff4f7 0%, #fce0e8 100%);
+  --gradient-wine:
+    radial-gradient(120% 80% at 50% 0%, #6b2348 0%, transparent 70%),
+    linear-gradient(180deg, #3a1027 0%, #22091a 100%);
+  --gradient-dawn:
+    radial-gradient(100% 120% at 0% 0%, #ffe3ea 0%, transparent 60%),
+    radial-gradient(100% 120% at 100% 0%, #ffe8e6 0%, transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, #fde4ef 0%, transparent 60%), var(--background);
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.dark {
+  --background: #1a0d14;
+  --surface: #23121b;
+  --foreground: #fdeef3;
+  --card: #26131d;
+  --card-foreground: #fdeef3;
+  --popover: #2c1622;
+  --popover-foreground: #fdeef3;
+  --primary: #ff5f74;
+  --primary-foreground: #26070f;
+  --secondary: #331a27;
+  --secondary-foreground: #fdeef3;
+  --muted: #331a27;
+  --muted-foreground: #c7a9b6;
+  --accent: #4a1b2e;
+  --accent-foreground: #ffc9d6;
+  --destructive: #ff7a7a;
+  --destructive-foreground: #1b0707;
+  --success: #5fd39a;
+  --border: #3e2231;
+  --input: #4a2a3b;
+  --ring: #ff5f74;
+  --ink: #fdeef3;
+  --ink-foreground: #1a0d14;
+  --nav: #23121b;
+  --nav-foreground: #b896a5;
+  --phase-menstrual: #ff5f74;
+  --phase-menstrual-soft: #4a1724;
+  --phase-follicular: #ff8f8a;
+  --phase-follicular-soft: #42201f;
+  --phase-ovulatory: #ff7fb4;
+  --phase-ovulatory-soft: #4a1a33;
+  --phase-luteal: #d58ab0;
+  --phase-luteal-soft: #3d2032;
+  --sidebar: #1f0f18;
+  --sidebar-foreground: #fdeef3;
+  --sidebar-accent: #4a1b2e;
+  --sidebar-accent-foreground: #ffc9d6;
+  --sidebar-border: #331a27;
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px -12px rgb(0 0 0 / 0.6);
+  --shadow-lift: 0 2px 6px rgb(0 0 0 / 0.3), 0 18px 40px -18px rgb(0 0 0 / 0.7);
+  --shadow-nav: 0 -12px 32px -20px rgb(0 0 0 / 0.8);
+  --gradient-blush: linear-gradient(160deg, #2c1622 0%, #3a1a2a 100%);
+  --gradient-dawn:
+    radial-gradient(100% 120% at 0% 0%, #3d1424 0%, transparent 60%),
+    radial-gradient(100% 120% at 100% 0%, #3a1820 0%, transparent 55%),
+    radial-gradient(120% 100% at 50% 100%, #2e1630 0%, transparent 60%), var(--background);
 }
 
 @layer base {
@@ -163,6 +225,10 @@
 
   html {
     -webkit-text-size-adjust: 100%;
+    color-scheme: light;
+  }
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -170,11 +236,17 @@
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-synthesis-weight: none;
+    -webkit-font-smoothing: antialiased;
   }
 
   :focus-visible {
     outline: 2px solid var(--ring);
     outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-foreground);
   }
 }
 
@@ -182,60 +254,406 @@
   .bloom-card {
     background-color: var(--card);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: calc(var(--radius) + 8px);
     box-shadow: var(--shadow-soft);
+  }
+
+  .bloom-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 160ms ease,
+      box-shadow 180ms ease;
+  }
+  .bloom-chip:hover {
+    background: var(--secondary);
+  }
+  .bloom-chip[aria-pressed="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--ink-foreground);
+    box-shadow: var(--shadow-soft);
+  }
+  .bloom-chip:active {
+    transform: scale(0.96);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
   }
 
   .settings-row {
     display: flex;
     min-height: 3.5rem;
+    width: 100%;
     cursor: pointer;
     list-style: none;
     align-items: center;
     gap: 0.75rem;
     padding-inline: 1rem;
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     font-weight: 500;
+    text-align: left;
+    transition: background-color 160ms ease;
   }
-
+  .settings-row:hover {
+    background: var(--secondary);
+  }
   .settings-row::-webkit-details-marker {
     display: none;
   }
-
   .settings-row > svg:first-child {
     width: 1.125rem;
     height: 1.125rem;
+    flex: none;
+    color: var(--muted-foreground);
   }
-
-  .settings-row > span {
+  .settings-row > span:first-of-type {
     flex: 1;
-    text-align: left;
   }
-
+  details[open] > .settings-row > svg:last-child {
+    transform: rotate(90deg);
+  }
   .settings-row > svg:last-child {
     width: 1rem;
     height: 1rem;
     color: var(--muted-foreground);
+    transition: transform 200ms ease;
+  }
+
+  .stagger > * {
+    animation: fade-up 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 55ms);
+  }
+  .stagger > *:nth-child(1) {
+    --i: 0;
+  }
+  .stagger > *:nth-child(2) {
+    --i: 1;
+  }
+  .stagger > *:nth-child(3) {
+    --i: 2;
+  }
+  .stagger > *:nth-child(4) {
+    --i: 3;
+  }
+  .stagger > *:nth-child(5) {
+    --i: 4;
+  }
+  .stagger > *:nth-child(6) {
+    --i: 5;
+  }
+  .stagger > *:nth-child(7) {
+    --i: 6;
+  }
+  .stagger > *:nth-child(8) {
+    --i: 7;
+  }
+  .stagger > *:nth-child(n + 9) {
+    --i: 8;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--muted) 0%, var(--card) 50%, var(--muted) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s linear infinite;
+    border-radius: 1rem;
   }
 }
 
 @utility press {
   transition: transform 150ms ease;
   &:active {
-    transform: scale(0.97);
+    transform: scale(0.96);
   }
 }
 
 @utility bloom-gradient {
-  background-image: var(--gradient-bloom);
+  background: var(--gradient-bloom);
 }
 
+@utility coral-gradient {
+  background: var(--gradient-coral);
+}
+
+@utility pink-gradient {
+  background: var(--gradient-pink);
+}
+
+@utility blush-gradient {
+  background: var(--gradient-blush);
+}
+
+@utility wine-gradient {
+  background: var(--gradient-wine);
+}
+
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+@utility dawn {
+  background: var(--gradient-dawn);
+}
+
+/* Textura granulada (inspirada em gradientes com ruído) — puramente decorativa */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: var(--grain);
+    opacity: 0.22;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 0;
+  }
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes bloom-open {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-20deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(2px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+@keyframes ring-draw {
+  from {
+    stroke-dashoffset: var(--ring-length, 600);
+  }
+}
+@keyframes petal-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.4) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot));
+  }
+}
+
+/* ---------------- Bloomies: personagens ---------------- */
+.bloomie svg {
+  transition: transform 260ms cubic-bezier(0.3, 1.4, 0.5, 1);
+  transform-origin: 50% 90%;
+}
+.bloomie-float svg {
+  animation: bloomie-float 4.6s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.bloomie-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: bloomie-blink 5.8s infinite;
+}
+.bloomie-interactive {
+  cursor: pointer;
+}
+.bloomie-interactive:hover svg {
+  transform: translateY(-3px) scale(1.04);
+}
+.bloomie-interactive:active svg,
+:active > .bloomie-interactive svg {
+  transform: scale(1.08, 0.9);
+}
+.bloomie-zzz {
+  animation: bloomie-zzz 3.2s ease-in-out infinite;
+}
+.bloomie-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bloomie-twinkle 2.4s ease-in-out infinite;
+}
+.bloomie-pop {
+  animation: bloomie-pop 520ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+
+@keyframes bloomie-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5%) rotate(-2deg);
+  }
+}
+@keyframes bloomie-blink {
+  0%,
+  90%,
+  100% {
+    transform: scaleY(1);
+  }
+  92% {
+    transform: scaleY(0.1);
+  }
+  94% {
+    transform: scaleY(1);
+  }
+}
+@keyframes bloomie-zzz {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@keyframes bloomie-twinkle {
+  0%,
+  100% {
+    transform: scale(0.6) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    opacity: 1;
+  }
+}
+@keyframes bloomie-bounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  40% {
+    transform: translateY(-14px) scale(0.96, 1.04);
+  }
+  70% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+}
+@keyframes bloomie-pop {
+  0% {
+    transform: scale(0.6) translateY(12px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.08) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Respeita "reduzir movimento" do sistema operacional */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
+}
+html.reduce-motion *,
+html.reduce-motion *::before,
+html.reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-delay: 0ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
 }

@@ -1,182 +1,212 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
-import { CalendarDays, ChevronLeft, ChevronRight, Egg, Flower2 } from "lucide-react";
-import { DayLogSheet } from "@/components/bloom/DayLogSheet";
-import { PHASE_INFO } from "@/domain/catalog";
-import { addDays, buildCycleOverview, diffInDays, estimatedFertileWindow, lastCycle, predictedPeriodDays, toISODate, type CycleRecord } from "@/domain/cycle";
-import { todayISO } from "@/lib/format";
-import { useCycles, usePreferences } from "@/hooks/useBloomData";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, History } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { DayDetails } from "@/components/bloom/DayDetails";
+import { ErrorState, LoadingBloom, PageHeader } from "@/components/bloom/Feedback";
+import { useLogSheet } from "@/components/bloom/LogSheetContext";
+import {
+  CalendarLegend,
+  DayCell,
+  WEEKDAY_LETTERS,
+  buildMonthGrid,
+} from "@/components/bloom/MiniMonth";
+import { useCycleModel } from "@/hooks/useBloomData";
+import { addDays, cycleDayForDate, estimatePhase } from "@/domain/cycle";
+import { formatMonthYear } from "@/lib/format";
+import { playSound } from "@/lib/sound";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/app/calendario")({
   head: () => ({
     meta: [
-      { title: "Ciclo menstrual — Bloom" },
-      { name: "description", content: "Calendário do ciclo com menstruação, período fértil e status do ciclo." },
-      { property: "og:title", content: "Ciclo menstrual — Bloom" },
-      { property: "og:description", content: "Entenda melhor seu ciclo." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { title: "Calendário — Bloom" },
+      {
+        name: "description",
+        content: "Calendário menstrual com registros, estimativas e janela fértil estimada.",
+      },
       { name: "robots", content: "noindex" },
     ],
   }),
   component: CalendarScreen,
 });
 
-const WEEKDAYS = ["Do", "Se", "Te", "Qu", "Qu", "Se", "Sá"];
-
-export function buildMonthGrid(year: number, month: number): { iso: string; inMonth: boolean }[] {
-  const first = new Date(Date.UTC(year, month, 1));
-  const start = new Date(Date.UTC(year, month, 1 - first.getUTCDay()));
-  const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
-  const total = Math.ceil((first.getUTCDay() + daysInMonth) / 7) * 7;
-  return Array.from({ length: total }, (_, i) => {
-    const d = new Date(start.getTime() + i * 86400000);
-    return { iso: toISODate(d), inMonth: d.getUTCMonth() === month };
-  });
-}
-
 function CalendarScreen() {
-  const today = todayISO();
-  const now = new Date();
-  const [year, setYear] = useState(now.getFullYear());
-  const [month, setMonth] = useState(now.getMonth());
-  const [tab, setTab] = useState<"cal" | "phases">("cal");
-  const [sheetDate, setSheetDate] = useState<string | null>(null);
-  const cycles = useCycles();
-  const preferences = usePreferences();
+  const model = useCycleModel();
+  const { today, dailyLogs, moodLogs } = model;
+  const { openLog } = useLogSheet();
+  const [cursor, setCursor] = useState(() => ({
+    year: Number(today.slice(0, 4)),
+    month: Number(today.slice(5, 7)) - 1,
+  }));
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [selected, setSelected] = useState(today);
+  const touchX = useRef<number | null>(null);
 
-  const records: CycleRecord[] = useMemo(() => (cycles.data ?? []).map(({ id, start_date, end_date }) => ({ id, start_date, end_date })), [cycles.data]);
-  const declared = { cycleLength: preferences.data?.average_cycle_length ?? null, periodLength: preferences.data?.average_period_length ?? null };
-  const overview = useMemo(() => buildCycleOverview(records, today, declared), // eslint-disable-next-line react-hooks/exhaustive-deps
-    [records, today, preferences.data]);
+  const cells = useMemo(() => buildMonthGrid(cursor.year, cursor.month), [cursor]);
+  const logged = useMemo(
+    () => new Set([...(dailyLogs.data ?? []), ...(moodLogs.data ?? [])].map((l) => l.log_date)),
+    [dailyLogs.data, moodLogs.data],
+  );
+  const marks = {
+    recorded: model.recorded,
+    predicted: model.predicted,
+    fertile: model.fertile,
+    ovulation: model.ovulation,
+    logged,
+  };
+  const moodsByDate = new Map((moodLogs.data ?? []).map((m) => [m.log_date, m.moods]));
+  const horizon = addDays(today, 120);
+  const phaseOf = (iso: string) => {
+    if (iso > horizon) return null;
+    const day = cycleDayForDate(model.records, iso);
+    return day === null
+      ? null
+      : estimatePhase(day, model.overview.cycleLength.value, model.overview.periodLength.value);
+  };
 
-  const { periodDays, fertileDays, ovulation } = useMemo(() => {
-    const period = new Set<string>();
-    records.forEach((c) => {
-      const end = c.end_date ?? addDays(c.start_date, overview.periodLength.value - 1);
-      for (let d = c.start_date; d <= end; d = addDays(d, 1)) period.add(d);
+  function shiftMonth(delta: 1 | -1) {
+    playSound("tap");
+    setDirection(delta);
+    setCursor(({ year, month }) => {
+      const d = new Date(year, month + delta, 1);
+      return { year: d.getFullYear(), month: d.getMonth() };
     });
-    predictedPeriodDays(records, declared).forEach((d) => period.add(d));
-    const fertile = new Set<string>();
-    let ov: string | null = null;
-    const win = estimatedFertileWindow(records, declared.cycleLength);
-    const last = lastCycle(records);
-    if (win && last) {
-      const len = overview.cycleLength.value;
-      for (let k = 0; k < 3; k++) {
-        for (let d = addDays(win.start, k * len); d <= addDays(win.end, k * len); d = addDays(d, 1)) fertile.add(d);
-      }
-      ov = addDays(last.start_date, len - 14);
-      while (diffInDays(today, ov) < 0) ov = addDays(ov, len);
-    }
-    return { periodDays: period, fertileDays: fertile, ovulation: ov };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [records, preferences.data, overview, today]);
-
-  const cells = useMemo(() => buildMonthGrid(year, month), [year, month]);
-  const monthLabel = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(year, month, 1)));
-
-  function shift(delta: number) {
-    const n = new Date(Date.UTC(year, month + delta, 1));
-    setYear(n.getUTCFullYear());
-    setMonth(n.getUTCMonth());
+  }
+  function goToday() {
+    setCursor({ year: Number(today.slice(0, 4)), month: Number(today.slice(5, 7)) - 1 });
+    setSelected(today);
   }
 
-  const daysToOv = ovulation ? diffInDays(today, ovulation) : null;
-  const phase = overview.phase ? PHASE_INFO[overview.phase].label : "—";
+  if (model.isLoading)
+    return <LoadingBloom label="Montando seu calendário…" className="min-h-[60vh]" />;
+  if (model.isError) return <ErrorState onRetry={() => void model.refetch()} />;
+
+  const selectedDaily = dailyLogs.data?.find((l) => l.log_date === selected) ?? null;
+  const selectedMood = moodLogs.data?.find((l) => l.log_date === selected) ?? null;
 
   return (
-    <div className="space-y-5 pb-28">
-      <header className="pt-2">
-        <h1 className="text-[26px] font-semibold">Ciclo menstrual</h1>
-        <p className="mt-0.5 text-sm text-muted-foreground">Entenda melhor seu ciclo</p>
-      </header>
+    <div>
+      <PageHeader
+        eyebrow="Calendário"
+        title="Seu mês"
+        character="phase-follicular"
+        description="Toque em um dia para consultar ou registrar. Personagens tracejados e fundos claros são estimativas."
+        actions={
+          <Button variant="outline" asChild className="rounded-full">
+            <Link to="/app/historico">
+              <History aria-hidden="true" /> Histórico de ciclos
+            </Link>
+          </Button>
+        }
+      />
 
-      <div className="flex gap-2" role="tablist">
-        {([["cal", "Calendário"], ["phases", "Fases"]] as const).map(([k, l]) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)}
-            className={cn("min-h-11 rounded-full px-7 text-[15px] font-medium transition-colors", tab === k ? "bg-primary text-primary-foreground" : "bg-muted text-foreground")}>
-            {l}
-          </button>
-        ))}
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.4fr)_minmax(320px,1fr)]">
+        <section aria-labelledby="month-title" className="bloom-card overflow-hidden p-4 md:p-6">
+          <div className="flex items-center justify-between gap-2">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11 rounded-full"
+              onClick={() => shiftMonth(-1)}
+              aria-label="Mês anterior"
+            >
+              <ChevronLeft aria-hidden="true" />
+            </Button>
+            <div className="text-center">
+              <h2
+                id="month-title"
+                aria-live="polite"
+                className="font-display text-xl first-letter:uppercase"
+              >
+                {formatMonthYear(cursor.year, cursor.month)}
+              </h2>
+              <button
+                type="button"
+                onClick={goToday}
+                className="text-xs font-semibold text-primary"
+              >
+                Ir para hoje
+              </button>
+            </div>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="size-11 rounded-full"
+              onClick={() => shiftMonth(1)}
+              aria-label="Próximo mês"
+            >
+              <ChevronRight aria-hidden="true" />
+            </Button>
+          </div>
+
+          <div
+            className="mt-4 grid grid-cols-7 gap-1 text-center text-xs font-semibold text-muted-foreground"
+            aria-hidden="true"
+          >
+            {WEEKDAY_LETTERS.map((d, i) => (
+              <span key={i}>{d}</span>
+            ))}
+          </div>
+          <div
+            key={`${cursor.year}-${cursor.month}`}
+            className="mt-2 grid grid-cols-7 gap-x-1 gap-y-1.5"
+            style={{
+              animation: `${direction === 1 ? "fade-up" : "fade-in"} 360ms cubic-bezier(0.2,0.8,0.2,1) both`,
+            }}
+            onTouchStart={(e) => (touchX.current = e.touches[0]?.clientX ?? null)}
+            onTouchEnd={(e) => {
+              if (touchX.current === null) return;
+              const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX.current;
+              if (Math.abs(dx) > 60) shiftMonth(dx < 0 ? 1 : -1);
+              touchX.current = null;
+            }}
+            role="grid"
+            aria-label={formatMonthYear(cursor.year, cursor.month)}
+          >
+            {cells.map((iso, i) =>
+              iso ? (
+                <div key={iso} role="gridcell" className={cn("flex justify-center")}>
+                  <DayCell
+                    iso={iso}
+                    marks={marks}
+                    today={today}
+                    selected={selected === iso}
+                    onSelect={setSelected}
+                    size="lg"
+                    moods={moodsByDate.get(iso) ?? []}
+                    phase={phaseOf(iso)}
+                  />
+                </div>
+              ) : (
+                <span key={`e-${i}`} aria-hidden="true" />
+              ),
+            )}
+          </div>
+          <CalendarLegend className="mt-6 border-t border-border pt-4" />
+        </section>
+
+        <aside aria-label="Dia selecionado" className="bloom-card h-fit p-5 lg:sticky lg:top-8">
+          <DayDetails
+            key={selected}
+            date={selected}
+            cycles={model.records}
+            daily={selectedDaily}
+            mood={selectedMood}
+            status={{
+              recorded: model.recorded.has(selected),
+              predicted: model.predicted.has(selected),
+              fertile: model.fertile.has(selected),
+              ovulation: model.ovulation.has(selected),
+            }}
+            onEdit={() => openLog(selected)}
+          />
+        </aside>
       </div>
-
-      {tab === "cal" ? (
-        <>
-          <section className="rounded-3xl bg-card p-4 shadow-[0_4px_24px_-12px_rgb(0_0_0/0.15)]">
-            <div className="flex items-center justify-between">
-              <button onClick={() => shift(-1)} aria-label="Mês anterior" className="flex size-10 items-center justify-center"><ChevronLeft className="size-5" /></button>
-              <h2 className="text-[17px] font-semibold">{monthLabel.charAt(0).toUpperCase() + monthLabel.slice(1)}</h2>
-              <button onClick={() => shift(1)} aria-label="Próximo mês" className="flex size-10 items-center justify-center"><ChevronRight className="size-5" /></button>
-            </div>
-            <div className="mt-3 grid grid-cols-7 text-center text-xs text-muted-foreground">
-              {WEEKDAYS.map((d, i) => <span key={i}>{d}</span>)}
-            </div>
-            <div className="mt-2 grid grid-cols-7 gap-y-1.5">
-              {cells.map(({ iso, inMonth }) => {
-                const isPeriod = periodDays.has(iso);
-                const isToday = iso === today;
-                const isFertile = fertileDays.has(iso);
-                const kind = [isPeriod && "menstruação", isToday && "hoje", isFertile && "período fértil", iso === ovulation && "ovulação estimada"].filter(Boolean).join(", ");
-                return (
-                  <button key={iso} type="button" onClick={() => setSheetDate(iso)}
-                    aria-label={`${Number(iso.slice(-2))}${kind ? `, ${kind}` : ""}`}
-                    className={cn("mx-auto flex size-10 items-center justify-center rounded-full text-[15px] transition-transform active:scale-95",
-                      !inMonth && "text-[#cfcfcf]",
-                      isPeriod && "bg-primary text-primary-foreground",
-                      !isPeriod && isToday && "border-[1.5px] border-primary",
-                      !isPeriod && !isToday && isFertile && "border-[1.5px] border-fertile",
-                    )}>
-                    {Number(iso.slice(-2))}
-                  </button>
-                );
-              })}
-            </div>
-          </section>
-
-          <ul className="flex gap-5 px-1 text-[13px] text-muted-foreground">
-            <li className="flex items-center gap-1.5"><span className="size-3 rounded-full bg-primary" />Menstruação</li>
-            <li className="flex items-center gap-1.5"><span className="size-3 rounded-full border-[1.5px] border-primary" />Hoje</li>
-            <li className="flex items-center gap-1.5"><span className="size-3 rounded-full border-[1.5px] border-fertile" />Período fértil</li>
-          </ul>
-        </>
-      ) : (
-        <ul className="space-y-3">
-          {(Object.keys(PHASE_INFO) as (keyof typeof PHASE_INFO)[]).map((k) => (
-            <li key={k} className={cn("bloom-card p-4", overview.phase === k && "border-primary")}>
-              <p className="font-semibold">{PHASE_INFO[k].label}{overview.phase === k ? " · fase atual" : ""}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{(PHASE_INFO[k] as { description?: string }).description ?? ""}</p>
-            </li>
-          ))}
-          <p className="text-xs text-muted-foreground">As fases são estimativas baseadas nos seus registros e não confirmam ovulação.</p>
-        </ul>
-      )}
-
-      <section className="rounded-3xl bg-card p-4 shadow-[0_4px_24px_-12px_rgb(0_0_0/0.15)]">
-        <h2 className="text-[17px] font-semibold">Status do ciclo</h2>
-        <div className="mt-4 grid grid-cols-3 text-center">
-          <Status icon={Flower2} value={overview.dayOfCycle ? `Dia ${overview.dayOfCycle}` : "—"} label={phase} />
-          {overview.daysUntilNextPeriod !== null && overview.daysUntilNextPeriod < 0 ? (
-            <Status icon={CalendarDays} value={-overview.daysUntilNextPeriod} label="dias de atraso estimado" />
-          ) : (
-            <Status icon={CalendarDays} value={overview.daysUntilNextPeriod ?? "—"} label="dias até a próxima" />
-          )}
-          <Status icon={Egg} value={daysToOv ?? "—"} label="dias até a ovulação" />
-        </div>
-      </section>
-
-      <DayLogSheet date={sheetDate} open={sheetDate !== null} onOpenChange={(o) => setSheetDate(o ? sheetDate : null)} />
-    </div>
-  );
-}
-
-function Status({ icon: Icon, value, label }: { icon: typeof Egg; value: string | number; label: string }) {
-  return (
-    <div className="flex flex-col items-center">
-      <span className="flex size-11 items-center justify-center rounded-full bg-pink-faint text-primary"><Icon className="size-5" aria-hidden="true" /></span>
-      <span className="mt-2 text-lg font-semibold">{value}</span>
-      <span className="text-xs text-muted-foreground">{label}</span>
+      <p className="mt-6 text-center text-[11px] text-muted-foreground">
+        Janela fértil e ovulação são estimativas estatísticas e não servem como método
+        contraceptivo.
+      </p>
     </div>
   );
 }
